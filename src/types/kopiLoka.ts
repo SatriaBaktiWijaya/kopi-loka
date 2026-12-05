@@ -36,6 +36,7 @@ export interface MenuPhoto {
   alt: string;
   width: number;
   height: number;
+  isStudioPreview?: boolean;
 }
 
 export interface MenuItem {
@@ -49,7 +50,7 @@ export interface MenuItem {
   isDrink: boolean;
   servedIcedOnly?: boolean;
   isPremixedSweet?: boolean;
-  photo?: MenuPhoto;
+  photo: MenuPhoto;
 }
 
 export interface CartItem {
@@ -96,6 +97,15 @@ export interface DaypartInfo {
   hoursLabel: string;
   heroCaption: string;
   vibeNote: string;
+}
+
+export interface HeroSlide {
+  id: string;
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  objectPosition: string;
 }
 
 export interface GallerySlide {

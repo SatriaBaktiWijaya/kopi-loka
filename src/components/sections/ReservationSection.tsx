@@ -15,14 +15,14 @@ const AREA_OPTIONS: {
 }[] = [
   {
     value: 'Outdoor Bawah Ketapang',
-    label: 'Outdoor Bawah Ketapang',
+    label: 'Outdoor Ketapang',
     helper: 'Kursi lipat sejuk, luas, cek cuaca saat hujan',
     photo: AREA_PHOTOS.outdoor,
   },
   {
     value: 'Indoor Hangat',
     label: 'Indoor Hangat',
-    helper: 'Ruangan nyaman ber-AC, kapasitas terbatas',
+    helper: 'Ruangan ber-AC nyaman, kapasitas terbatas',
     photo: AREA_PHOTOS.indoor,
   },
   {
@@ -60,34 +60,33 @@ export function ReservationSection() {
     <section
       id="reservasi"
       aria-labelledby="reservasi-heading"
-      className="border-t border-subtle bg-espresso py-16 sm:py-24"
+      className="bg-paper py-16 sm:py-24"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="max-w-2xl">
-          <p className="font-mono-tabular text-xs font-medium uppercase tracking-[0.12em] text-tungsten-soft">
-            Nongkrong &amp; Nugas Ping
+      <div className="mx-auto max-w-5xl px-4 sm:px-6">
+        <div className="max-w-xl">
+          <p className="font-mono-tabular text-xs font-medium uppercase tracking-[0.14em] text-muted">
+            Booking &amp; Tanya Spot
           </p>
           <h2
             id="reservasi-heading"
-            className="mt-2 font-display text-3xl sm:text-4xl font-medium tracking-tight text-stucco"
+            className="mt-2 font-display text-4xl sm:text-5xl font-normal tracking-tight text-charcoal leading-[1.08]"
           >
-            Mau Datang Rombongan atau Tengah Malam?
+            Datang rombongan?{' '}
+            <span className="italic text-stone-ink">Tanya spot dulu.</span>
           </h2>
-          <p className="mt-3 text-sm sm:text-base leading-relaxed text-crema">
-            Sore sampai malam KOPI LOKA sering ramai, dan ruang indoor kapasitasnya
-            terbatas. Pilih jam kedatangan dan jumlah orang di bawah untuk langsung
-            menanyakan ketersediaan spot ke barista lewat WhatsApp.
+          <p className="mt-3 text-sm sm:text-base leading-relaxed text-stone-ink">
+            Sore sampai malam halaman sering ramai dan ruang indoor terbatas. Pilih
+            rencana datang di bawah untuk kirim ping singkat ke barista via WhatsApp.
           </p>
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-          {/* Interactive Builder Controls */}
-          <div className="space-y-6 rounded-[14px] border border-subtle bg-roast p-5 sm:p-6 lg:col-span-7">
-            {/* Customer Name */}
+          {/* Interactive Builder Card */}
+          <div className="space-y-6 rounded-[16px] border border-hairline bg-white p-5 sm:p-7 lg:col-span-7">
             <div>
               <label
                 htmlFor="ping-name"
-                className="mb-1.5 block text-sm font-medium text-stucco"
+                className="mb-1.5 block text-sm font-medium text-charcoal"
               >
                 Nama panggilan
               </label>
@@ -100,14 +99,13 @@ export function ReservationSection() {
                 }
                 placeholder="Nama kamu (opsional)"
                 autoComplete="given-name"
-                className="min-h-[44px] w-full rounded-[8px] border border-control bg-charcoal px-3.5 text-base text-stucco placeholder:text-muted focus:border-tungsten"
+                className="min-h-[44px] w-full rounded-[10px] border border-control bg-paper px-3.5 text-base text-charcoal placeholder:text-muted focus:border-charcoal focus:bg-white"
               />
             </div>
 
-            {/* Day + Guest Count Row */}
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <div>
-                <span className="mb-1.5 block text-sm font-medium text-stucco">
+                <span className="mb-1.5 block text-sm font-medium text-charcoal">
                   Hari kedatangan
                 </span>
                 <div className="grid grid-cols-2 gap-2">
@@ -119,10 +117,10 @@ export function ReservationSection() {
                         type="button"
                         aria-pressed={active}
                         onClick={() => setForm((prev) => ({ ...prev, dayLabel: day }))}
-                        className={`tactile-press min-h-[44px] rounded-[8px] border text-sm font-medium ${
+                        className={`tactile-press min-h-[44px] rounded-full border text-sm font-medium ${
                           active
-                            ? 'border-tungsten bg-tungsten text-espresso font-semibold'
-                            : 'border-control bg-charcoal text-stucco hover:border-tungsten-soft'
+                            ? 'border-charcoal bg-charcoal text-white font-semibold'
+                            : 'border-control bg-white text-charcoal hover:bg-sand'
                         }`}
                       >
                         {day}
@@ -133,10 +131,10 @@ export function ReservationSection() {
               </div>
 
               <div>
-                <span className="mb-1.5 block text-sm font-medium text-stucco">
+                <span className="mb-1.5 block text-sm font-medium text-charcoal">
                   Jumlah orang
                 </span>
-                <div className="flex min-h-[44px] items-center justify-between rounded-[8px] border border-control bg-charcoal px-2">
+                <div className="flex min-h-[44px] items-center justify-between rounded-full border border-control bg-paper px-1.5">
                   <button
                     type="button"
                     onClick={() =>
@@ -147,11 +145,11 @@ export function ReservationSection() {
                     }
                     disabled={form.guestCount <= 1}
                     aria-label="Kurangi jumlah orang"
-                    className="tactile-press flex h-10 w-10 items-center justify-center rounded-[6px] text-stucco hover:bg-roast disabled:opacity-35"
+                    className="tactile-press flex h-10 w-10 items-center justify-center rounded-full text-charcoal hover:bg-white disabled:opacity-35"
                   >
                     <Minus className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
                   </button>
-                  <span className="font-mono-tabular text-base font-semibold text-stucco">
+                  <span className="font-mono-tabular text-sm font-semibold text-charcoal">
                     {form.guestCount} orang
                   </span>
                   <button
@@ -164,7 +162,7 @@ export function ReservationSection() {
                     }
                     disabled={form.guestCount >= 16}
                     aria-label="Tambah jumlah orang"
-                    className="tactile-press flex h-10 w-10 items-center justify-center rounded-[6px] text-stucco hover:bg-roast disabled:opacity-35"
+                    className="tactile-press flex h-10 w-10 items-center justify-center rounded-full text-charcoal hover:bg-white disabled:opacity-35"
                   >
                     <Plus className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
                   </button>
@@ -172,11 +170,10 @@ export function ReservationSection() {
               </div>
             </div>
 
-            {/* Arrival Time Presets + Custom Time Input */}
             <div>
               <label
                 htmlFor="ping-time"
-                className="mb-1.5 block text-sm font-medium text-stucco"
+                className="mb-1.5 block text-sm font-medium text-charcoal"
               >
                 Perkiraan jam datang (WIB)
               </label>
@@ -191,10 +188,10 @@ export function ReservationSection() {
                       onClick={() =>
                         setForm((prev) => ({ ...prev, arrivalTime: preset }))
                       }
-                      className={`tactile-press font-mono-tabular min-h-[44px] rounded-[8px] border px-3.5 text-sm font-medium ${
+                      className={`tactile-press font-mono-tabular min-h-[44px] rounded-full border px-4 text-sm font-medium ${
                         active
-                          ? 'border-tungsten bg-tungsten text-espresso font-semibold'
-                          : 'border-control bg-charcoal text-stucco hover:border-tungsten-soft'
+                          ? 'border-charcoal bg-charcoal text-white font-semibold'
+                          : 'border-control bg-white text-charcoal hover:bg-sand'
                       }`}
                     >
                       {preset}
@@ -212,14 +209,13 @@ export function ReservationSection() {
                     }))
                   }
                   aria-label="Pilih jam kedatangan kustom"
-                  className="font-mono-tabular min-h-[44px] rounded-[8px] border border-control bg-charcoal px-3 text-base text-stucco focus:border-tungsten"
+                  className="font-mono-tabular min-h-[44px] rounded-full border border-control bg-paper px-3.5 text-base text-charcoal focus:border-charcoal focus:bg-white"
                 />
               </div>
             </div>
 
-            {/* Area Selection with Real KOPI LOKA Thumbnails */}
             <div>
-              <span className="mb-2 block text-sm font-medium text-stucco">
+              <span className="mb-2 block text-sm font-medium text-charcoal">
                 Pilihan area duduk
               </span>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -233,14 +229,14 @@ export function ReservationSection() {
                       onClick={() =>
                         setForm((prev) => ({ ...prev, preferredArea: option.value }))
                       }
-                      className={`tactile-press flex flex-col overflow-hidden rounded-[10px] border text-left transition-colors ${
+                      className={`tactile-press flex flex-col overflow-hidden rounded-[12px] border text-left transition-colors ${
                         active
-                          ? 'border-tungsten bg-charcoal'
-                          : 'border-subtle bg-espresso/60 hover:border-control'
+                          ? 'border-lassie ring-1 ring-lassie bg-paper'
+                          : 'border-hairline bg-white hover:border-control'
                       }`}
                     >
                       {option.photo ? (
-                        <div className="aspect-[16/9] w-full overflow-hidden bg-charcoal">
+                        <div className="aspect-[16/9] w-full overflow-hidden bg-sand">
                           <img
                             src={option.photo.src}
                             alt={option.photo.alt}
@@ -252,19 +248,19 @@ export function ReservationSection() {
                           />
                         </div>
                       ) : (
-                        <div className="flex aspect-[16/9] w-full items-center justify-center bg-charcoal px-3 text-xs font-medium text-crema">
+                        <div className="flex aspect-[16/9] w-full items-center justify-center bg-sand px-3 text-xs font-medium text-stone-ink">
                           Outdoor / Indoor
                         </div>
                       )}
                       <div className="p-3">
                         <span
                           className={`block text-xs font-semibold ${
-                            active ? 'text-tungsten-soft' : 'text-stucco'
+                            active ? 'text-lassie-text' : 'text-charcoal'
                           }`}
                         >
                           {option.label}
                         </span>
-                        <span className="mt-1 block text-[11px] leading-snug text-crema">
+                        <span className="mt-1 block text-[11px] leading-snug text-stone-ink">
                           {option.helper}
                         </span>
                       </div>
@@ -274,11 +270,10 @@ export function ReservationSection() {
               </div>
             </div>
 
-            {/* Optional Note */}
             <div>
               <label
                 htmlFor="ping-note"
-                className="mb-1.5 block text-sm font-medium text-stucco"
+                className="mb-1.5 block text-sm font-medium text-charcoal"
               >
                 Catatan singkat (opsional)
               </label>
@@ -290,23 +285,23 @@ export function ReservationSection() {
                   setForm((prev) => ({ ...prev, purposeNote: event.target.value }))
                 }
                 placeholder="Contoh: Bawa laptop buat nugas, habis gym di seberang..."
-                className="min-h-[44px] w-full rounded-[8px] border border-control bg-charcoal px-3.5 text-base text-stucco placeholder:text-muted focus:border-tungsten"
+                className="min-h-[44px] w-full rounded-[10px] border border-control bg-paper px-3.5 text-base text-charcoal placeholder:text-muted focus:border-charcoal focus:bg-white"
               />
             </div>
           </div>
 
-          {/* Live WhatsApp Message Preview Ticket */}
-          <div className="rounded-[14px] border border-subtle bg-roast p-5 sm:p-6 lg:col-span-5 lg:sticky lg:top-24">
-            <div className="flex items-center justify-between gap-2 border-b border-subtle pb-3">
-              <span className="text-xs font-semibold uppercase tracking-[0.1em] text-tungsten-soft">
-                Pratinjau Pesan WhatsApp
+          {/* Live WhatsApp Preview Card */}
+          <div className="rounded-[16px] border border-hairline bg-sand p-5 sm:p-6 lg:col-span-5 lg:sticky lg:top-24">
+            <div className="flex items-center justify-between gap-2 pb-3">
+              <span className="font-mono-tabular text-xs font-medium uppercase tracking-[0.12em] text-muted">
+                Pratinjau WhatsApp
               </span>
-              <span className="font-mono-tabular text-xs text-muted">
+              <span className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-medium text-ketapang">
                 Siap kirim
               </span>
             </div>
 
-            <pre className="mt-4 whitespace-pre-wrap break-words rounded-[10px] border border-subtle bg-espresso p-4 font-sans text-sm leading-relaxed text-stucco">
+            <pre className="whitespace-pre-wrap break-words rounded-[12px] border border-hairline bg-white p-4 font-sans text-sm leading-relaxed text-charcoal">
               {previewMessage}
             </pre>
 
@@ -316,7 +311,7 @@ export function ReservationSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 variant="primary"
-                className="w-full"
+                className="w-full min-h-[48px]"
               >
                 <MessageCircle className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                 Tanya Ketersediaan via WhatsApp

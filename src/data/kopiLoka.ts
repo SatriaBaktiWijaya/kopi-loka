@@ -1,8 +1,10 @@
 import type {
   DaypartInfo,
   GallerySlide,
+  HeroSlide,
   MenuCategory,
   MenuItem,
+  MenuPhoto,
   PracticalFact,
 } from '../types/kopiLoka';
 
@@ -36,12 +38,52 @@ export const BUSINESS_INFO = {
   },
 } as const;
 
-export const HERO_PHOTO = {
-  src: '/images/kopi-loka/facade-night-indoor.jpg',
-  alt: 'Fasad malam KOPI LOKA yang tenang dengan dinding kamprot putih tersorot lampu amber hangat dan bangku kayu di bawah tulisan KOPI LOKA',
-  width: 1080,
-  height: 1440,
-} as const;
+/**
+ * Curated full-resolution (=s1600) KOPI LOKA photographs for the Hero crossfade slideshow.
+ * Additional photos exported via `scripts/curate-photos.mjs` can be appended directly here.
+ */
+export const HERO_SLIDES: HeroSlide[] = [
+  {
+    id: 'facade-quiet',
+    src: '/images/kopi-loka/facade-night-indoor.jpg',
+    alt: 'Fasad malam KOPI LOKA yang tenang dengan dinding kamprot putih tersorot lampu hangat dan bangku kayu',
+    width: 1080,
+    height: 1440,
+    objectPosition: '50% 44%',
+  },
+  {
+    id: 'night-courtyard',
+    src: '/images/kopi-loka/hero-night-courtyard.jpg',
+    alt: 'Halaman malam KOPI LOKA di bawah pepohonan ketapang tinggi tersorot lampu amber hangat',
+    width: 1600,
+    height: 900,
+    objectPosition: '50% 52%',
+  },
+  {
+    id: 'day-pavilion',
+    src: '/images/kopi-loka/day-pavilion-ketapang.jpg',
+    alt: 'Paviliun putih KOPI LOKA di siang hari yang rindang di bawah pohon ketapang',
+    width: 1200,
+    height: 1600,
+    objectPosition: '50% 42%',
+  },
+  {
+    id: 'slowbar-window',
+    src: '/images/kopi-loka/slowbar-window-qris.jpg',
+    alt: 'Jendela pemesanan kayu lipat dengan kanopi LOKA dan barista bertugas',
+    width: 1200,
+    height: 1600,
+    objectPosition: '50% 38%',
+  },
+  {
+    id: 'ketapang-canopy',
+    src: '/images/kopi-loka/ketapang-canopy-seating.jpg',
+    alt: 'Tajuk pohon ketapang teduh menaungi kursi lipat outdoor di halaman batu kerikil',
+    width: 1200,
+    height: 1600,
+    objectPosition: '50% 48%',
+  },
+];
 
 export const AREA_PHOTOS = {
   outdoor: {
@@ -106,7 +148,7 @@ export const SANCTUARY_GALLERY: GallerySlide[] = [
     height: 900,
     tag: 'Malam di Bawah Ketapang',
     caption:
-      'Halaman batu kerikil di bawah pepohonan ketapang tinggi dengan sorot lampu hangat 2700K sepanjang malam.',
+      'Halaman batu kerikil di bawah pepohonan ketapang tinggi dengan sorot lampu hangat sepanjang malam.',
   },
   {
     id: 'day-pavilion',
@@ -218,7 +260,105 @@ export const MENU_CATEGORIES: MenuCategory[] = [
 ];
 
 /**
- * All 33 verified items and exact IDR prices from KOPI LOKA's October 2026 physical menu.
+ * Cohesive studio editorial & authentic KOPI LOKA preview catalog.
+ * Swap any individual entry to real field-visit photography in one line.
+ */
+const STUDIO_PHOTOS: Record<string, MenuPhoto> = {
+  kopiSusu: {
+    src: '/images/menu-studio/kopi-susu-sebangku.jpg',
+    alt: 'Es kopi susu gula aren dingin di gelas bening',
+    width: 1200,
+    height: 900,
+    isStudioPreview: true,
+  },
+  scothCloud: {
+    src: '/images/menu-studio/scoth-cloud.jpg',
+    alt: 'Es kopi susu butterscotch dengan lapisan cold foam lembut',
+    width: 1200,
+    height: 900,
+    isStudioPreview: true,
+  },
+  tiramisuCookies: {
+    src: '/images/menu-studio/tiramisu-cookies.jpg',
+    alt: 'Es kopi tiramisu berlapis krim kakao dengan biskuit ladyfinger',
+    width: 1200,
+    height: 900,
+    isStudioPreview: true,
+  },
+  americanoOg: {
+    src: '/images/menu-studio/americano-og.jpg',
+    alt: 'Es Americano hitam dingin dengan krema espresso di atas es batu',
+    width: 1200,
+    height: 900,
+    isStudioPreview: true,
+  },
+  americanoFruity: {
+    src: '/images/menu-studio/americano-fruity.jpg',
+    alt: 'Es Americano racikan buah berry segar berlapis espresso',
+    width: 1200,
+    height: 900,
+    isStudioPreview: true,
+  },
+  matchaClassic: {
+    src: '/images/menu-studio/matcha-classic.jpg',
+    alt: 'Es susu matcha hijau berlapis susu dingin dan es batu',
+    width: 1200,
+    height: 900,
+    isStudioPreview: true,
+  },
+  pinkCloudMatcha: {
+    src: '/images/menu-studio/pink-cloud-matcha.jpg',
+    alt: 'Es matcha dingin ditutup krim foam stroberi merah muda',
+    width: 1200,
+    height: 900,
+    isStudioPreview: true,
+  },
+  saltBreadReal: {
+    src: '/images/kopi-loka/pastry-showcase-saltbread.jpg',
+    alt: 'Etalase kaca kayu berisi Salt Bread keemasan dan donat harian KOPI LOKA',
+    width: 939,
+    height: 1600,
+    isStudioPreview: false,
+  },
+  donutsStudio: {
+    src: '/images/menu-studio/donuts-cheesecake.jpg',
+    alt: 'Donat brioche krim cokelat dan stroberi di piring keramik matte',
+    width: 1200,
+    height: 900,
+    isStudioPreview: true,
+  },
+  sweetLocalSnack: {
+    src: '/images/menu-studio/sweet-local-snack.jpg',
+    alt: 'Pisang goreng gula aren hangat di piring keramik matte',
+    width: 1200,
+    height: 900,
+    isStudioPreview: true,
+  },
+  savoryPlatter: {
+    src: '/images/menu-studio/savory-platter.jpg',
+    alt: 'Mix platter kentang goreng, nugget, dan sosis hangat',
+    width: 1200,
+    height: 900,
+    isStudioPreview: true,
+  },
+  foodReal: {
+    src: '/images/kopi-loka/indoor-tori-miso-matcha.jpg',
+    alt: 'Hidangan hangat Tori Miso bersama minuman dingin di meja KOPI LOKA',
+    width: 1600,
+    height: 1200,
+    isStudioPreview: false,
+  },
+  nightCupsReal: {
+    src: '/images/kopi-loka/night-table-hangout.jpg',
+    alt: 'Minuman cokelat dingin dan es kopi di meja lipat KOPI LOKA',
+    width: 900,
+    height: 1600,
+    isStudioPreview: false,
+  },
+};
+
+/**
+ * All 35 verified items and exact IDR prices from KOPI LOKA's October 2026 physical menu.
  */
 export const MENU_ITEMS: MenuItem[] = [
   // 1. Coffee Milk
@@ -233,12 +373,7 @@ export const MENU_ITEMS: MenuItem[] = [
     isSignature: true,
     isDrink: true,
     servedIcedOnly: true,
-    photo: {
-      src: '/images/kopi-loka/night-table-hangout.jpg',
-      alt: 'Gelas es kopi susu KOPI LOKA di meja lipat hitam malam hari',
-      width: 900,
-      height: 1600,
-    },
+    photo: STUDIO_PHOTOS.kopiSusu,
   },
   {
     id: 'scoth',
@@ -250,6 +385,7 @@ export const MENU_ITEMS: MenuItem[] = [
     sensoryTags: ['Creamy & Bold', 'Manis Gurih'],
     isDrink: true,
     servedIcedOnly: true,
+    photo: STUDIO_PHOTOS.scothCloud,
   },
   {
     id: 'hazel',
@@ -261,6 +397,7 @@ export const MENU_ITEMS: MenuItem[] = [
     sensoryTags: ['Creamy & Bold'],
     isDrink: true,
     servedIcedOnly: true,
+    photo: STUDIO_PHOTOS.kopiSusu,
   },
   {
     id: 'caramela',
@@ -272,6 +409,7 @@ export const MENU_ITEMS: MenuItem[] = [
     sensoryTags: ['Creamy & Bold', 'Ringan & Manis'],
     isDrink: true,
     servedIcedOnly: true,
+    photo: STUDIO_PHOTOS.kopiSusu,
   },
   {
     id: 'scoth-and-cloud',
@@ -284,6 +422,7 @@ export const MENU_ITEMS: MenuItem[] = [
     isSignature: true,
     isDrink: true,
     servedIcedOnly: true,
+    photo: STUDIO_PHOTOS.scothCloud,
   },
   {
     id: 'tiramisu-cookies',
@@ -296,12 +435,7 @@ export const MENU_ITEMS: MenuItem[] = [
     isSignature: true,
     isDrink: true,
     servedIcedOnly: true,
-    photo: {
-      src: '/images/kopi-loka/coffee-mixplatter-pisang.jpg',
-      alt: 'Tiramisu Cookies dengan biskuit ladyfinger, Mix Platter, dan Pisang Aren di meja KOPI LOKA',
-      width: 1200,
-      height: 1600,
-    },
+    photo: STUDIO_PHOTOS.tiramisuCookies,
   },
 
   // 2. Americano
@@ -315,6 +449,7 @@ export const MENU_ITEMS: MenuItem[] = [
     sensoryTags: ['Klasik Tanpa Gula'],
     isDrink: true,
     servedIcedOnly: true,
+    photo: STUDIO_PHOTOS.americanoOg,
   },
   {
     id: 'peach-splash',
@@ -326,6 +461,7 @@ export const MENU_ITEMS: MenuItem[] = [
     sensoryTags: ['Segar & Fruity'],
     isDrink: true,
     servedIcedOnly: true,
+    photo: STUDIO_PHOTOS.americanoFruity,
   },
   {
     id: 'berry-breeze',
@@ -338,9 +474,10 @@ export const MENU_ITEMS: MenuItem[] = [
     isSignature: true,
     isDrink: true,
     servedIcedOnly: true,
+    photo: STUDIO_PHOTOS.americanoFruity,
   },
 
-  // 3. Matcha (All explicitly marked pre-mixed per verified Maps review)
+  // 3. Matcha
   {
     id: 'matcha-original',
     name: 'Matcha',
@@ -352,6 +489,7 @@ export const MENU_ITEMS: MenuItem[] = [
     isDrink: true,
     servedIcedOnly: true,
     isPremixedSweet: true,
+    photo: STUDIO_PHOTOS.matchaClassic,
   },
   {
     id: 'cornmilk-matcha',
@@ -364,6 +502,7 @@ export const MENU_ITEMS: MenuItem[] = [
     isDrink: true,
     servedIcedOnly: true,
     isPremixedSweet: true,
+    photo: STUDIO_PHOTOS.matchaClassic,
   },
   {
     id: 'pink-cloud-matcha',
@@ -377,12 +516,7 @@ export const MENU_ITEMS: MenuItem[] = [
     isDrink: true,
     servedIcedOnly: true,
     isPremixedSweet: true,
-    photo: {
-      src: '/images/kopi-loka/indoor-tori-miso-matcha.jpg',
-      alt: 'Pink Cloud Matcha bersama Tori Miso dan es kopi di meja indoor KOPI LOKA',
-      width: 1600,
-      height: 1200,
-    },
+    photo: STUDIO_PHOTOS.pinkCloudMatcha,
   },
 
   // 4. Refreshers
@@ -395,6 +529,7 @@ export const MENU_ITEMS: MenuItem[] = [
     sensoryTags: ['Klasik Tanpa Gula'],
     isDrink: true,
     servedIcedOnly: true,
+    photo: STUDIO_PHOTOS.americanoOg,
   },
   {
     id: 'lychee-tea',
@@ -405,6 +540,7 @@ export const MENU_ITEMS: MenuItem[] = [
     sensoryTags: ['Segar & Fruity'],
     isDrink: true,
     servedIcedOnly: true,
+    photo: STUDIO_PHOTOS.americanoFruity,
   },
   {
     id: 'mango-fizzz',
@@ -415,6 +551,7 @@ export const MENU_ITEMS: MenuItem[] = [
     sensoryTags: ['Segar & Fruity'],
     isDrink: true,
     servedIcedOnly: true,
+    photo: STUDIO_PHOTOS.americanoFruity,
   },
   {
     id: 'sun-kiss-punch',
@@ -425,6 +562,7 @@ export const MENU_ITEMS: MenuItem[] = [
     sensoryTags: ['Segar & Fruity'],
     isDrink: true,
     servedIcedOnly: true,
+    photo: STUDIO_PHOTOS.americanoFruity,
   },
   {
     id: 'cornmilk',
@@ -435,6 +573,7 @@ export const MENU_ITEMS: MenuItem[] = [
     sensoryTags: ['Manis Gurih'],
     isDrink: true,
     servedIcedOnly: true,
+    photo: STUDIO_PHOTOS.scothCloud,
   },
   {
     id: 'chocolate-hazelnut',
@@ -445,6 +584,7 @@ export const MENU_ITEMS: MenuItem[] = [
     sensoryTags: ['Creamy & Bold', 'Ringan & Manis'],
     isDrink: true,
     servedIcedOnly: true,
+    photo: STUDIO_PHOTOS.nightCupsReal,
   },
 
   // 5. Sweet Bites
@@ -458,12 +598,7 @@ export const MENU_ITEMS: MenuItem[] = [
     sensoryTags: ['Manis Gurih'],
     isSignature: true,
     isDrink: false,
-    photo: {
-      src: '/images/kopi-loka/pastry-showcase-saltbread.jpg',
-      alt: 'Etalase kaca kayu berisi Salt Bread keemasan, Donat Blackforest, dan Donat Strawberry KOPI LOKA',
-      width: 939,
-      height: 1600,
-    },
+    photo: STUDIO_PHOTOS.saltBreadReal,
   },
   {
     id: 'donut-blackforest',
@@ -473,6 +608,7 @@ export const MENU_ITEMS: MenuItem[] = [
     description: 'Donat empuk bertabur cokelat serut dan krim manis dari etalase harian KOPI LOKA.',
     sensoryTags: ['Ringan & Manis'],
     isDrink: false,
+    photo: STUDIO_PHOTOS.donutsStudio,
   },
   {
     id: 'donut-strawberry',
@@ -482,12 +618,7 @@ export const MENU_ITEMS: MenuItem[] = [
     description: 'Donat lembut berlapis krim segar dan potongan stroberi manis.',
     sensoryTags: ['Ringan & Manis'],
     isDrink: false,
-    photo: {
-      src: '/images/kopi-loka/donuts-camping-table.jpg',
-      alt: 'Dua donat gula halus dengan kertas alas LOKA bersama es kopi di meja lipat outdoor',
-      width: 900,
-      height: 1600,
-    },
+    photo: STUDIO_PHOTOS.donutsStudio,
   },
   {
     id: 'croissant',
@@ -497,6 +628,7 @@ export const MENU_ITEMS: MenuItem[] = [
     description: 'Pastry mentega berlapis renyah, teman klasik untuk kopi susu pagi maupun malam.',
     sensoryTags: ['Manis Gurih'],
     isDrink: false,
+    photo: STUDIO_PHOTOS.saltBreadReal,
   },
   {
     id: 'cheesecake',
@@ -506,6 +638,7 @@ export const MENU_ITEMS: MenuItem[] = [
     description: 'Potongan cheesecake lembut dan kaya rasa yang jadi favorit pencinta dessert di KOPI LOKA.',
     sensoryTags: ['Ringan & Manis', 'Creamy & Bold'],
     isDrink: false,
+    photo: STUDIO_PHOTOS.donutsStudio,
   },
 
   // 6. Snack
@@ -517,6 +650,7 @@ export const MENU_ITEMS: MenuItem[] = [
     description: 'Pisang goreng hangat dengan taburan gula aren karamel yang manis legit.',
     sensoryTags: ['Manis Gurih', 'Gurih Teman Nugas'],
     isDrink: false,
+    photo: STUDIO_PHOTOS.sweetLocalSnack,
   },
   {
     id: 'ketan-susu',
@@ -526,6 +660,7 @@ export const MENU_ITEMS: MenuItem[] = [
     description: 'Ketan hangat pulen disiram susu kental manis, comfort snack klasik malam Purwokerto.',
     sensoryTags: ['Manis Gurih', 'Kenyang Malam'],
     isDrink: false,
+    photo: STUDIO_PHOTOS.sweetLocalSnack,
   },
   {
     id: 'french-fries',
@@ -535,6 +670,7 @@ export const MENU_ITEMS: MenuItem[] = [
     description: 'Kentang goreng crinkle renyah hangat untuk camilan santai sambil ngobrol.',
     sensoryTags: ['Gurih Teman Nugas'],
     isDrink: false,
+    photo: STUDIO_PHOTOS.savoryPlatter,
   },
   {
     id: 'dimsum',
@@ -544,6 +680,7 @@ export const MENU_ITEMS: MenuItem[] = [
     description: 'Dimsum kukus hangat gurih dengan saus cocolan untuk pengganjal lapar ringan.',
     sensoryTags: ['Gurih Teman Nugas'],
     isDrink: false,
+    photo: STUDIO_PHOTOS.savoryPlatter,
   },
   {
     id: 'wonton-goreng',
@@ -553,6 +690,7 @@ export const MENU_ITEMS: MenuItem[] = [
     description: 'Pangsit goreng renyah gurih yang cocok dibagi beramai-ramai di meja lipat.',
     sensoryTags: ['Gurih Teman Nugas'],
     isDrink: false,
+    photo: STUDIO_PHOTOS.savoryPlatter,
   },
   {
     id: 'mix-platter',
@@ -562,6 +700,7 @@ export const MENU_ITEMS: MenuItem[] = [
     description: 'Satu porsi berbagi berisi kentang goreng, sosis, dan nugget renyah.',
     sensoryTags: ['Gurih Teman Nugas', 'Kenyang Malam'],
     isDrink: false,
+    photo: STUDIO_PHOTOS.savoryPlatter,
   },
 
   // 7. Pasta
@@ -573,6 +712,7 @@ export const MENU_ITEMS: MenuItem[] = [
     description: 'Pasta saus krim keju gurih hangat yang nyaman disantap malam hari.',
     sensoryTags: ['Creamy & Bold', 'Kenyang Malam'],
     isDrink: false,
+    photo: STUDIO_PHOTOS.foodReal,
   },
   {
     id: 'pasta-bolognese',
@@ -582,6 +722,7 @@ export const MENU_ITEMS: MenuItem[] = [
     description: 'Pasta saus tomat daging gurih dengan rasa seimbang dan porsi pas.',
     sensoryTags: ['Kenyang Malam'],
     isDrink: false,
+    photo: STUDIO_PHOTOS.foodReal,
   },
 
   // 8. Food
@@ -595,6 +736,7 @@ export const MENU_ITEMS: MenuItem[] = [
     sensoryTags: ['Kenyang Malam', 'Gurih Teman Nugas'],
     isSignature: true,
     isDrink: false,
+    photo: STUDIO_PHOTOS.foodReal,
   },
   {
     id: 'bubur-ayam',
@@ -605,6 +747,7 @@ export const MENU_ITEMS: MenuItem[] = [
       'Semangkuk bubur ayam hangat yang dicari saat dini hari atau sarapan pagi habis olahraga.',
     sensoryTags: ['Kenyang Malam'],
     isDrink: false,
+    photo: STUDIO_PHOTOS.foodReal,
   },
   {
     id: 'nasi-kulit',
@@ -614,6 +757,7 @@ export const MENU_ITEMS: MenuItem[] = [
     description: 'Nasi hangat dengan kulit ayam goreng renyah gurih pengganjal lapar malam.',
     sensoryTags: ['Kenyang Malam', 'Gurih Teman Nugas'],
     isDrink: false,
+    photo: STUDIO_PHOTOS.foodReal,
   },
   {
     id: 'ayam-lada-hitam',
@@ -623,5 +767,6 @@ export const MENU_ITEMS: MenuItem[] = [
     description: 'Nasi ayam saus lada hitam hangat dengan rasa pedas lada yang menggugah selera.',
     sensoryTags: ['Kenyang Malam'],
     isDrink: false,
+    photo: STUDIO_PHOTOS.foodReal,
   },
 ];

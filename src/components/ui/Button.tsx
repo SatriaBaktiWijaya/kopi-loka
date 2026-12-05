@@ -1,20 +1,22 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react';
 
-type Variant = 'primary' | 'secondary' | 'ghost';
+type Variant = 'primary' | 'dark' | 'secondary' | 'ghost';
 type Size = 'md' | 'sm';
 
 const VARIANT_CLASSES: Record<Variant, string> = {
   primary:
-    'bg-tungsten text-espresso font-semibold border border-tungsten hover:bg-terracotta hover:border-terracotta disabled:opacity-45 disabled:hover:bg-tungsten',
+    'bg-lassie text-white font-semibold border border-lassie hover:bg-lassie-hover hover:border-lassie-hover disabled:opacity-45',
+  dark:
+    'bg-charcoal text-white font-semibold border border-charcoal hover:bg-charcoal/90 disabled:opacity-45',
   secondary:
-    'bg-charcoal/85 text-stucco font-medium border border-control hover:border-tungsten-soft hover:bg-charcoal disabled:opacity-45',
+    'bg-white text-charcoal font-medium border border-control hover:border-charcoal hover:bg-sand/50 disabled:opacity-45',
   ghost:
-    'bg-transparent text-crema font-medium border border-transparent hover:text-stucco hover:bg-charcoal/70 disabled:opacity-45',
+    'bg-transparent text-stone-ink font-medium border border-transparent hover:text-charcoal hover:bg-sand disabled:opacity-45',
 };
 
 const SIZE_CLASSES: Record<Size, string> = {
-  md: 'min-h-[44px] px-5 py-2.5 text-sm rounded-[8px]',
-  sm: 'min-h-[44px] px-3.5 py-2 text-sm rounded-[8px]',
+  md: 'min-h-[44px] px-5 py-2.5 text-sm rounded-full',
+  sm: 'min-h-[44px] px-4 py-2 text-sm rounded-full',
 };
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {

@@ -1,34 +1,36 @@
 {
   "color": {
     "primitive": {
-      "espresso-950": { "$value": "#110E0C", "$type": "color", "$description": "Midnight courtyard espresso canvas" },
-      "espresso-900": { "$value": "#1B1613", "$type": "color", "$description": "Charcoal-brown menu board surface" },
-      "espresso-800": { "$value": "#251F1B", "$type": "color", "$description": "Matte-black camping chair and input surface" },
-      "espresso-700": { "$value": "#362D27", "$type": "color", "$description": "Subtle structural hairline border" },
-      "taupe-500": { "$value": "#78695C", "$type": "color", "$description": "WCAG 1.4.11 compliant control border (>= 3:1 across all dark grounds)" },
-      "stucco-100": { "$value": "#F4EDE4", "$type": "color", "$description": "Warm kamprot limewash stucco primary ink" },
-      "crema-300": { "$value": "#C4B5A5", "$type": "color", "$description": "Warm crema secondary body ink" },
-      "crema-400": { "$value": "#9E8E7E", "$type": "color", "$description": "Muted metadata and caption ink" },
-      "tungsten-400": { "$value": "#E09145", "$type": "color", "$description": "2700K architectural downlight amber accent" },
-      "tungsten-300": { "$value": "#F2B872", "$type": "color", "$description": "Soft tungsten highlight text on dark ground" },
-      "terracotta-500": { "$value": "#C96F3B", "$type": "color", "$description": "Roof fascia and barista vest warm terracotta" },
-      "ketapang-400": { "$value": "#74B881", "$type": "color", "$description": "Ketapang leaf sage reserved strictly for live 24-hour status" },
-      "clay-error-400": { "$value": "#F07A6E", "$type": "color", "$description": "Warm terracotta-red form validation error ink" }
+      "paper-50": { "$value": "#FAF9F6", "$type": "color", "$description": "Lassie-inspired warm editorial paper canvas" },
+      "white-0": { "$value": "#FFFFFF", "$type": "color", "$description": "Elevated white pills, cards, and sheets" },
+      "sand-100": { "$value": "#F2EFE9", "$type": "color", "$description": "Warm sand alternating band and studio backdrop" },
+      "hairline-200": { "$value": "#E4DFD7", "$type": "color", "$description": "Subtle editorial structural hairline divider" },
+      "control-500": { "$value": "#8A837A", "$type": "color", "$description": "WCAG 1.4.11 compliant interactive control border" },
+      "charcoal-950": { "$value": "#171614", "$type": "color", "$description": "Primary deep charcoal ink and high-contrast pill fill" },
+      "stone-600": { "$value": "#57534E", "$type": "color", "$description": "Secondary body ink and sensory descriptions" },
+      "stone-500": { "$value": "#6E6861", "$type": "color", "$description": "Muted metadata, kickers, and helper text" },
+      "orange-600": { "$value": "#C9490B", "$type": "color", "$description": "Lassie warm burnt orange CTA fill (4.73:1 with white ink)" },
+      "orange-700": { "$value": "#B23F08", "$type": "color", "$description": "Lassie burnt orange hover and active state" },
+      "orange-text-700": { "$value": "#C2410C", "$type": "color", "$description": "Burnt orange accent link on light paper (4.92:1)" },
+      "orange-vivid-500": { "$value": "#F26419", "$type": "color", "$description": "Vivid Lassie orange decorative rule or charcoal-ink fill" },
+      "ketapang-800": { "$value": "#166534", "$type": "color", "$description": "Ketapang leaf forest green for 24-hour live status on light surfaces" },
+      "ketapang-400": { "$value": "#74B881", "$type": "color", "$description": "Ketapang leaf sage dot on dark Hero photo scrim" },
+      "clay-error-700": { "$value": "#B91C1C", "$type": "color", "$description": "WCAG AA form validation error ink on white surface" }
     },
     "semantic": {
-      "bg-canvas": { "$value": "{color.primitive.espresso-950}", "$type": "color", "$description": "Primary page background" },
-      "bg-surface": { "$value": "{color.primitive.espresso-900}", "$type": "color", "$description": "Card and drawer background" },
-      "bg-control": { "$value": "{color.primitive.espresso-800}", "$type": "color", "$description": "Input and chip background" },
-      "border-divider": { "$value": "{color.primitive.espresso-700}", "$type": "color", "$description": "Hairline divider" },
-      "border-interactive": { "$value": "{color.primitive.taupe-500}", "$type": "color", "$description": "Interactive control boundary" },
-      "text-primary": { "$value": "{color.primitive.stucco-100}", "$type": "color", "$description": "Primary text" },
-      "text-secondary": { "$value": "{color.primitive.crema-300}", "$type": "color", "$description": "Secondary text" },
-      "text-muted": { "$value": "{color.primitive.crema-400}", "$type": "color", "$description": "Muted metadata text" },
-      "accent-primary": { "$value": "{color.primitive.tungsten-400}", "$type": "color", "$description": "Primary CTA fill and focus ring" },
-      "accent-hover": { "$value": "{color.primitive.terracotta-500}", "$type": "color", "$description": "Primary CTA hover and pressed state" },
-      "accent-text": { "$value": "{color.primitive.tungsten-300}", "$type": "color", "$description": "Accent text on dark surfaces" },
-      "status-open": { "$value": "{color.primitive.ketapang-400}", "$type": "color", "$description": "Real 24-hour open status" },
-      "status-error": { "$value": "{color.primitive.clay-error-400}", "$type": "color", "$description": "Validation error feedback" }
+      "bg-canvas": { "$value": "{color.primitive.paper-50}", "$type": "color", "$description": "Primary page background" },
+      "bg-surface": { "$value": "{color.primitive.white-0}", "$type": "color", "$description": "Card, pill, and drawer background" },
+      "bg-subtle": { "$value": "{color.primitive.sand-100}", "$type": "color", "$description": "Secondary warm sand section ground" },
+      "border-divider": { "$value": "{color.primitive.hairline-200}", "$type": "color", "$description": "Hairline divider" },
+      "border-interactive": { "$value": "{color.primitive.control-500}", "$type": "color", "$description": "Interactive control boundary" },
+      "text-primary": { "$value": "{color.primitive.charcoal-950}", "$type": "color", "$description": "Primary ink" },
+      "text-secondary": { "$value": "{color.primitive.stone-600}", "$type": "color", "$description": "Secondary body ink" },
+      "text-muted": { "$value": "{color.primitive.stone-500}", "$type": "color", "$description": "Muted metadata ink" },
+      "accent-primary": { "$value": "{color.primitive.orange-600}", "$type": "color", "$description": "Primary CTA fill and active tab underline" },
+      "accent-hover": { "$value": "{color.primitive.orange-700}", "$type": "color", "$description": "Primary CTA hover state" },
+      "accent-text": { "$value": "{color.primitive.orange-text-700}", "$type": "color", "$description": "Accent text link on light surfaces" },
+      "status-open": { "$value": "{color.primitive.ketapang-800}", "$type": "color", "$description": "Real 24-hour open status" },
+      "status-error": { "$value": "{color.primitive.clay-error-700}", "$type": "color", "$description": "Validation error feedback" }
     }
   },
   "spacing": {
@@ -43,9 +45,9 @@
     "24": { "$value": { "value": 96, "unit": "px" }, "$type": "dimension", "$description": "Major editorial chapter separation" }
   },
   "radius": {
-    "control": { "$value": { "value": 8, "unit": "px" }, "$type": "dimension", "$description": "Buttons and form inputs" },
-    "card": { "$value": { "value": 12, "unit": "px" }, "$type": "dimension", "$description": "Menu rows and info panels" },
-    "sheet": { "$value": { "value": 16, "unit": "px" }, "$type": "dimension", "$description": "Bottom sheets and modals" },
-    "pill": { "$value": { "value": 9999, "unit": "px" }, "$type": "dimension", "$description": "Compact filter chips only" }
+    "control": { "$value": { "value": 10, "unit": "px" }, "$type": "dimension", "$description": "Form inputs and segmented toggles" },
+    "card": { "$value": { "value": 14, "unit": "px" }, "$type": "dimension", "$description": "Editorial cards and preview frames" },
+    "sheet": { "$value": { "value": 20, "unit": "px" }, "$type": "dimension", "$description": "Bottom sheets and hero stage frame" },
+    "pill": { "$value": { "value": 9999, "unit": "px" }, "$type": "dimension", "$description": "Lassie floating pills and primary CTAs" }
   }
 }

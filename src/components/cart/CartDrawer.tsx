@@ -43,11 +43,6 @@ const PICKUP_ETAS: PickupEta[] = [
 
 const PAYMENT_OPTIONS: PaymentPreference[] = ['QRIS di Kasir', 'Tunai'];
 
-/**
- * Order Bag & WhatsApp Ticket Drawer inspired by Blank Street Bag (Mobbin):
- * crisp item cards with customization summary, Edit pill, trash/minus-plus stepper,
- * honest onBlur validation, and zero-commission WhatsApp payload builder.
- */
 export function CartDrawer({ open, onClose, onEditCartItem }: CartDrawerProps) {
   const { items, subtotal, updateQuantity, removeItem, clearCart, showNotice } =
     useCart();
@@ -113,8 +108,8 @@ export function CartDrawer({ open, onClose, onEditCartItem }: CartDrawerProps) {
         items.length > 0 && (
           <div className="space-y-3">
             <div className="flex items-baseline justify-between">
-              <span className="text-sm text-crema">Estimasi Total (Bayar di Kasir)</span>
-              <span className="font-mono-tabular text-lg font-semibold text-tungsten-soft">
+              <span className="text-sm text-stone-ink">Estimasi Total (Bayar di Kasir)</span>
+              <span className="font-mono-tabular text-lg font-semibold text-charcoal">
                 {formatRupiah(subtotal)}
               </span>
             </div>
@@ -123,7 +118,7 @@ export function CartDrawer({ open, onClose, onEditCartItem }: CartDrawerProps) {
               <Button
                 variant="primary"
                 onClick={handleSendWhatsApp}
-                className="flex-1"
+                className="flex-1 min-h-[46px]"
               >
                 <MessageCircle className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                 Kirim Pesanan ke WhatsApp
@@ -147,10 +142,9 @@ export function CartDrawer({ open, onClose, onEditCartItem }: CartDrawerProps) {
       }
     >
       {items.length === 0 ? (
-        /* Explicit Empty State (R-27) */
         <div className="py-10 text-center">
-          <p className="font-display text-xl text-stucco">Keranjang masih kosong</p>
-          <p className="mt-2 text-sm text-crema">
+          <p className="font-display text-2xl text-charcoal">Keranjang masih kosong</p>
+          <p className="mt-2 text-sm text-stone-ink">
             Pilih es kopi, matcha, atau camilan hangat dulu dari daftar menu KOPI LOKA.
           </p>
           <div className="mt-5">
@@ -161,10 +155,9 @@ export function CartDrawer({ open, onClose, onEditCartItem }: CartDrawerProps) {
         </div>
       ) : (
         <div className="space-y-6">
-          {/* Order Item Cards (Blank Street Bag inspired) */}
           <div>
             <div className="mb-2.5 flex items-center justify-between">
-              <h3 className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">
+              <h3 className="font-mono-tabular text-xs font-medium uppercase tracking-[0.12em] text-muted">
                 Detail Item ({items.length})
               </h3>
               <button
@@ -180,15 +173,28 @@ export function CartDrawer({ open, onClose, onEditCartItem }: CartDrawerProps) {
               {items.map((entry) => (
                 <div
                   key={entry.cartKey}
-                  className="rounded-[12px] border border-subtle bg-espresso p-3.5"
+                  className="rounded-[14px] border border-hairline bg-paper p-3.5"
                 >
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="text-sm font-semibold text-stucco">
-                        {entry.item.name}
-                      </p>
+                  <div className="flex items-start gap-3">
+                    <img
+                      src={entry.item.photo.src}
+                      alt=""
+                      width={48}
+                      height={48}
+                      className="h-12 w-12 shrink-0 rounded-[8px] object-cover bg-sand"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-start justify-between gap-2">
+                        <p className="text-sm font-semibold text-charcoal">
+                          {entry.item.name}
+                        </p>
+                        <span className="font-mono-tabular shrink-0 text-sm font-medium text-charcoal">
+                          {formatRupiah(entry.item.price * entry.quantity)}
+                        </span>
+                      </div>
+
                       {entry.item.isDrink && (
-                        <p className="mt-0.5 text-xs text-crema">
+                        <p className="mt-0.5 text-xs text-stone-ink">
                           {entry.iceLevel ?? 'Normal Ice'} &bull;{' '}
                           {entry.item.isPremixedSweet
                             ? 'Pre-Mixed Resep Standar'
@@ -196,27 +202,24 @@ export function CartDrawer({ open, onClose, onEditCartItem }: CartDrawerProps) {
                         </p>
                       )}
                       {entry.note && (
-                        <p className="mt-1 break-words text-xs text-tungsten-soft">
+                        <p className="mt-1 break-words text-xs text-lassie-text">
                           Catatan: {entry.note}
                         </p>
                       )}
                     </div>
-                    <span className="font-mono-tabular shrink-0 text-sm font-medium text-stucco">
-                      {formatRupiah(entry.item.price * entry.quantity)}
-                    </span>
                   </div>
 
                   <div className="mt-3 flex items-center justify-between gap-2">
                     <button
                       type="button"
                       onClick={() => onEditCartItem(entry)}
-                      className="tactile-press inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-subtle bg-charcoal px-3 text-xs font-medium text-crema hover:border-control hover:text-stucco"
+                      className="tactile-press inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-hairline bg-white px-3 text-xs font-medium text-stone-ink hover:border-charcoal hover:text-charcoal"
                     >
                       <Pencil className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" />
                       Ubah
                     </button>
 
-                    <div className="flex items-center gap-1 rounded-full border border-control bg-charcoal p-0.5">
+                    <div className="flex items-center gap-1 rounded-full border border-hairline bg-white p-0.5">
                       <button
                         type="button"
                         onClick={() =>
@@ -229,7 +232,7 @@ export function CartDrawer({ open, onClose, onEditCartItem }: CartDrawerProps) {
                             ? `Hapus ${entry.item.name}`
                             : `Kurangi jumlah ${entry.item.name}`
                         }
-                        className="tactile-press flex h-9 w-9 items-center justify-center rounded-full text-stucco hover:bg-roast"
+                        className="tactile-press flex h-9 w-9 items-center justify-center rounded-full text-charcoal hover:bg-sand"
                       >
                         {entry.quantity === 1 ? (
                           <Trash2 className="h-3.5 w-3.5 text-clay-error" strokeWidth={1.75} aria-hidden="true" />
@@ -237,14 +240,14 @@ export function CartDrawer({ open, onClose, onEditCartItem }: CartDrawerProps) {
                           <Minus className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
                         )}
                       </button>
-                      <span className="font-mono-tabular min-w-[1.75rem] text-center text-xs font-semibold text-stucco">
+                      <span className="font-mono-tabular min-w-[1.75rem] text-center text-xs font-semibold text-charcoal">
                         {entry.quantity}
                       </span>
                       <button
                         type="button"
                         onClick={() => updateQuantity(entry.cartKey, 1)}
                         aria-label={`Tambah jumlah ${entry.item.name}`}
-                        className="tactile-press flex h-9 w-9 items-center justify-center rounded-full text-stucco hover:bg-roast"
+                        className="tactile-press flex h-9 w-9 items-center justify-center rounded-full text-charcoal hover:bg-sand"
                       >
                         <Plus className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
                       </button>
@@ -255,10 +258,9 @@ export function CartDrawer({ open, onClose, onEditCartItem }: CartDrawerProps) {
             </div>
           </div>
 
-          {/* Fulfillment & Customer Form (Single column vertical flow, visible labels) */}
-          <div className="space-y-4 border-t border-subtle pt-5">
+          <div className="space-y-4 border-t border-hairline pt-5">
             <div>
-              <span className="mb-2 block text-sm font-semibold text-stucco">
+              <span className="mb-2 block text-sm font-semibold text-charcoal">
                 Cara pengambilan
               </span>
               <div className="grid grid-cols-2 gap-2">
@@ -277,10 +279,10 @@ export function CartDrawer({ open, onClose, onEditCartItem }: CartDrawerProps) {
                       onClick={() =>
                         setDetails((prev) => ({ ...prev, fulfillment: mode.id }))
                       }
-                      className={`tactile-press min-h-[44px] rounded-[8px] border text-sm font-medium ${
+                      className={`tactile-press min-h-[44px] rounded-full border text-sm font-medium ${
                         active
-                          ? 'border-tungsten bg-tungsten text-espresso font-semibold'
-                          : 'border-control bg-charcoal text-stucco hover:border-tungsten-soft'
+                          ? 'border-charcoal bg-charcoal text-white font-semibold'
+                          : 'border-control bg-white text-charcoal hover:bg-sand'
                       }`}
                     >
                       {mode.label}
@@ -290,13 +292,12 @@ export function CartDrawer({ open, onClose, onEditCartItem }: CartDrawerProps) {
               </div>
             </div>
 
-            {/* Customer Name (Required, validated onBlur & submit) */}
             <div>
               <label
                 htmlFor="order-customer-name"
-                className="mb-1.5 block text-sm font-semibold text-stucco"
+                className="mb-1.5 block text-sm font-semibold text-charcoal"
               >
-                Nama pemesan <span className="text-tungsten-soft">*</span>
+                Nama pemesan <span className="text-lassie-text">*</span>
               </label>
               <input
                 id="order-customer-name"
@@ -314,8 +315,8 @@ export function CartDrawer({ open, onClose, onEditCartItem }: CartDrawerProps) {
                 aria-describedby={nameError ? 'order-name-error' : undefined}
                 placeholder="Nama panggilan kamu"
                 autoComplete="given-name"
-                className={`min-h-[44px] w-full rounded-[8px] border bg-charcoal px-3.5 text-base text-stucco placeholder:text-muted ${
-                  nameError ? 'border-clay-error' : 'border-control focus:border-tungsten'
+                className={`min-h-[44px] w-full rounded-[10px] border bg-paper px-3.5 text-base text-charcoal placeholder:text-muted focus:bg-white ${
+                  nameError ? 'border-clay-error' : 'border-control focus:border-charcoal'
                 }`}
               />
               {nameError && (
@@ -333,7 +334,7 @@ export function CartDrawer({ open, onClose, onEditCartItem }: CartDrawerProps) {
             {details.fulfillment === 'dine-in' ? (
               <>
                 <div>
-                  <span className="mb-2 block text-sm font-semibold text-stucco">
+                  <span className="mb-2 block text-sm font-semibold text-charcoal">
                     Area duduk
                   </span>
                   <div className="flex flex-wrap gap-2">
@@ -347,10 +348,10 @@ export function CartDrawer({ open, onClose, onEditCartItem }: CartDrawerProps) {
                           onClick={() =>
                             setDetails((prev) => ({ ...prev, seatingArea: area }))
                           }
-                          className={`tactile-press min-h-[44px] rounded-[8px] border px-3 text-xs sm:text-sm font-medium ${
+                          className={`tactile-press min-h-[44px] rounded-full border px-3.5 text-xs sm:text-sm font-medium ${
                             active
-                              ? 'border-tungsten bg-charcoal text-tungsten-soft'
-                              : 'border-subtle bg-espresso text-crema hover:border-control'
+                              ? 'border-lassie bg-sand text-lassie-text font-semibold'
+                              : 'border-hairline bg-white text-stone-ink hover:border-control'
                           }`}
                         >
                           {area}
@@ -363,7 +364,7 @@ export function CartDrawer({ open, onClose, onEditCartItem }: CartDrawerProps) {
                 <div>
                   <label
                     htmlFor="order-spot-label"
-                    className="mb-1.5 block text-sm font-semibold text-stucco"
+                    className="mb-1.5 block text-sm font-semibold text-charcoal"
                   >
                     Patokan meja atau posisi duduk (opsional)
                   </label>
@@ -378,13 +379,13 @@ export function CartDrawer({ open, onClose, onEditCartItem }: CartDrawerProps) {
                       }))
                     }
                     placeholder="Contoh: Kursi dekat cermin atau Meja indoor"
-                    className="min-h-[44px] w-full rounded-[8px] border border-control bg-charcoal px-3.5 text-base text-stucco placeholder:text-muted focus:border-tungsten"
+                    className="min-h-[44px] w-full rounded-[10px] border border-control bg-paper px-3.5 text-base text-charcoal placeholder:text-muted focus:border-charcoal focus:bg-white"
                   />
                 </div>
               </>
             ) : (
               <div>
-                <span className="mb-2 block text-sm font-semibold text-stucco">
+                <span className="mb-2 block text-sm font-semibold text-charcoal">
                   Estimasi tiba di jendela kasir
                 </span>
                 <div className="grid grid-cols-3 gap-2">
@@ -398,10 +399,10 @@ export function CartDrawer({ open, onClose, onEditCartItem }: CartDrawerProps) {
                         onClick={() =>
                           setDetails((prev) => ({ ...prev, pickupEta: eta }))
                         }
-                        className={`tactile-press min-h-[44px] rounded-[8px] border px-2 text-xs font-medium ${
+                        className={`tactile-press min-h-[44px] rounded-full border px-2 text-xs font-medium ${
                           active
-                            ? 'border-tungsten bg-charcoal text-tungsten-soft'
-                            : 'border-subtle bg-espresso text-crema hover:border-control'
+                            ? 'border-lassie bg-sand text-lassie-text font-semibold'
+                            : 'border-hairline bg-white text-stone-ink hover:border-control'
                         }`}
                       >
                         {eta}
@@ -412,9 +413,8 @@ export function CartDrawer({ open, onClose, onEditCartItem }: CartDrawerProps) {
               </div>
             )}
 
-            {/* Payment Preference */}
             <div>
-              <span className="mb-2 block text-sm font-semibold text-stucco">
+              <span className="mb-2 block text-sm font-semibold text-charcoal">
                 Rencana pembayaran di kasir
               </span>
               <div className="grid grid-cols-2 gap-2">
@@ -428,10 +428,10 @@ export function CartDrawer({ open, onClose, onEditCartItem }: CartDrawerProps) {
                       onClick={() =>
                         setDetails((prev) => ({ ...prev, paymentMethod: option }))
                       }
-                      className={`tactile-press min-h-[44px] rounded-[8px] border text-sm font-medium ${
+                      className={`tactile-press min-h-[44px] rounded-full border text-sm font-medium ${
                         active
-                          ? 'border-tungsten bg-charcoal text-tungsten-soft'
-                          : 'border-subtle bg-espresso text-crema hover:border-control'
+                          ? 'border-lassie bg-sand text-lassie-text font-semibold'
+                          : 'border-hairline bg-white text-stone-ink hover:border-control'
                       }`}
                     >
                       {option}
@@ -441,11 +441,10 @@ export function CartDrawer({ open, onClose, onEditCartItem }: CartDrawerProps) {
               </div>
             </div>
 
-            {/* General Note */}
             <div>
               <label
                 htmlFor="order-general-note"
-                className="mb-1.5 block text-sm font-semibold text-stucco"
+                className="mb-1.5 block text-sm font-semibold text-charcoal"
               >
                 Catatan tambahan (opsional)
               </label>
@@ -457,17 +456,16 @@ export function CartDrawer({ open, onClose, onEditCartItem }: CartDrawerProps) {
                   setDetails((prev) => ({ ...prev, generalNote: event.target.value }))
                 }
                 placeholder="Contoh: Boleh kabari kalau sudah siap diambil"
-                className="min-h-[44px] w-full rounded-[8px] border border-control bg-charcoal px-3.5 text-base text-stucco placeholder:text-muted focus:border-tungsten"
+                className="min-h-[44px] w-full rounded-[10px] border border-control bg-paper px-3.5 text-base text-charcoal placeholder:text-muted focus:border-charcoal focus:bg-white"
               />
             </div>
 
-            {/* Collapsible Exact WA Ticket Preview */}
-            <div className="border-t border-subtle pt-3">
+            <div className="border-t border-hairline pt-3">
               <button
                 type="button"
                 aria-expanded={showPreview}
                 onClick={() => setShowPreview((prev) => !prev)}
-                className="text-xs font-medium text-tungsten-soft underline-offset-4 hover:underline"
+                className="text-xs font-semibold text-lassie-text underline-offset-4 hover:underline"
               >
                 {showPreview
                   ? 'Sembunyikan pratinjau tiket WhatsApp'
@@ -475,7 +473,7 @@ export function CartDrawer({ open, onClose, onEditCartItem }: CartDrawerProps) {
               </button>
 
               {showPreview && (
-                <pre className="mt-3 whitespace-pre-wrap break-words rounded-[10px] border border-subtle bg-espresso p-3.5 font-sans text-xs leading-relaxed text-crema">
+                <pre className="mt-3 whitespace-pre-wrap break-words rounded-[12px] border border-hairline bg-paper p-3.5 font-sans text-xs leading-relaxed text-charcoal">
                   {formattedMessage}
                 </pre>
               )}

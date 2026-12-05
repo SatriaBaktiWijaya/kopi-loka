@@ -8,8 +8,8 @@ interface CartBarProps {
 }
 
 /**
- * Single glassmorphic surface on the page (strict antislop R-10 dose cap),
- * hovering cleanly above the mobile safe-area inset when cart has items.
+ * High-contrast floating Lassie-style charcoal pill on warm light canvas.
+ * Guaranteed single-line price & CTA on 375px mobile viewports.
  */
 export function CartBar({ onOpenDrawer }: CartBarProps) {
   const { totalCount, subtotal } = useCart();
@@ -22,36 +22,31 @@ export function CartBar({ onOpenDrawer }: CartBarProps) {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 80, opacity: 0 }}
           transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-          className="bottom-safe fixed inset-x-0 z-30 mx-auto w-[calc(100%-1.5rem)] max-w-xl"
+          className="bottom-safe fixed inset-x-0 z-30 mx-auto w-[calc(100%-1.5rem)] max-w-lg"
         >
           <button
             type="button"
             onClick={onOpenDrawer}
             aria-label={`Buka keranjang pesanan, ${totalCount} item, total ${formatRupiah(subtotal)}`}
-            className="tactile-press cart-bar-glass flex min-h-[58px] w-full items-center justify-between gap-3 rounded-[12px] border border-tungsten/60 px-4 py-3 text-left shadow-2xl"
+            className="tactile-press flex min-h-[58px] w-full items-center justify-between gap-3 rounded-full bg-charcoal p-2 pl-2.5 text-left text-white shadow-[0_18px_40px_-10px_rgba(23,22,20,0.38)]"
           >
             <div className="flex min-w-0 items-center gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] bg-tungsten text-espresso">
-                <ShoppingBag className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-lassie text-white">
+                <ShoppingBag className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
               </span>
               <div className="min-w-0">
-                <span className="block truncate text-sm font-semibold text-stucco">
+                <span className="block truncate text-sm font-semibold text-white">
                   {totalCount} item dipilih
                 </span>
-                <span className="block truncate text-xs text-crema">
-                  Atur &amp; kirim via WhatsApp
+                <span className="font-mono-tabular block truncate text-xs text-white/75">
+                  {formatRupiah(subtotal)}
                 </span>
               </div>
             </div>
 
-            <div className="shrink-0 whitespace-nowrap text-right">
-              <span className="font-mono-tabular block text-sm sm:text-base font-semibold text-tungsten-soft">
-                {formatRupiah(subtotal)}
-              </span>
-              <span className="block text-[11px] font-medium text-stucco">
-                Lihat Pesanan
-              </span>
-            </div>
+            <span className="shrink-0 whitespace-nowrap rounded-full bg-white px-4 py-2.5 text-xs sm:text-sm font-semibold text-charcoal">
+              Lihat Pesanan
+            </span>
           </button>
         </motion.div>
       )}

@@ -88,30 +88,30 @@ export function ItemCustomizerSheet({
       footer={
         item && (
           <div className="flex items-center gap-3">
-            <div className="flex min-h-[44px] items-center rounded-[8px] border border-control bg-charcoal px-1">
+            <div className="flex min-h-[44px] items-center rounded-full border border-control bg-paper px-1">
               <button
                 type="button"
                 onClick={() => setQuantity((prev) => Math.max(1, prev - 1))}
                 disabled={quantity <= 1}
                 aria-label="Kurangi jumlah item"
-                className="tactile-press flex h-10 w-10 items-center justify-center rounded-[6px] text-stucco hover:bg-roast disabled:opacity-35"
+                className="tactile-press flex h-10 w-10 items-center justify-center rounded-full text-charcoal hover:bg-white disabled:opacity-35"
               >
                 <Minus className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
               </button>
-              <span className="font-mono-tabular min-w-[2.25rem] text-center text-sm font-semibold text-stucco">
+              <span className="font-mono-tabular min-w-[2.25rem] text-center text-sm font-semibold text-charcoal">
                 {quantity}
               </span>
               <button
                 type="button"
                 onClick={() => setQuantity((prev) => Math.min(20, prev + 1))}
                 aria-label="Tambah jumlah item"
-                className="tactile-press flex h-10 w-10 items-center justify-center rounded-[6px] text-stucco hover:bg-roast"
+                className="tactile-press flex h-10 w-10 items-center justify-center rounded-full text-charcoal hover:bg-white"
               >
                 <Plus className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
               </button>
             </div>
 
-            <Button variant="primary" onClick={handleConfirm} className="flex-1">
+            <Button variant="primary" onClick={handleConfirm} className="flex-1 min-h-[46px]">
               {editingEntry ? 'Simpan Perubahan' : 'Tambah'} &bull;{' '}
               <span className="font-mono-tabular">{formatRupiah(lineTotal)}</span>
             </Button>
@@ -121,12 +121,27 @@ export function ItemCustomizerSheet({
     >
       {item && (
         <div className="space-y-5">
-          <p className="text-sm leading-relaxed text-crema">{item.description}</p>
+          {/* Uniform Studio Editorial Photo Preview (essential for mobile tap-to-preview UX) */}
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[14px] bg-sand">
+            <img
+              src={item.photo.src}
+              alt={item.photo.alt}
+              width={item.photo.width}
+              height={item.photo.height}
+              className="h-full w-full object-cover"
+            />
+            {item.photo.isStudioPreview && (
+              <span className="absolute bottom-2.5 right-2.5 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-medium text-stone-ink">
+                Ilustrasi penyajian
+              </span>
+            )}
+          </div>
 
-          {/* Ice Level (Beverages only) */}
+          <p className="text-sm leading-relaxed text-stone-ink">{item.description}</p>
+
           {item.isDrink && (
             <div>
-              <span className="mb-2 block text-sm font-semibold text-stucco">
+              <span className="mb-2 block text-sm font-semibold text-charcoal">
                 Takaran Es (Iced Only)
               </span>
               <div className="grid grid-cols-3 gap-2">
@@ -138,10 +153,10 @@ export function ItemCustomizerSheet({
                       type="button"
                       aria-pressed={active}
                       onClick={() => setIceLevel(option)}
-                      className={`tactile-press min-h-[44px] rounded-[8px] border px-2 text-xs sm:text-sm font-medium ${
+                      className={`tactile-press min-h-[44px] rounded-full border px-2 text-xs sm:text-sm font-medium ${
                         active
-                          ? 'border-tungsten bg-tungsten text-espresso font-semibold'
-                          : 'border-control bg-charcoal text-stucco hover:border-tungsten-soft'
+                          ? 'border-charcoal bg-charcoal text-white font-semibold'
+                          : 'border-control bg-white text-charcoal hover:bg-sand'
                       }`}
                     >
                       {option}
@@ -152,23 +167,22 @@ export function ItemCustomizerSheet({
             </div>
           )}
 
-          {/* Sugar Level with Real Pre-Mixed Matcha Safeguard */}
           {item.isDrink && (
             <div>
-              <span className="mb-2 block text-sm font-semibold text-stucco">
+              <span className="mb-2 block text-sm font-semibold text-charcoal">
                 Tingkat Manis
               </span>
 
               {item.isPremixedSweet ? (
-                <div className="rounded-[10px] border border-control bg-espresso p-3.5">
+                <div className="rounded-[12px] border border-hairline bg-sand p-3.5">
                   <div className="flex items-start gap-2.5">
                     <Info
-                      className="mt-0.5 h-4 w-4 shrink-0 text-tungsten-soft"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-lassie-text"
                       strokeWidth={1.75}
                       aria-hidden="true"
                     />
-                    <div className="text-xs sm:text-sm leading-relaxed text-crema">
-                      <p className="font-semibold text-stucco">
+                    <div className="text-xs sm:text-sm leading-relaxed text-stone-ink">
+                      <p className="font-semibold text-charcoal">
                         Pre-Mixed Resep Standar
                       </p>
                       <p className="mt-1">
@@ -188,10 +202,10 @@ export function ItemCustomizerSheet({
                         type="button"
                         aria-pressed={active}
                         onClick={() => setSugarLevel(option)}
-                        className={`tactile-press min-h-[44px] rounded-[8px] border px-2 text-xs sm:text-sm font-medium ${
+                        className={`tactile-press min-h-[44px] rounded-full border px-2 text-xs sm:text-sm font-medium ${
                           active
-                            ? 'border-tungsten bg-tungsten text-espresso font-semibold'
-                            : 'border-control bg-charcoal text-stucco hover:border-tungsten-soft'
+                            ? 'border-charcoal bg-charcoal text-white font-semibold'
+                            : 'border-control bg-white text-charcoal hover:bg-sand'
                         }`}
                       >
                         {option}
@@ -203,11 +217,10 @@ export function ItemCustomizerSheet({
             </div>
           )}
 
-          {/* Per-item Note */}
           <div>
             <label
               htmlFor="customizer-note"
-              className="mb-1.5 block text-sm font-semibold text-stucco"
+              className="mb-1.5 block text-sm font-semibold text-charcoal"
             >
               Catatan untuk barista (opsional)
             </label>
@@ -222,7 +235,7 @@ export function ItemCustomizerSheet({
                   ? 'Contoh: Jangan terlalu manis, sedotan dipisah...'
                   : 'Contoh: Tolong dipanaskan sebentar, saus terpisah...'
               }
-              className="min-h-[44px] w-full rounded-[8px] border border-control bg-charcoal px-3.5 text-base text-stucco placeholder:text-muted focus:border-tungsten"
+              className="min-h-[44px] w-full rounded-[10px] border border-control bg-paper px-3.5 text-base text-charcoal placeholder:text-muted focus:border-charcoal focus:bg-white"
             />
           </div>
         </div>

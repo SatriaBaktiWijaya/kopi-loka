@@ -1,47 +1,51 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type PointerEvent } from 'react';
 import { motion } from 'framer-motion';
-import { Info, Plus, Search, SlidersHorizontal, X } from 'lucide-react';
-import { BUSINESS_INFO, MENU_CATEGORIES, MENU_ITEMS } from '../../data/kopiLoka';
+import { Info, LayoutGrid, List, Plus, Search, X } from 'lucide-react';
+import { MENU_CATEGORIES, MENU_ITEMS } from '../../data/kopiLoka';
 import { useCart } from '../../context/CartContext';
 import type { MenuCategoryId, MenuItem } from '../../types/kopiLoka';
-import { formatCompactK, formatRupiah } from '../../utils/formatCurrency';
+import { formatRupiah } from '../../utils/formatCurrency';
+import { HoverPhotoPreview } from '../menu/HoverPhotoPreview';
 import { Button } from '../ui/Button';
 
 interface MenuSectionProps {
   onSelectItemForCustomize: (item: MenuItem) => void;
 }
 
-type ActiveTab = 'all' | MenuCategoryId;
+type ActiveTab = MenuCategoryId | 'all';
+type ViewMode = 'list' | 'grid';
 
+/**
+ * Minimalist Lassie Light Editorial Menu:
+ * - Clean typography at rest (no noisy 35-photo wall)
+ * - Desktop: List / Grid view toggle + GPU floating studio photo card on hover
+ * - Mobile: Honest Greens-inspired sticky underline tabs (1 active category default) + tap row to preview photo & customize
+ */
 export function MenuSection({ onSelectItemForCustomize }: MenuSectionProps) {
-  const { addItem, getItemQuantity } = useCart();
-  const [activeCategory, setActiveCategory] = useState<ActiveTab>('all');
+  const { getItemQuantity } = useCart();
+  const [activeCategory, setActiveCategory] = useState<ActiveTab>('coffee-milk');
   const [searchQuery, setSearchQuery] = useState('');
+  const [viewMode, setViewMode] = useState<ViewMode>('list');
+  const [hoveredItem, setHoveredItem] = useState<MenuItem | null>(null);
+  const [pointerPos, setPointerPos] = useState<{ x: number; y: number } | null>(null);
 
   const trimmedQuery = searchQuery.trim().toLowerCase();
 
-  const signatureItems = useMemo(
-    () => MENU_ITEMS.filter((item) => item.isSignature && item.photo),
-    []
-  );
-
   const filteredItems = useMemo(() => {
     return MENU_ITEMS.filter((item) => {
-      const matchesCategory =
-        activeCategory === 'all' || item.category === activeCategory;
-      if (!matchesCategory) return false;
-      if (!trimmedQuery) return true;
-
-      const haystack = [
-        item.name,
-        item.description,
-        ...item.sensoryTags,
-        item.category.replace('-', ' '),
-      ]
-        .join(' ')
-        .toLowerCase();
-
-      return haystack.includes(trimmedQuery);
+      if (trimmedQuery) {
+        const haystack = [
+          item.name,
+          item.description,
+          ...item.sensoryTags,
+          item.category.replace('-', ' '),
+        ]
+          .join(' ')
+          .toLowerCase();
+        return haystack.includes(trimmedQuery);
+      }
+      if (activeCategory === 'all') return true;
+      return item.category === activeCategory;
     });
   }, [activeCategory, trimmedQuery]);
 
@@ -52,218 +56,177 @@ export function MenuSection({ onSelectItemForCustomize }: MenuSectionProps) {
     })).filter((group) => group.items.length > 0);
   }, [filteredItems]);
 
-  const handlePrimaryItemAction = (item: MenuItem) => {
-    if (item.isDrink) {
-      onSelectItemForCustomize(item);
-      return;
-    }
-    addItem(item, { quantity: 1 });
+  const handlePointerEnter = (item: MenuItem, event: PointerEvent<HTMLElement>) => {
+    if (event.pointerType !== 'mouse') return;
+    setHoveredItem(item);
+    setPointerPos({ x: event.clientX, y: event.clientY });
+  };
+
+  const handlePointerMove = (event: PointerEvent<HTMLElement>) => {
+    if (event.pointerType !== 'mouse' || !hoveredItem) return;
+    setPointerPos({ x: event.clientX, y: event.clientY });
+  };
+
+  const handlePointerLeave = (event: PointerEvent<HTMLElement>) => {
+    if (event.pointerType !== 'mouse') return;
+    setHoveredItem(null);
   };
 
   return (
     <section
       id="menu"
       aria-labelledby="menu-heading"
-      className="border-t border-subtle bg-espresso py-16 sm:py-24"
+      className="bg-paper py-16 sm:py-24"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Top Context & Search Header (Blank Street mobile clarity + editorial ledger) */}
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <p className="font-mono-tabular text-xs font-medium uppercase tracking-[0.12em] text-tungsten-soft">
-              {BUSINESS_INFO.shortLocation} &bull; {BUSINESS_INFO.hoursShort}
+      <div className="mx-auto max-w-5xl px-4 sm:px-6">
+        {/* Lassie Minimal Editorial Section Header */}
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-xl">
+            <p className="font-mono-tabular text-xs font-medium uppercase tracking-[0.14em] text-muted">
+              Daftar Menu &bull; {MENU_ITEMS.length} Pilihan
             </p>
             <h2
               id="menu-heading"
-              className="mt-2 font-display text-3xl sm:text-4xl font-medium tracking-tight text-stucco"
+              className="mt-2 font-display text-4xl sm:text-5xl font-normal tracking-tight text-charcoal leading-[1.08]"
             >
-              Daftar Seduh &amp; Teman Duduk
+              Racikan dingin.{' '}
+              <span className="italic text-stone-ink">Teman duduk.</span>
             </h2>
-            <p className="mt-3 text-sm sm:text-base leading-relaxed text-crema">
-              Seluruh {MENU_ITEMS.length} menu dari papan kasir KOPI LOKA. Pilih langsung untuk
-              dirangkai menjadi tiket pesanan WhatsApp tanpa biaya tambahan aplikasi.
-            </p>
           </div>
 
-          {/* Search Field with Visible Label (R-39 & 16px anti-zoom) */}
-          <div className="w-full lg:max-w-xs">
-            <label
-              htmlFor="menu-search"
-              className="mb-1.5 block text-xs font-medium text-crema"
+          {/* Search + Desktop List/Grid Switch */}
+          <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-end md:w-auto">
+            <div className="w-full sm:w-64">
+              <label
+                htmlFor="menu-search"
+                className="mb-1.5 block text-xs font-medium text-muted"
+              >
+                Cari menu atau rasa
+              </label>
+              <div className="relative">
+                <Search
+                  className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <input
+                  id="menu-search"
+                  type="search"
+                  value={searchQuery}
+                  onChange={(event) => setSearchQuery(event.target.value)}
+                  placeholder="Sebangku, Matcha, Salt Bread..."
+                  enterKeyHint="search"
+                  className="min-h-[44px] w-full rounded-full border border-control bg-white pl-10 pr-10 text-base text-charcoal placeholder:text-muted focus:border-charcoal"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    aria-label="Hapus pencarian"
+                    className="tactile-press absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-stone-ink hover:bg-sand"
+                  >
+                    <X className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* Desktop List / Grid Toggle */}
+            <div
+              role="group"
+              aria-label="Tampilan daftar menu"
+              className="hidden lg:inline-flex items-center rounded-full border border-hairline bg-white p-1"
             >
-              Cari menu atau karakter rasa
-            </label>
-            <div className="relative">
-              <Search
-                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
-                strokeWidth={1.75}
-                aria-hidden="true"
-              />
-              <input
-                id="menu-search"
-                type="search"
-                value={searchQuery}
-                onChange={(event) => setSearchQuery(event.target.value)}
-                placeholder="Contoh: Sebangku, Salt Bread, fruity..."
-                enterKeyHint="search"
-                className="min-h-[44px] w-full rounded-[8px] border border-control bg-charcoal pl-10 pr-10 text-base text-stucco placeholder:text-muted focus:border-tungsten"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery('')}
-                  aria-label="Hapus kata pencarian"
-                  className="tactile-press absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-[6px] text-crema hover:bg-roast hover:text-stucco"
-                >
-                  <X className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-                </button>
-              )}
+              <button
+                type="button"
+                aria-pressed={viewMode === 'list'}
+                onClick={() => setViewMode('list')}
+                aria-label="Tampilan daftar"
+                className={`tactile-press inline-flex min-h-[36px] items-center gap-1.5 rounded-full px-3 text-xs font-medium ${
+                  viewMode === 'list'
+                    ? 'bg-charcoal text-white'
+                    : 'text-stone-ink hover:text-charcoal'
+                }`}
+              >
+                <List className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                List
+              </button>
+              <button
+                type="button"
+                aria-pressed={viewMode === 'grid'}
+                onClick={() => setViewMode('grid')}
+                aria-label="Tampilan grid"
+                className={`tactile-press inline-flex min-h-[36px] items-center gap-1.5 rounded-full px-3 text-xs font-medium ${
+                  viewMode === 'grid'
+                    ? 'bg-charcoal text-white'
+                    : 'text-stone-ink hover:text-charcoal'
+                }`}
+              >
+                <LayoutGrid className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                Grid
+              </button>
             </div>
           </div>
         </div>
 
-        {/* Operational Truth Strip (Iced-Only + QRIS) */}
-        <div className="mt-6 flex items-start gap-3 rounded-[10px] border border-subtle bg-roast px-4 py-3 text-xs sm:text-sm text-crema">
+        {/* Honest Iced-Only & QRIS Note */}
+        <div className="mt-6 flex items-start gap-2.5 rounded-[12px] bg-sand px-4 py-3 text-xs sm:text-sm text-stone-ink">
           <Info
-            className="mt-0.5 h-4 w-4 shrink-0 text-tungsten-soft"
+            className="mt-0.5 h-4 w-4 shrink-0 text-lassie-text"
             strokeWidth={1.75}
             aria-hidden="true"
           />
           <p>
-            <strong className="font-semibold text-stucco">Catatan jendela seduh:</strong>{' '}
-            Semua minuman disajikan dingin (Iced). Kategori Matcha memakai base pre-mixed
-            manis standar. Pembayaran QRIS atau tunai dilakukan langsung di kasir.
+            <strong className="font-semibold text-charcoal">Catatan jendela seduh:</strong>{' '}
+            Seluruh minuman disajikan dingin (Iced). Kategori Matcha menggunakan base
+            pre-mixed manis standar.{' '}
+            <span className="hidden lg:inline">
+              Arahkan kursor ke nama menu untuk melihat foto.
+            </span>
+            <span className="lg:hidden">
+              Ketuk nama menu untuk melihat foto dan atur es atau gula.
+            </span>
           </p>
         </div>
 
-        {/* Sticky Horizontal Category Rail (Blank Street inspired) */}
-        <div className="sticky top-16 z-20 -mx-4 mt-8 border-y border-subtle bg-espresso/95 px-4 py-3 sm:-mx-6 sm:px-6">
+        {/* Sticky Underline Category Tabs (Mobbin Honest Greens pattern) */}
+        <div className="sticky top-[70px] z-20 -mx-4 mt-8 border-b border-hairline bg-paper/95 px-4 sm:-mx-6 sm:px-6">
           <div
             role="tablist"
             aria-label="Kategori menu KOPI LOKA"
-            className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-0.5"
+            className="no-scrollbar flex items-center gap-1 overflow-x-auto"
             style={{ scrollSnapType: 'x proximity' }}
           >
-            <CategoryTabButton
-              active={activeCategory === 'all'}
-              onClick={() => setActiveCategory('all')}
-              label={`Semua (${MENU_ITEMS.length})`}
-            />
             {MENU_CATEGORIES.map((category) => (
-              <CategoryTabButton
+              <CategoryUnderlineTab
                 key={category.id}
-                active={activeCategory === category.id}
-                onClick={() => setActiveCategory(category.id)}
+                active={!trimmedQuery && activeCategory === category.id}
+                onClick={() => {
+                  setSearchQuery('');
+                  setActiveCategory(category.id);
+                }}
                 label={category.label}
               />
             ))}
+            <CategoryUnderlineTab
+              active={!trimmedQuery && activeCategory === 'all'}
+              onClick={() => {
+                setSearchQuery('');
+                setActiveCategory('all');
+              }}
+              label={`Semua (${MENU_ITEMS.length})`}
+            />
           </div>
         </div>
 
-        {/* Signature 2-Column Photo Cards (Inspired by Blank Street "What's New" cards) */}
-        {activeCategory === 'all' && !trimmedQuery && (
-          <div className="mt-10">
-            <div className="mb-4 flex items-baseline justify-between gap-4">
-              <h3 className="font-display text-xl sm:text-2xl font-medium text-stucco">
-                Andalan di Meja Lipat
-              </h3>
-              <span className="font-mono-tabular text-xs text-muted">
-                Foto asli KOPI LOKA
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {signatureItems.map((item) => {
-                const qty = getItemQuantity(item.id);
-                return (
-                  <article
-                    key={item.id}
-                    className="flex flex-col overflow-hidden rounded-[12px] border border-subtle bg-roast"
-                  >
-                    {item.photo && (
-                      <div className="relative aspect-[4/3] w-full overflow-hidden bg-charcoal">
-                        <img
-                          src={item.photo.src}
-                          alt={item.photo.alt}
-                          width={item.photo.width}
-                          height={item.photo.height}
-                          loading="lazy"
-                          decoding="async"
-                          className="h-full w-full object-cover"
-                        />
-                        {item.isDrink && (
-                          <span className="absolute left-3 top-3 rounded-full bg-espresso/85 px-2.5 py-1 text-[11px] font-medium text-stucco">
-                            Iced
-                          </span>
-                        )}
-                      </div>
-                    )}
-
-                    <div className="flex flex-1 flex-col p-4">
-                      <div className="flex items-start justify-between gap-2">
-                        <h4 className="text-base font-semibold leading-snug text-stucco">
-                          {item.name}
-                        </h4>
-                        <span className="font-mono-tabular shrink-0 text-sm font-medium text-tungsten-soft">
-                          {formatCompactK(item.price)}
-                        </span>
-                      </div>
-
-                      <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-crema">
-                        {item.description}
-                      </p>
-
-                      <div className="mt-3 flex flex-wrap gap-1.5">
-                        {item.sensoryTags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="rounded-full border border-subtle bg-charcoal px-2.5 py-0.5 text-[11px] font-medium text-crema"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-
-                      <div className="mt-4 pt-2 flex items-center gap-2">
-                        <Button
-                          variant={qty > 0 ? 'secondary' : 'primary'}
-                          size="sm"
-                          onClick={() => handlePrimaryItemAction(item)}
-                          className="w-full"
-                        >
-                          {item.isDrink ? (
-                            <>
-                              <SlidersHorizontal
-                                className="h-3.5 w-3.5"
-                                strokeWidth={1.75}
-                                aria-hidden="true"
-                              />
-                              {qty > 0 ? `Tambah Lagi (${qty})` : 'Atur Es & Tambah'}
-                            </>
-                          ) : (
-                            <>
-                              <Plus className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-                              {qty > 0 ? `Tambah Lagi (${qty})` : 'Tambah ke Pesanan'}
-                            </>
-                          )}
-                        </Button>
-                      </div>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-        )}
-
         {/* No-Results State (R-27) */}
         {groupedByCategory.length === 0 ? (
-          <div className="mt-12 rounded-[12px] border border-subtle bg-roast px-6 py-12 text-center">
-            <p className="font-display text-xl text-stucco">
+          <div className="mt-10 rounded-[16px] border border-hairline bg-white px-6 py-12 text-center">
+            <p className="font-display text-2xl text-charcoal">
               Menu tidak ditemukan untuk &ldquo;{searchQuery}&rdquo;
             </p>
-            <p className="mt-2 text-sm text-crema">
-              Coba kata kunci lain seperti Sebangku, Matcha, Salt Bread, atau lihat semua kategori.
+            <p className="mt-2 text-sm text-stone-ink">
+              Coba kata kunci lain seperti Sebangku, Matcha, Salt Bread, atau tampilkan semua menu.
             </p>
             <div className="mt-5">
               <Button
@@ -278,45 +241,167 @@ export function MenuSection({ onSelectItemForCustomize }: MenuSectionProps) {
             </div>
           </div>
         ) : (
-          /* Structured Editorial Menu Ledger */
-          <div className="mt-12 space-y-12">
+          <div className="mt-8 space-y-12">
             {groupedByCategory.map(({ category, items }) => (
               <div key={category.id}>
-                <div className="mb-4 flex flex-col gap-1 border-b border-subtle pb-3 sm:flex-row sm:items-baseline sm:justify-between">
+                <div className="mb-3 flex items-baseline justify-between gap-4">
                   <div>
-                    <h3 className="font-display text-2xl font-medium text-stucco">
+                    <h3 className="font-display text-2xl sm:text-3xl font-normal text-charcoal">
                       {category.label}
                     </h3>
                     <p className="mt-0.5 text-xs sm:text-sm text-muted">
                       {category.shortNote}
                     </p>
                   </div>
-                  <span className="font-mono-tabular text-xs text-muted">
-                    {items.length} pilihan
+                  <span className="font-mono-tabular shrink-0 text-xs text-muted">
+                    {items.length} menu
                   </span>
                 </div>
 
-                <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-                  {items.map((item) => (
-                    <MenuLedgerRow
-                      key={item.id}
-                      item={item}
-                      quantityInCart={getItemQuantity(item.id)}
-                      onQuickAdd={() => handlePrimaryItemAction(item)}
-                      onCustomize={() => onSelectItemForCustomize(item)}
-                    />
-                  ))}
-                </div>
+                {viewMode === 'list' ? (
+                  <div
+                    className="divide-y divide-hairline border-y border-hairline"
+                    onPointerMove={handlePointerMove}
+                  >
+                    {items.map((item) => {
+                      const qty = getItemQuantity(item.id);
+                      const isHovered = hoveredItem?.id === item.id;
+                      return (
+                        <div
+                          key={item.id}
+                          onPointerEnter={(e) => handlePointerEnter(item, e)}
+                          onPointerLeave={handlePointerLeave}
+                          className={`group flex items-center justify-between gap-4 py-4 transition-colors ${
+                            isHovered ? 'bg-sand/55 -mx-3 px-3 rounded-[10px]' : ''
+                          }`}
+                        >
+                          <button
+                            type="button"
+                            onClick={() => onSelectItemForCustomize(item)}
+                            className="min-w-0 flex-1 text-left"
+                          >
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="text-base font-semibold text-charcoal group-hover:text-lassie-text transition-colors">
+                                {item.name}
+                              </span>
+                              {item.isSignature && (
+                                <span className="rounded-full bg-sand px-2 py-0.5 text-[11px] font-medium text-lassie-text">
+                                  Andalan
+                                </span>
+                              )}
+                              {item.isPremixedSweet && (
+                                <span className="rounded-full border border-hairline bg-white px-2 py-0.5 text-[11px] font-medium text-stone-ink">
+                                  Pre-Mixed
+                                </span>
+                              )}
+                            </div>
+
+                            <p className="mt-1 line-clamp-1 text-xs sm:text-sm text-stone-ink">
+                              {item.description}
+                            </p>
+
+                            <p className="mt-1 text-[11px] font-medium text-muted">
+                              {item.sensoryTags.join(' • ')}
+                              {item.servedIcedOnly ? ' • Iced' : ''}
+                            </p>
+                          </button>
+
+                          <div className="flex shrink-0 items-center gap-3 sm:gap-4">
+                            <span className="font-mono-tabular text-sm sm:text-base font-medium text-charcoal">
+                              {formatRupiah(item.price)}
+                            </span>
+
+                            <button
+                              type="button"
+                              onClick={() => onSelectItemForCustomize(item)}
+                              aria-label={`Lihat detail dan tambah ${item.name}`}
+                              className={`tactile-press flex h-11 min-w-[44px] items-center justify-center gap-1 rounded-full px-3 text-sm font-semibold ${
+                                qty > 0
+                                  ? 'bg-lassie text-white'
+                                  : 'border border-control bg-white text-charcoal hover:border-charcoal hover:bg-charcoal hover:text-white'
+                              }`}
+                            >
+                              <Plus className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                              {qty > 0 && (
+                                <span className="font-mono-tabular text-xs">{qty}</span>
+                              )}
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <div
+                    className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
+                    onPointerMove={handlePointerMove}
+                  >
+                    {items.map((item) => {
+                      const qty = getItemQuantity(item.id);
+                      return (
+                        <article
+                          key={item.id}
+                          onPointerEnter={(e) => handlePointerEnter(item, e)}
+                          onPointerLeave={handlePointerLeave}
+                          className="flex flex-col justify-between rounded-[14px] border border-hairline bg-white p-5 transition-colors hover:border-control"
+                        >
+                          <button
+                            type="button"
+                            onClick={() => onSelectItemForCustomize(item)}
+                            className="text-left"
+                          >
+                            <div className="flex items-start justify-between gap-2">
+                              <h4 className="text-base font-semibold text-charcoal">
+                                {item.name}
+                              </h4>
+                              <span className="font-mono-tabular shrink-0 text-sm font-medium text-lassie-text">
+                                {formatRupiah(item.price)}
+                              </span>
+                            </div>
+
+                            <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-stone-ink">
+                              {item.description}
+                            </p>
+                          </button>
+
+                          <div className="mt-4 flex items-center justify-between gap-2 border-t border-hairline pt-3">
+                            <span className="truncate text-[11px] font-medium text-muted">
+                              {item.sensoryTags[0]}
+                              {item.isPremixedSweet ? ' • Pre-Mixed' : ''}
+                            </span>
+
+                            <button
+                              type="button"
+                              onClick={() => onSelectItemForCustomize(item)}
+                              aria-label={`Lihat detail dan tambah ${item.name}`}
+                              className={`tactile-press flex h-10 min-w-[40px] items-center justify-center gap-1 rounded-full px-3 text-xs font-semibold ${
+                                qty > 0
+                                  ? 'bg-lassie text-white'
+                                  : 'border border-control bg-paper text-charcoal hover:bg-charcoal hover:text-white'
+                              }`}
+                            >
+                              <Plus className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
+                              {qty > 0 ? qty : 'Pilih'}
+                            </button>
+                          </div>
+                        </article>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             ))}
           </div>
         )}
       </div>
+
+      {/* Desktop Floating Hover Preview Card */}
+      <HoverPhotoPreview item={hoveredItem} position={pointerPos} />
     </section>
   );
 }
 
-function CategoryTabButton({
+function CategoryUnderlineTab({
   active,
   onClick,
   label,
@@ -332,103 +417,21 @@ function CategoryTabButton({
       aria-selected={active}
       onClick={onClick}
       style={{ scrollSnapAlign: 'start' }}
-      className={`tactile-press relative min-h-[44px] shrink-0 rounded-full px-4 text-sm font-medium transition-colors ${
+      className={`tactile-press relative min-h-[46px] shrink-0 px-3.5 text-sm transition-colors ${
         active
-          ? 'text-espresso'
-          : 'border border-subtle bg-roast text-crema hover:border-control hover:text-stucco'
+          ? 'font-semibold text-charcoal'
+          : 'font-medium text-muted hover:text-charcoal'
       }`}
     >
+      <span>{label}</span>
       {active && (
         <motion.span
-          layoutId="active-menu-category"
-          transition={{ type: 'spring', stiffness: 420, damping: 36 }}
-          className="absolute inset-0 rounded-full bg-tungsten"
+          layoutId="menu-tab-underline"
+          transition={{ duration: 0.24, ease: [0.77, 0, 0.175, 1] }}
+          className="absolute inset-x-2 bottom-0 h-[2px] rounded-full bg-lassie"
           aria-hidden="true"
         />
       )}
-      <span className="relative z-10">{label}</span>
     </button>
-  );
-}
-
-function MenuLedgerRow({
-  item,
-  quantityInCart,
-  onQuickAdd,
-  onCustomize,
-}: {
-  item: MenuItem;
-  quantityInCart: number;
-  onQuickAdd: () => void;
-  onCustomize: () => void;
-}) {
-  return (
-    <article className="flex items-start justify-between gap-4 rounded-[12px] border border-subtle bg-roast p-4 transition-colors hover:border-control">
-      <div className="min-w-0 flex-1">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-          <h4 className="text-base font-semibold text-stucco">{item.name}</h4>
-          <span className="font-mono-tabular text-sm font-medium text-tungsten-soft">
-            {formatRupiah(item.price)}
-          </span>
-        </div>
-
-        <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-crema">
-          {item.description}
-        </p>
-
-        <div className="mt-3 flex flex-wrap items-center gap-1.5">
-          {item.sensoryTags.map((tag) => (
-            <span
-              key={tag}
-              className="rounded-full border border-subtle bg-charcoal px-2.5 py-0.5 text-[11px] font-medium text-crema"
-            >
-              {tag}
-            </span>
-          ))}
-          {item.servedIcedOnly && (
-            <span className="rounded-full border border-subtle px-2 py-0.5 text-[11px] text-muted">
-              Iced
-            </span>
-          )}
-          {item.isPremixedSweet && (
-            <span className="rounded-full border border-control px-2 py-0.5 text-[11px] text-tungsten-soft">
-              Pre-Mixed
-            </span>
-          )}
-        </div>
-      </div>
-
-      <div className="flex shrink-0 flex-col items-end gap-1.5">
-        <button
-          type="button"
-          onClick={onQuickAdd}
-          aria-label={
-            item.isDrink
-              ? `Atur es, gula, dan tambah ${item.name}`
-              : `Tambah ${item.name} ke keranjang`
-          }
-          className={`tactile-press flex h-11 min-w-[44px] items-center justify-center gap-1 rounded-[8px] px-3 text-sm font-semibold ${
-            quantityInCart > 0
-              ? 'border border-tungsten bg-tungsten text-espresso'
-              : 'border border-control bg-charcoal text-stucco hover:border-tungsten hover:text-tungsten-soft'
-          }`}
-        >
-          <Plus className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-          {quantityInCart > 0 && (
-            <span className="font-mono-tabular text-xs">{quantityInCart}</span>
-          )}
-        </button>
-
-        {!item.isDrink && (
-          <button
-            type="button"
-            onClick={onCustomize}
-            className="text-[11px] font-medium text-muted underline-offset-2 hover:text-crema hover:underline"
-          >
-            + Catatan
-          </button>
-        )}
-      </div>
-    </article>
   );
 }

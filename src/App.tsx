@@ -39,8 +39,8 @@ export function App() {
 
   return (
     <CartProvider>
-      <div className="min-h-[100svh] bg-espresso text-stucco">
-        <Header />
+      <div className="min-h-[100svh] bg-paper text-charcoal">
+        <Header onOpenCart={() => setDrawerOpen(true)} />
 
         <main>
           <HeroSection />

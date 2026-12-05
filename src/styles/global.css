@@ -2,40 +2,41 @@
 @import "./tokens.css";
 
 @theme {
-  --color-espresso: #110E0C;
-  --color-roast: #1B1613;
-  --color-charcoal: #251F1B;
-  --color-subtle: #362D27;
-  --color-control: #78695C;
-  --color-stucco: #F4EDE4;
-  --color-crema: #C4B5A5;
-  --color-muted: #9E8E7E;
-  --color-tungsten: #E09145;
-  --color-tungsten-soft: #F2B872;
-  --color-terracotta: #C96F3B;
-  --color-ketapang: #74B881;
-  --color-clay-error: #F07A6E;
+  --color-paper: #FAF9F6;
+  --color-sand: #F2EFE9;
+  --color-hairline: #E4DFD7;
+  --color-control: #8A837A;
+  --color-charcoal: #171614;
+  --color-stone-ink: #57534E;
+  --color-muted: #6E6861;
+  --color-lassie: #C9490B;
+  --color-lassie-hover: #B23F08;
+  --color-lassie-text: #C2410C;
+  --color-lassie-vivid: #F26419;
+  --color-ketapang: #166534;
+  --color-ketapang-light: #74B881;
+  --color-clay-error: #B91C1C;
 
-  --font-display: 'Fraunces', Georgia, serif;
+  --font-display: 'Newsreader', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
   html {
-    background-color: var(--bg-espresso);
-    color: var(--ink-stucco);
+    background-color: var(--bg-paper);
+    color: var(--ink-primary);
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    scroll-padding-top: 84px;
+    scroll-padding-top: 92px;
     -webkit-tap-highlight-color: transparent;
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
   }
 
   body {
-    background-color: var(--bg-espresso);
-    color: var(--ink-stucco);
+    background-color: var(--bg-paper);
+    color: var(--ink-primary);
     overflow-x: clip;
     min-height: 100svh;
   }
@@ -77,9 +78,9 @@
     cursor: not-allowed;
   }
 
-  /* WCAG 2.2 AA Focus Visible (7.61:1 contrast on espresso) */
+  /* WCAG 2.2 AA Focus Visible */
   :focus-visible {
-    outline: 2px solid var(--accent-tungsten);
+    outline: 2px solid var(--accent-orange);
     outline-offset: 2px;
   }
 
@@ -99,7 +100,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Clean hidden scrollbar for horizontal category rails */
 .no-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -109,27 +109,25 @@
   display: none;
 }
 
-/* Tactile press feedback on pointer-down */
 .tactile-press {
-  transition: transform 110ms var(--ease-out-expo), background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  transition: transform 110ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
 }
 
 .tactile-press:active:not(:disabled) {
   transform: scale(0.97);
 }
 
-/* Safe area helpers */
 .pb-safe {
   padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
 }
 
 .bottom-safe {
-  bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  bottom: calc(0.875rem + env(safe-area-inset-bottom, 0px));
 }
 
-/* Single glassmorphic surface allowed (R-10 dose cap: CartBar only) */
-.cart-bar-glass {
-  background-color: rgba(27, 22, 19, 0.88);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+/* Single glassmorphic pill on Hero bottom bar (strict R-10 dose cap) */
+.hero-pill-glass {
+  background-color: rgba(23, 22, 20, 0.54);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
