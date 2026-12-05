@@ -1,0 +1,135 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme {
+  --color-espresso: #110E0C;
+  --color-roast: #1B1613;
+  --color-charcoal: #251F1B;
+  --color-subtle: #362D27;
+  --color-control: #78695C;
+  --color-stucco: #F4EDE4;
+  --color-crema: #C4B5A5;
+  --color-muted: #9E8E7E;
+  --color-tungsten: #E09145;
+  --color-tungsten-soft: #F2B872;
+  --color-terracotta: #C96F3B;
+  --color-ketapang: #74B881;
+  --color-clay-error: #F07A6E;
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-espresso);
+    color: var(--ink-stucco);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--bg-espresso);
+    color: var(--ink-stucco);
+    overflow-x: clip;
+    min-height: 100svh;
+  }
+
+  /* Anti-zoom 16px floor on mobile inputs (mobile-native) */
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+
+  /* Accessible pointer cursors & touch responsiveness (R-39 & mobile-native) */
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="switch"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  button,
+  [role="button"],
+  [role="tab"] {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  button:disabled,
+  input:disabled,
+  select:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  /* WCAG 2.2 AA Focus Visible (7.61:1 contrast on espresso) */
+  :focus-visible {
+    outline: 2px solid var(--accent-tungsten);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Clean hidden scrollbar for horizontal category rails */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Tactile press feedback on pointer-down */
+.tactile-press {
+  transition: transform 110ms var(--ease-out-expo), background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.tactile-press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Safe area helpers */
+.pb-safe {
+  padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+}
+
+.bottom-safe {
+  bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* Single glassmorphic surface allowed (R-10 dose cap: CartBar only) */
+.cart-bar-glass {
+  background-color: rgba(27, 22, 19, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}

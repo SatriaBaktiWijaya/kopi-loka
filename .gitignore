@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+tsconfig.tsbuildinfo
+
+# Local reference notes
+.references/
+
+# Environment & editor files
+.env
+.env.*
+.DS_Store
+Thumbs.db

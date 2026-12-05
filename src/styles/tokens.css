@@ -1,0 +1,39 @@
+:root {
+  /* Tier 1: Primitives */
+  --espresso-950: #110E0C;
+  --espresso-900: #1B1613;
+  --espresso-800: #251F1B;
+  --espresso-700: #362D27;
+  --taupe-500: #78695C;
+  --stucco-100: #F4EDE4;
+  --crema-300: #C4B5A5;
+  --crema-400: #9E8E7E;
+  --tungsten-400: #E09145;
+  --tungsten-300: #F2B872;
+  --terracotta-500: #C96F3B;
+  --ketapang-400: #74B881;
+  --clay-error-400: #F07A6E;
+
+  /* Tier 2: Semantic */
+  --bg-espresso: var(--espresso-950);
+  --bg-roast: var(--espresso-900);
+  --bg-slate-charcoal: var(--espresso-800);
+  --border-subtle: var(--espresso-700);
+  --border-control: var(--taupe-500);
+  --ink-stucco: var(--stucco-100);
+  --ink-crema: var(--crema-300);
+  --ink-muted: var(--crema-400);
+  --accent-tungsten: var(--tungsten-400);
+  --accent-tungsten-soft: var(--tungsten-300);
+  --accent-terracotta: var(--terracotta-500);
+  --status-open: var(--ketapang-400);
+  --status-error: var(--clay-error-400);
+
+  /* Typography */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
