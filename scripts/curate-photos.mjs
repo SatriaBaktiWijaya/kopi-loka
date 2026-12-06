@@ -23,7 +23,7 @@ const OUT_DIR = path.resolve('public/images/kopi-loka/curated');
 const MANIFEST_PATH = path.resolve('public/images/kopi-loka/curated-manifest.json');
 const CONTACT_SHEET_PATH = path.resolve('.references/contact-sheet.html');
 
-const MIN_WIDTH = 1000;
+const MIN_WIDTH = 800;
 const MIN_BYTES = 75_000;
 const CONCURRENCY = 6;
 
