@@ -9,6 +9,7 @@ import {
   Plus,
   Trash2,
 } from 'lucide-react';
+import { BUSINESS_INFO } from '../../data/kopiLoka';
 import { useCart } from '../../context/CartContext';
 import type {
   CartItem,
@@ -75,7 +76,7 @@ export function CartDrawer({ open, onClose, onEditCartItem }: CartDrawerProps) {
     if (items.length === 0 || details.customerName.trim().length === 0) {
       return;
     }
-    const url = buildWhatsAppUrl(formattedMessage);
+    const url = buildWhatsAppUrl(formattedMessage, BUSINESS_INFO.whatsapp.orderNumber);
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 

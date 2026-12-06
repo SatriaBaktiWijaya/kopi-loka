@@ -15,7 +15,7 @@ import {
   Sun,
   Sunset,
 } from 'lucide-react';
-import { AREA_PHOTOS } from '../../data/kopiLoka';
+import { AREA_PHOTOS, BUSINESS_INFO } from '../../data/kopiLoka';
 import type { SeatingArea, SpotPingDetails } from '../../types/kopiLoka';
 import { buildWhatsAppUrl, formatSpotPingMessage } from '../../utils/whatsapp';
 import { LokaCupMascot, type MascotMood } from '../booking/LokaCupMascot';
@@ -216,7 +216,10 @@ export function ReservationSection() {
 
   const selectedDateHeader = `${DAYS_SHORT_ID[selectedDate.getDay()]} ${selectedDate.getDate()} ${MONTHS_ID[selectedDate.getMonth()].slice(0, 3)}`;
   const previewMessage = useMemo(() => formatSpotPingMessage(details), [details]);
-  const whatsappUrl = useMemo(() => buildWhatsAppUrl(previewMessage), [previewMessage]);
+  const whatsappUrl = useMemo(
+    () => buildWhatsAppUrl(previewMessage, BUSINESS_INFO.whatsapp.bookingNumber),
+    [previewMessage]
+  );
 
   const handleCopy = async () => {
     try {

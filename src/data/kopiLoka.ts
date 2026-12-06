@@ -26,17 +26,29 @@ export const BUSINESS_INFO = {
   hoursLabel: 'Buka 24 Jam Setiap Hari',
   hoursShort: 'SENIN - MINGGU: 24 JAM',
   /**
-   * Single-line switchable WhatsApp configuration.
-   * Defaults to KOPI LOKA's verified Google Maps number (+62 851-8188-1733).
+   * Centralized WhatsApp routing configuration (hot-swappable post-outreach).
+   * Defaults to KOPI LOKA's verified Google Maps number (+62 851-8188-1733),
+   * with separate slots ready if cashier order and spot booking are split later.
    */
   whatsapp: {
     activeNumber: '6285181881733',
+    orderNumber: '6285181881733',
+    bookingNumber: '6285181881733',
     displayNumber: '+62 851-8188-1733',
   },
-  // TODO: Ganti ke URL profil resmi IG/TikTok KOPI LOKA setelah konfirmasi saat field visit
   socials: {
-    instagram: 'https://www.instagram.com/explore/tags/kopilokapurwokerto/',
-    tiktok: 'https://www.tiktok.com/search?q=kopi%20loka%20purwokerto',
+    instagram: 'https://instagram.com/loka.place',
+    tiktok: 'https://tiktok.com/@kopi.lokaa',
+  },
+  // TODO: Lengkapi setelah survei lokasi / konfirmasi owner KOPI LOKA
+  facilitySpecs: {
+    status: 'pending-field-visit' as const,
+    wifiMbps: null as number | null,
+    powerOutlets: {
+      indoor: null as string | null,
+      outdoor: null as string | null,
+    },
+    prayerRoomDistanceMeters: 300,
   },
 } as const;
 
