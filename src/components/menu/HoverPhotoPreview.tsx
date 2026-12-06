@@ -11,11 +11,11 @@ const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
 /**
  * Desktop-only GPU-accelerated floating preview card revealed on fine-pointer hover.
- * Uses transform/opacity only (animate skill rules) and clamps cleanly inside the viewport.
+ * Shows the studio photo and concise sensory flavor pills (e.g. Creamy & Bold, Manis Gurih).
  */
 export function HoverPhotoPreview({ item, position }: HoverPhotoPreviewProps) {
-  const cardWidth = 236;
-  const cardHeight = 232;
+  const cardWidth = 244;
+  const cardHeight = 248;
 
   let x = position?.x ?? 0;
   let y = position?.y ?? 0;
@@ -23,7 +23,7 @@ export function HoverPhotoPreview({ item, position }: HoverPhotoPreviewProps) {
   if (typeof window !== 'undefined' && position) {
     const maxX = window.innerWidth - cardWidth - 20;
     const maxY = window.innerHeight - cardHeight - 20;
-    x = Math.max(16, Math.min(position.x + 22, maxX));
+    x = Math.max(16, Math.min(position.x + 24, maxX));
     y = Math.max(88, Math.min(position.y - cardHeight / 2, maxY));
   }
 
@@ -46,9 +46,9 @@ export function HoverPhotoPreview({ item, position }: HoverPhotoPreviewProps) {
               y: { type: 'spring', stiffness: 420, damping: 36 },
             }}
             style={{ width: cardWidth }}
-            className="overflow-hidden rounded-[14px] border border-hairline bg-white p-2 shadow-[0_20px_48px_-14px_rgba(23,22,20,0.22)]"
+            className="overflow-hidden rounded-[16px] border border-hairline bg-white p-2 shadow-[0_20px_48px_-14px_rgba(23,22,20,0.22)]"
           >
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[10px] bg-sand">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[12px] bg-sand">
               <img
                 src={item.photo.src}
                 alt=""
@@ -65,18 +65,29 @@ export function HoverPhotoPreview({ item, position }: HoverPhotoPreviewProps) {
 
             <div className="px-1.5 pt-2.5 pb-1">
               <div className="flex items-baseline justify-between gap-2">
-                <p className="truncate text-xs font-semibold text-charcoal">
+                <p className="truncate text-sm font-semibold text-charcoal">
                   {item.name}
                 </p>
-                <span className="font-mono-tabular shrink-0 text-xs font-medium text-lassie-text">
+                <span className="font-mono-tabular shrink-0 text-xs font-semibold text-lassie-text">
                   {formatCompactK(item.price)}
                 </span>
               </div>
-              {item.sensoryTags[0] && (
-                <p className="mt-0.5 truncate text-[11px] text-muted">
-                  {item.sensoryTags.join(' • ')}
-                </p>
-              )}
+
+              <div className="mt-2 flex flex-wrap gap-1">
+                {item.sensoryTags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full bg-sand px-2 py-0.5 text-[11px] font-medium text-stone-ink"
+                  >
+                    {tag}
+                  </span>
+                ))}
+                {item.isPremixedSweet && (
+                  <span className="rounded-full border border-hairline bg-paper px-2 py-0.5 text-[11px] font-medium text-lassie-text">
+                    Pre-Mixed
+                  </span>
+                )}
+              </div>
             </div>
           </motion.div>
         )}

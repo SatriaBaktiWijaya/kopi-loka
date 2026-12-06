@@ -137,7 +137,22 @@ export function ItemCustomizerSheet({
             )}
           </div>
 
-          <p className="text-sm leading-relaxed text-stone-ink">{item.description}</p>
+          {/* Concise Sensory Flavor Pills (no bloated description copy) */}
+          <div className="flex flex-wrap gap-1.5">
+            {item.sensoryTags.map((tag) => (
+              <span
+                key={tag}
+                className="rounded-full bg-sand px-3 py-1 text-xs font-medium text-charcoal"
+              >
+                {tag}
+              </span>
+            ))}
+            {item.servedIcedOnly && (
+              <span className="rounded-full border border-hairline bg-white px-3 py-1 text-xs font-medium text-stone-ink">
+                Iced Only
+              </span>
+            )}
+          </div>
 
           {item.isDrink && (
             <div>

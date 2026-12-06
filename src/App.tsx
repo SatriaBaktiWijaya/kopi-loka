@@ -45,7 +45,7 @@ export function App() {
         <main>
           <HeroSection />
           <MenuSection onSelectItemForCustomize={handleOpenCustomize} />
-          <SanctuarySection />
+          <SanctuarySection onSelectItemForCustomize={handleOpenCustomize} />
           <ReservationSection />
         </main>
 

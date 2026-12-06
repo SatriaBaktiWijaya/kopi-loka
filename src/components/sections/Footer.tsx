@@ -21,8 +21,8 @@ export function Footer() {
         {/* Top 3-Column Utility Band */}
         <div className="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
           <div>
-            <h2 className="font-mono-tabular text-xs font-medium uppercase tracking-[0.14em] text-muted">
-              Kontak Barista
+            <h2 className="text-xs font-semibold text-muted">
+              Kontak
             </h2>
             <a
               href={directChatUrl}
@@ -39,8 +39,8 @@ export function Footer() {
           </div>
 
           <div>
-            <h2 className="font-mono-tabular text-xs font-medium uppercase tracking-[0.14em] text-muted">
-              Jam Operasional
+            <h2 className="text-xs font-semibold text-muted">
+              Jam Buka
             </h2>
             <p className="mt-3 text-base font-semibold text-charcoal">
               {BUSINESS_INFO.hoursLabel}
@@ -54,8 +54,8 @@ export function Footer() {
           </div>
 
           <div>
-            <h2 className="font-mono-tabular text-xs font-medium uppercase tracking-[0.14em] text-muted">
-              Temukan Kami
+            <h2 className="text-xs font-semibold text-muted">
+              Lokasi
             </h2>
             <address className="mt-3 not-italic text-sm leading-relaxed text-charcoal">
               {BUSINESS_INFO.fullAddress}

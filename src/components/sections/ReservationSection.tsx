@@ -64,19 +64,15 @@ export function ReservationSection() {
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <div className="max-w-xl">
-          <p className="font-mono-tabular text-xs font-medium uppercase tracking-[0.14em] text-muted">
-            Booking &amp; Tanya Spot
-          </p>
           <h2
             id="reservasi-heading"
-            className="mt-2 font-display text-4xl sm:text-5xl font-normal tracking-tight text-charcoal leading-[1.08]"
+            className="font-display text-4xl sm:text-5xl font-normal tracking-tight text-charcoal leading-[1.08]"
           >
             Datang rombongan?{' '}
             <span className="italic text-stone-ink">Tanya spot dulu.</span>
           </h2>
-          <p className="mt-3 text-sm sm:text-base leading-relaxed text-stone-ink">
-            Sore sampai malam halaman sering ramai dan ruang indoor terbatas. Pilih
-            rencana datang di bawah untuk kirim ping singkat ke barista via WhatsApp.
+          <p className="mt-3 text-sm sm:text-base text-stone-ink">
+            Pilih jam datang dan area duduk untuk langsung kirim ping ke barista via WhatsApp.
           </p>
         </div>
 
