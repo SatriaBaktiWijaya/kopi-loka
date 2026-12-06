@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Clock, MapPin } from 'lucide-react';
+import { MapPin } from 'lucide-react';
 import { BUSINESS_INFO, HERO_SLIDES } from '../../data/kopiLoka';
-import { getWibTimeParts } from '../../utils/timeOfDay';
 import { BrandMark } from '../ui/BrandMark';
 
 const REVEAL_EASE = [0.23, 1, 0.32, 1] as const;
@@ -17,15 +16,7 @@ const SLIDE_INTERVAL_MS = 4800;
  */
 export function HeroSection() {
   const prefersReducedMotion = useReducedMotion();
-  const [timeState, setTimeState] = useState(() => getWibTimeParts());
   const [activeSlide, setActiveSlide] = useState(0);
-
-  useEffect(() => {
-    const interval = window.setInterval(() => {
-      setTimeState(getWibTimeParts());
-    }, 30_000);
-    return () => window.clearInterval(interval);
-  }, []);
 
   // Preload only the upcoming slide on demand so mobile LCP is never congested
   useEffect(() => {
@@ -126,13 +117,6 @@ export function HeroSection() {
               &bull;
             </span>
             <span>{BUSINESS_INFO.shortLocation}</span>
-            <span aria-hidden="true" className="text-white/45">
-              &bull;
-            </span>
-            <span className="font-mono-tabular inline-flex items-center gap-1 text-white/85">
-              <Clock className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-              {timeState.formattedClock}
-            </span>
           </motion.div>
         </div>
 
