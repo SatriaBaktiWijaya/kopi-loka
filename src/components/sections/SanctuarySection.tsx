@@ -33,7 +33,7 @@ interface AtmosphereSlot {
 function getAtmosphereForHour(hour: number): AtmosphereSlot {
   if (hour >= 5 && hour <= 10) {
     return {
-      src: '/images/kopi-loka/hero/loka-069-editorial-portrait.jpg',
+      src: '/images/kopi-loka/hero/loka-069-editorial-portrait.webp',
       alt: 'Suasana pagi cerah KOPI LOKA di bawah pohon ketapang',
       width: 900,
       height: 1600,
@@ -43,7 +43,7 @@ function getAtmosphereForHour(hour: number): AtmosphereSlot {
   }
   if (hour >= 11 && hour <= 14) {
     return {
-      src: '/images/kopi-loka/hero/loka-119-editorial-portrait.jpg',
+      src: '/images/kopi-loka/hero/loka-119-editorial-portrait.webp',
       alt: 'Suasana siang teduh di fasad putih KOPI LOKA bawah pepohonan ketapang',
       width: 900,
       height: 1600,
@@ -53,7 +53,7 @@ function getAtmosphereForHour(hour: number): AtmosphereSlot {
   }
   if (hour >= 15 && hour <= 17) {
     return {
-      src: '/images/kopi-loka/hero/loka-118-editorial-portrait.jpg',
+      src: '/images/kopi-loka/hero/loka-118-editorial-portrait.webp',
       alt: 'Suasana sore golden hour KOPI LOKA dengan lampu dinding hangat mulai menyala',
       width: 900,
       height: 1600,
@@ -63,7 +63,7 @@ function getAtmosphereForHour(hour: number): AtmosphereSlot {
   }
   if (hour >= 18 && hour <= 22) {
     return {
-      src: '/images/kopi-loka/hero-night-courtyard.jpg',
+      src: '/images/kopi-loka/hero-night-courtyard.webp',
       alt: 'Suasana malam KOPI LOKA di bawah pepohonan ketapang bercahaya hangat',
       width: 1600,
       height: 900,
@@ -72,7 +72,7 @@ function getAtmosphereForHour(hour: number): AtmosphereSlot {
     };
   }
   return {
-    src: '/images/kopi-loka/hero/loka-045-editorial-portrait.jpg',
+    src: '/images/kopi-loka/hero/loka-045-editorial-portrait.webp',
     alt: 'Suasana dini hari tenang KOPI LOKA yang tetap buka 24 jam',
     width: 900,
     height: 1600,

@@ -11,6 +11,7 @@ import { CartBar } from './components/cart/CartBar';
 import { CartDrawer } from './components/cart/CartDrawer';
 import { ItemCustomizerSheet } from './components/cart/ItemCustomizerSheet';
 import { ToastNotice } from './components/ui/ToastNotice';
+import { SplashScreen } from './components/ui/SplashScreen';
 
 export function App() {
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -39,6 +40,7 @@ export function App() {
 
   return (
     <CartProvider>
+      <SplashScreen />
       <div className="min-h-[100svh] bg-paper text-charcoal">
         <Header />
 
