@@ -39,49 +39,64 @@ export const BUSINESS_INFO = {
 } as const;
 
 /**
- * Curated full-resolution (=s1600) KOPI LOKA photographs for the Hero crossfade slideshow.
- * Additional photos exported via `scripts/curate-photos.mjs` can be appended directly here.
+ * User-curated high-resolution KOPI LOKA photographs for the Hero ambient crossfade slideshow.
  */
 export const HERO_SLIDES: HeroSlide[] = [
   {
-    id: 'facade-quiet',
-    src: '/images/kopi-loka/facade-night-indoor.jpg',
-    alt: 'Fasad malam KOPI LOKA yang tenang dengan dinding kamprot putih tersorot lampu hangat dan bangku kayu',
-    width: 1080,
-    height: 1440,
-    objectPosition: '50% 44%',
+    id: 'loka-069',
+    src: '/images/kopi-loka/hero/loka-069-editorial-portrait.jpg',
+    alt: 'Paviliun putih KOPI LOKA di bawah pepohonan ketapang rindang dengan cahaya pagi cerah',
+    width: 900,
+    height: 1600,
+    objectPosition: '50% 56%',
   },
   {
-    id: 'night-courtyard',
-    src: '/images/kopi-loka/hero-night-courtyard.jpg',
-    alt: 'Halaman malam KOPI LOKA di bawah pepohonan ketapang tinggi tersorot lampu amber hangat',
-    width: 1600,
-    height: 900,
+    id: 'loka-118',
+    src: '/images/kopi-loka/hero/loka-118-editorial-portrait.jpg',
+    alt: 'Fasad KOPI LOKA sore hari yang tenang dengan lampu dinding hangat di atas jendela seduh',
+    width: 900,
+    height: 1600,
+    objectPosition: '50% 56%',
+  },
+  {
+    id: 'loka-119',
+    src: '/images/kopi-loka/hero/loka-119-editorial-portrait.jpg',
+    alt: 'Tampak depan dinding kamprot putih, pintu kayu, dan bangku kayu KOPI LOKA',
+    width: 900,
+    height: 1600,
+    objectPosition: '50% 50%',
+  },
+  {
+    id: 'loka-089',
+    src: '/images/kopi-loka/hero/loka-089-editorial-portrait.jpg',
+    alt: 'Segelas es kopi susu berlogo LOKA di depan pintu kayu dan kaktus KOPI LOKA',
+    width: 900,
+    height: 1600,
     objectPosition: '50% 52%',
   },
   {
-    id: 'day-pavilion',
-    src: '/images/kopi-loka/day-pavilion-ketapang.jpg',
-    alt: 'Paviliun putih KOPI LOKA di siang hari yang rindang di bawah pohon ketapang',
-    width: 1200,
+    id: 'loka-045',
+    src: '/images/kopi-loka/hero/loka-045-editorial-portrait.jpg',
+    alt: 'Fasad malam KOPI LOKA dengan sorot lampu hangat dan etalase pastry menyala',
+    width: 900,
     height: 1600,
-    objectPosition: '50% 42%',
+    objectPosition: '50% 52%',
   },
   {
-    id: 'slowbar-window',
-    src: '/images/kopi-loka/slowbar-window-qris.jpg',
-    alt: 'Jendela pemesanan kayu lipat dengan kanopi LOKA dan barista bertugas',
+    id: 'loka-048',
+    src: '/images/kopi-loka/hero/loka-048-editorial-portrait.jpg',
+    alt: 'Suasana teduh KOPI LOKA setelah hujan dengan etalase roti hangat dan kursi lipat',
     width: 1200,
     height: 1600,
-    objectPosition: '50% 38%',
+    objectPosition: '50% 52%',
   },
   {
-    id: 'ketapang-canopy',
-    src: '/images/kopi-loka/ketapang-canopy-seating.jpg',
-    alt: 'Tajuk pohon ketapang teduh menaungi kursi lipat outdoor di halaman batu kerikil',
-    width: 1200,
+    id: 'loka-024',
+    src: '/images/kopi-loka/hero/loka-024-editorial-portrait.jpg',
+    alt: 'Sajian Pisang Aren hangat bertabur gula aren karamel di nampan KOPI LOKA',
+    width: 900,
     height: 1600,
-    objectPosition: '50% 48%',
+    objectPosition: '50% 52%',
   },
 ];
 
@@ -308,7 +323,14 @@ const STUDIO_PHOTOS: Record<string, MenuPhoto> = {
   },
   pinkCloudMatcha: {
     src: '/images/menu-studio/pink-cloud-matcha.jpg',
-    alt: 'Es matcha dingin ditutup krim foam stroberi merah muda',
+    alt: 'Es matcha dingin ditutup krim foam stroberi merah muda di gelas LOKA',
+    width: 1200,
+    height: 900,
+    isStudioPreview: true,
+  },
+  refresherFruity: {
+    src: '/images/menu-studio/refresher-fruity.jpg',
+    alt: 'Minuman refresher buah dingin bersoda di gelas LOKA',
     width: 1200,
     height: 900,
     isStudioPreview: true,
@@ -540,7 +562,7 @@ export const MENU_ITEMS: MenuItem[] = [
     sensoryTags: ['Segar & Fruity'],
     isDrink: true,
     servedIcedOnly: true,
-    photo: STUDIO_PHOTOS.americanoFruity,
+    photo: STUDIO_PHOTOS.refresherFruity,
   },
   {
     id: 'mango-fizzz',
@@ -551,7 +573,7 @@ export const MENU_ITEMS: MenuItem[] = [
     sensoryTags: ['Segar & Fruity'],
     isDrink: true,
     servedIcedOnly: true,
-    photo: STUDIO_PHOTOS.americanoFruity,
+    photo: STUDIO_PHOTOS.refresherFruity,
   },
   {
     id: 'sun-kiss-punch',
@@ -562,7 +584,7 @@ export const MENU_ITEMS: MenuItem[] = [
     sensoryTags: ['Segar & Fruity'],
     isDrink: true,
     servedIcedOnly: true,
-    photo: STUDIO_PHOTOS.americanoFruity,
+    photo: STUDIO_PHOTOS.refresherFruity,
   },
   {
     id: 'cornmilk',

@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, Clock, Navigation } from 'lucide-react';
 import { BUSINESS_INFO, MENU_ITEMS } from '../../data/kopiLoka';
 import type { MenuItem } from '../../types/kopiLoka';
@@ -20,16 +20,84 @@ const FEATURED_BY_DAYPART: Record<
   dinihari: { itemId: 'kopi-susu-sebangku', momentLabel: 'Teman dini hari ini' },
 };
 
+interface AtmosphereSlot {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  objectPosition: string;
+  moodLabel: string;
+}
+
+function getAtmosphereForHour(hour: number): AtmosphereSlot {
+  if (hour >= 5 && hour <= 10) {
+    return {
+      src: '/images/kopi-loka/hero/loka-069-editorial-portrait.jpg',
+      alt: 'Suasana pagi cerah KOPI LOKA di bawah pohon ketapang',
+      width: 900,
+      height: 1600,
+      objectPosition: '50% 58%',
+      moodLabel: 'Pagi di Ketapang',
+    };
+  }
+  if (hour >= 11 && hour <= 14) {
+    return {
+      src: '/images/kopi-loka/hero/loka-119-editorial-portrait.jpg',
+      alt: 'Suasana siang teduh di fasad putih KOPI LOKA bawah pepohonan ketapang',
+      width: 900,
+      height: 1600,
+      objectPosition: '50% 56%',
+      moodLabel: 'Siang Teduh',
+    };
+  }
+  if (hour >= 15 && hour <= 17) {
+    return {
+      src: '/images/kopi-loka/hero/loka-118-editorial-portrait.jpg',
+      alt: 'Suasana sore golden hour KOPI LOKA dengan lampu dinding hangat mulai menyala',
+      width: 900,
+      height: 1600,
+      objectPosition: '50% 58%',
+      moodLabel: 'Sore Hangat',
+    };
+  }
+  if (hour >= 18 && hour <= 22) {
+    return {
+      src: '/images/kopi-loka/hero-night-courtyard.jpg',
+      alt: 'Suasana malam KOPI LOKA di bawah pepohonan ketapang bercahaya hangat',
+      width: 1600,
+      height: 900,
+      objectPosition: '50% 52%',
+      moodLabel: 'Malam Bawah Ketapang',
+    };
+  }
+  return {
+    src: '/images/kopi-loka/hero/loka-045-editorial-portrait.jpg',
+    alt: 'Suasana dini hari tenang KOPI LOKA yang tetap buka 24 jam',
+    width: 900,
+    height: 1600,
+    objectPosition: '50% 56%',
+    moodLabel: 'Dini Hari 24 Jam',
+  };
+}
+
 /**
- * 2-Band Architectural Bento inspired by the user's reference:
- * - Clean centered headline only (no mono kicker, no 4-tab daypart clutter, no "Info Praktis")
- * - Band 1 (Espresso frame): Left night courtyard photo | Right best drink right now + Pesan CTA
- * - Band 2 (Lassie Orange frame): Left "Bawa aku ke sana." + Maps CTA | Right Interactive 3D Isometric Map
+ * 2-Band Architectural Bento:
+ * - Band 1: Left time-aware real KOPI LOKA photo (adapts to Pagi/Siang/Sore/Malam/Dini Hari WIB) | Right best menu right now
+ * - Band 2: Left "Bawa aku ke sana." + Maps CTA | Right Interactive 3D Isometric Map
  */
 export function SanctuarySection({ onSelectItemForCustomize }: SanctuarySectionProps) {
-  const { hour, formattedClock } = useMemo(() => getWibTimeParts(), []);
-  const daypartId = resolveDaypartId(hour);
+  const [timeState, setTimeState] = useState(() => getWibTimeParts());
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setTimeState(getWibTimeParts());
+    }, 30_000);
+    return () => window.clearInterval(interval);
+  }, []);
+
+  const daypartId = resolveDaypartId(timeState.hour);
   const featuredMeta = FEATURED_BY_DAYPART[daypartId];
+  const atmosphere = getAtmosphereForHour(timeState.hour);
 
   const featuredItem = useMemo(
     () =>
@@ -44,7 +112,6 @@ export function SanctuarySection({ onSelectItemForCustomize }: SanctuarySectionP
       className="bg-paper py-16 sm:py-24"
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
-        {/* Clean Minimal Centered Headline */}
         <div className="text-center">
           <h2
             id="suasana-heading"
@@ -55,39 +122,37 @@ export function SanctuarySection({ onSelectItemForCustomize }: SanctuarySectionP
           </h2>
         </div>
 
-        {/* Stacked 2-Band Architectural Bento */}
         <div className="mt-10 space-y-4">
-          {/* BAND 1: Deep Espresso Frame -> Left Night Photo | Right Best Menu Right Now */}
+          {/* BAND 1: Deep Espresso Frame -> Left Time-Aware Real Photo | Right Best Menu Right Now */}
           <div className="grid grid-cols-1 gap-3.5 rounded-[24px] bg-charcoal p-3.5 lg:grid-cols-12">
-            {/* Top-Left: Nighttime Courtyard Atmosphere Photo */}
-            <div className="relative overflow-hidden rounded-[18px] bg-charcoal lg:col-span-7 min-h-[280px] sm:min-h-[360px]">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[18px] bg-charcoal lg:col-span-7 lg:aspect-auto lg:min-h-[420px]">
               <img
-                src="/images/kopi-loka/hero-night-courtyard.jpg"
-                alt="Suasana malam KOPI LOKA yang buka 24 jam di bawah pepohonan ketapang bercahaya hangat"
-                width={1600}
-                height={900}
+                src={atmosphere.src}
+                alt={atmosphere.alt}
+                width={atmosphere.width}
+                height={atmosphere.height}
                 loading="lazy"
                 decoding="async"
-                className="h-full w-full object-cover"
+                className="absolute inset-0 h-full w-full object-cover"
+                style={{ objectPosition: atmosphere.objectPosition }}
               />
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-charcoal/85 via-charcoal/25 to-transparent"
               />
-              <div className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-charcoal/85 px-3.5 py-2 text-xs font-medium text-white">
+              <div className="absolute bottom-4 left-4 inline-flex flex-wrap items-center gap-2 rounded-full bg-charcoal/85 px-3.5 py-2 text-xs font-medium text-white">
                 <span className="h-2 w-2 rounded-full bg-ketapang-light" aria-hidden="true" />
-                <span>Buka 24 Jam</span>
+                <span>{atmosphere.moodLabel}</span>
                 <span className="text-white/45" aria-hidden="true">
                   &bull;
                 </span>
                 <span className="font-mono-tabular inline-flex items-center gap-1 text-white/85">
                   <Clock className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" />
-                  {formattedClock}
+                  {timeState.formattedClock}
                 </span>
               </div>
             </div>
 
-            {/* Top-Right: Best Menu for This Hour + Direct Pesan CTA */}
             <div className="flex flex-col justify-between rounded-[18px] bg-sand p-5 sm:p-6 lg:col-span-5">
               <div>
                 <div className="flex items-center justify-between gap-2">
@@ -141,7 +206,6 @@ export function SanctuarySection({ onSelectItemForCustomize }: SanctuarySectionP
 
           {/* BAND 2: Lassie Burnt-Orange Frame -> Left "Bawa aku ke sana." | Right 3D Isometric Map */}
           <div className="grid grid-cols-1 gap-3.5 rounded-[24px] bg-lassie p-3.5 lg:grid-cols-12">
-            {/* Bottom-Left: Editorial Direction Card */}
             <div className="flex flex-col justify-between rounded-[18px] bg-[#24120A] p-6 sm:p-8 text-white lg:col-span-5">
               <div>
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-lassie text-white">
@@ -172,7 +236,6 @@ export function SanctuarySection({ onSelectItemForCustomize }: SanctuarySectionP
               </div>
             </div>
 
-            {/* Bottom-Right: Interactive 3D Isometric Architectural Location Card */}
             <a
               href={BUSINESS_INFO.googleMapsUrl}
               target="_blank"
@@ -180,7 +243,6 @@ export function SanctuarySection({ onSelectItemForCustomize }: SanctuarySectionP
               aria-label="Buka lokasi KOPI LOKA Pakembaran di Google Maps"
               className="group relative flex min-h-[300px] sm:min-h-[340px] flex-col justify-between overflow-hidden rounded-[18px] bg-paper p-5 lg:col-span-7"
             >
-              {/* Subtle Architectural Map Plane with 3D Isometric Depth */}
               <div
                 aria-hidden="true"
                 className="absolute inset-0 flex items-center justify-center overflow-hidden"
@@ -193,14 +255,12 @@ export function SanctuarySection({ onSelectItemForCustomize }: SanctuarySectionP
                     transformStyle: 'preserve-3d',
                   }}
                 >
-                  {/* Stylized Ground Plane + Purwokerto Utara Road Arteries */}
                   <svg
                     viewBox="0 0 460 320"
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
                     className="h-full w-full"
                   >
-                    {/* Base Map Blocks */}
                     <rect x="0" y="0" width="460" height="320" rx="20" fill="#EFECE5" />
                     <rect x="28" y="24" width="128" height="86" rx="12" fill="#E5E0D6" />
                     <rect x="184" y="24" width="136" height="86" rx="12" fill="#E5E0D6" />
@@ -208,12 +268,10 @@ export function SanctuarySection({ onSelectItemForCustomize }: SanctuarySectionP
                     <rect x="28" y="144" width="128" height="148" rx="12" fill="#E5E0D6" />
                     <rect x="346" y="176" width="88" height="116" rx="12" fill="#E5E0D6" />
 
-                    {/* Roads (Jl. HR Boenyamin & Pakembaran PCW access) */}
                     <path d="M 170 0 L 170 320" stroke="#FAF9F6" strokeWidth="18" />
                     <path d="M 0 128 L 460 128" stroke="#FAF9F6" strokeWidth="16" />
                     <path d="M 332 0 L 332 320" stroke="#FAF9F6" strokeWidth="14" />
 
-                    {/* KOPI LOKA Courtyard Gravel Lot */}
                     <rect
                       x="184"
                       y="144"
@@ -225,13 +283,11 @@ export function SanctuarySection({ onSelectItemForCustomize }: SanctuarySectionP
                       strokeWidth="2"
                     />
 
-                    {/* Ketapang Tree Canopy Circles */}
                     <circle cx="212" cy="176" r="20" fill="#74B881" fillOpacity="0.45" />
                     <circle cx="292" cy="174" r="18" fill="#74B881" fillOpacity="0.4" />
                     <circle cx="290" cy="258" r="22" fill="#74B881" fillOpacity="0.45" />
                     <circle cx="214" cy="260" r="16" fill="#74B881" fillOpacity="0.38" />
 
-                    {/* 3D-feel White Pavilion Footprint */}
                     <rect
                       x="224"
                       y="194"
@@ -244,7 +300,6 @@ export function SanctuarySection({ onSelectItemForCustomize }: SanctuarySectionP
                     />
                     <rect x="234" y="186" width="36" height="8" rx="3" fill="#C9490B" />
 
-                    {/* Dashed Route Line from Jl. HR Boenyamin to KOPI LOKA */}
                     <path
                       d="M 170 16 L 170 128 L 252 128 L 252 184"
                       stroke="#C9490B"
@@ -255,7 +310,6 @@ export function SanctuarySection({ onSelectItemForCustomize }: SanctuarySectionP
                     />
                   </svg>
 
-                  {/* Elevated 3D Pin Floating Above the Pavilion */}
                   <div
                     className="absolute left-[54%] top-[56%] -translate-x-1/2 -translate-y-1/2"
                     style={{ transform: 'translate(-50%, -50%) translateZ(34px)' }}
@@ -268,7 +322,6 @@ export function SanctuarySection({ onSelectItemForCustomize }: SanctuarySectionP
                 </div>
               </div>
 
-              {/* Top Landmark Chips */}
               <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
                 <span className="rounded-full border border-hairline bg-white/95 px-3 py-1 text-xs font-medium text-charcoal shadow-xs">
                   Area PCW &bull; Dekat Unsoed
@@ -278,7 +331,6 @@ export function SanctuarySection({ onSelectItemForCustomize }: SanctuarySectionP
                 </span>
               </div>
 
-              {/* Bottom Floating Navigation Bar */}
               <div className="relative z-10 mt-auto flex items-center justify-between gap-3 rounded-full border border-hairline bg-white/95 px-4 py-2.5 shadow-md">
                 <span className="truncate text-xs sm:text-sm font-medium text-charcoal">
                   Pakembaran, Bancarkembar ({BUSINESS_INFO.plusCode})

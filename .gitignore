@@ -5,8 +5,10 @@ node_modules/
 dist/
 tsconfig.tsbuildinfo
 
-# Local reference notes
+# Local reference notes & bulk curation cache
 .references/
+public/images/kopi-loka/curated/
+public/images/kopi-loka/curated-manifest.json
 
 # Environment & editor files
 .env
