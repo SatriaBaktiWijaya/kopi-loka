@@ -36,6 +36,11 @@ export const BUSINESS_INFO = {
     activeNumber: '6285181881733',
     displayNumber: '+62 851-8188-1733',
   },
+  // TODO: Ganti ke URL profil resmi IG/TikTok KOPI LOKA setelah konfirmasi saat field visit
+  socials: {
+    instagram: 'https://www.instagram.com/explore/tags/kopilokapurwokerto/',
+    tiktok: 'https://www.tiktok.com/search?q=kopi%20loka%20purwokerto',
+  },
 } as const;
 
 /**

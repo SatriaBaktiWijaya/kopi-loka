@@ -1,11 +1,11 @@
-import { ArrowUp, MapPin, MessageCircle } from 'lucide-react';
+import { ArrowUp, Instagram, MapPin, MessageCircle } from 'lucide-react';
 import { BUSINESS_INFO } from '../../data/kopiLoka';
 import { buildWhatsAppUrl } from '../../utils/whatsapp';
 import { BrandMark } from '../ui/BrandMark';
 
 /**
- * Lassie-inspired oversized editorial display footer paired with
- * Monte's clean 3-column local hospitality band.
+ * Hoplite-inspired debossed coffee-cup + KOPI LOKA watermark footer
+ * paired with a clean 3-column local utility band and social links.
  */
 export function Footer() {
   const directChatUrl = buildWhatsAppUrl(
@@ -22,7 +22,7 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
           <div>
             <h2 className="text-xs font-semibold text-muted">
-              Kontak
+              Kontak &amp; Sosmed
             </h2>
             <a
               href={directChatUrl}
@@ -36,6 +36,41 @@ export function Footer() {
             <p className="mt-1 text-sm text-stone-ink">
               Self-service jendela kayu &bull; QRIS &amp; Tunai
             </p>
+
+            {/* Social Media Pill Buttons */}
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              <a
+                href={BUSINESS_INFO.socials.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram KOPI LOKA"
+                className="tactile-press inline-flex min-h-[44px] items-center gap-2 rounded-full border border-hairline bg-white px-3.5 text-xs font-semibold text-charcoal hover:border-charcoal"
+              >
+                <Instagram className="h-4 w-4 text-lassie-text" strokeWidth={1.8} aria-hidden="true" />
+                Instagram
+              </a>
+
+              <a
+                href={BUSINESS_INFO.socials.tiktok}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="TikTok KOPI LOKA"
+                className="tactile-press inline-flex min-h-[44px] items-center gap-2 rounded-full border border-hairline bg-white px-3.5 text-xs font-semibold text-charcoal hover:border-charcoal"
+              >
+                <TikTokIcon />
+                TikTok
+              </a>
+
+              <a
+                href={directChatUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp KOPI LOKA"
+                className="tactile-press inline-flex h-11 w-11 items-center justify-center rounded-full border border-hairline bg-white text-charcoal hover:border-charcoal"
+              >
+                <MessageCircle className="h-4 w-4 text-lassie-text" strokeWidth={1.8} aria-hidden="true" />
+              </a>
+            </div>
           </div>
 
           <div>
@@ -72,10 +107,10 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Lassie Oversized Architectural Brand Sign-Off */}
+        {/* Hoplite-style Debossed Iced Coffee Cup + KOPI LOKA Sign-Off */}
         <div className="mt-14 border-t border-hairline pt-12">
           <div className="flex justify-center">
-            <BrandMark variant="footer-big" tone="dark" className="opacity-90" />
+            <BrandMark variant="footer-big" tone="dark" />
           </div>
 
           <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-hairline pt-6 text-xs text-muted sm:flex-row sm:items-center">
@@ -93,5 +128,22 @@ export function Footer() {
         </div>
       </div>
     </footer>
+  );
+}
+
+function TikTokIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-4 w-4 text-charcoal"
+      aria-hidden="true"
+    >
+      <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+    </svg>
   );
 }

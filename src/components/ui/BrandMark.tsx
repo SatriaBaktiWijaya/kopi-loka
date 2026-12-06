@@ -134,34 +134,88 @@ export function BrandMark({
     return (
       <div className={`w-full select-none ${className}`} aria-hidden="true">
         <svg
-          viewBox="0 0 268 100"
+          viewBox="0 0 564 116"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className={`h-auto w-full max-w-4xl ${inkClass}`}
+          className="mx-auto h-auto w-full max-w-4xl"
         >
-          <path
-            d="M 18 16 L 18 74 Q 18 84 28 84 L 106 84"
-            stroke="currentColor"
-            strokeWidth="11"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <circle cx="71" cy="41" r="23" stroke="currentColor" strokeWidth="10.5" />
-          <path d="M 132 16 L 132 84" stroke="currentColor" strokeWidth="11" strokeLinecap="round" />
-          <path
-            d="M 178 17 L 146 47 L 176 79 Q 181 84 188 84 L 222 84"
-            stroke="currentColor"
-            strokeWidth="10.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M 188 61 L 213 19 Q 216 14 219 19 L 250 84"
-            stroke="currentColor"
-            strokeWidth="10.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
+          <defs>
+            {/* Hoplite-inspired tactile letterpress / debossed paper stamp filter */}
+            <filter id="loka-deboss" x="-5%" y="-10%" width="110%" height="125%">
+              <feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="blur" />
+              <feOffset dx="0" dy="2.5" result="offsetBlur" />
+              <feComposite
+                in="SourceAlpha"
+                in2="offsetBlur"
+                operator="arithmetic"
+                k2="1"
+                k3="-1"
+                result="innerShadowAlpha"
+              />
+              <feFlood floodColor="#BDB5A7" floodOpacity="0.85" result="shadowColor" />
+              <feComposite
+                in="shadowColor"
+                in2="innerShadowAlpha"
+                operator="in"
+                result="innerShadow"
+              />
+              <feOffset in="SourceAlpha" dx="0" dy="-1.5" result="highlightOffset" />
+              <feComposite
+                in="SourceAlpha"
+                in2="highlightOffset"
+                operator="arithmetic"
+                k2="1"
+                k3="-1"
+                result="innerHighlightAlpha"
+              />
+              <feFlood floodColor="#FFFFFF" floodOpacity="0.95" result="highlightColor" />
+              <feComposite
+                in="highlightColor"
+                in2="innerHighlightAlpha"
+                operator="in"
+                result="innerHighlight"
+              />
+              <feMerge>
+                <feMergeNode in="SourceGraphic" />
+                <feMergeNode in="innerShadow" />
+                <feMergeNode in="innerHighlight" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <g filter="url(#loka-deboss)" stroke="#EAE6DD" fill="none">
+            {/* Left: "KOPI" geometric stem lettering */}
+            <g transform="translate(18, 20)" strokeWidth="10.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M 8 8 L 8 68 M 44 8 L 12 38 L 46 68" />
+              <circle cx="88" cy="38" r="28" />
+              <path d="M 140 68 L 140 8 H 164 C 180 8 188 18 188 30 C 188 42 180 50 164 50 H 140" />
+              <path d="M 214 8 L 214 68" />
+            </g>
+
+            {/* Right: Oversized Traced "LOKA" Logotype */}
+            <g transform="translate(278, 10)">
+              <path
+                d="M 18 16 L 18 74 Q 18 84 28 84 L 106 84"
+                strokeWidth="12.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <circle cx="71" cy="41" r="23" strokeWidth="12" />
+              <path d="M 132 16 L 132 84" strokeWidth="12.5" strokeLinecap="round" />
+              <path
+                d="M 178 17 L 146 47 L 176 79 Q 181 84 188 84 L 222 84"
+                strokeWidth="12"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M 188 61 L 213 19 Q 216 14 219 19 L 250 84"
+                strokeWidth="12"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </g>
+          </g>
         </svg>
       </div>
     );

@@ -82,7 +82,7 @@ export interface OrderDetails {
 
 export interface SpotPingDetails {
   customerName: string;
-  dayLabel: 'Hari ini' | 'Besok';
+  dayLabel: string;
   arrivalTime: string;
   guestCount: number;
   preferredArea: SeatingArea;
