@@ -17,7 +17,8 @@ export function Footer() {
   return (
     <footer
       id="lokasi"
-      className="border-t border-hairline bg-sand pt-16 pb-28 sm:pt-20 sm:pb-24"
+      className="border-t border-hairline bg-sand pt-16 sm:pt-20"
+      style={{ paddingBottom: 'calc(7rem + env(safe-area-inset-bottom, 0px))' }}
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         {/* Top 3-Column Utility Band */}

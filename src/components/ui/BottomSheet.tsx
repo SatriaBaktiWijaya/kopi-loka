@@ -1,5 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useDragControls } from 'framer-motion';
 import { X } from 'lucide-react';
 
 interface BottomSheetProps {
@@ -23,6 +23,7 @@ export function BottomSheet({
 }: BottomSheetProps) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
+  const dragControls = useDragControls();
 
   useEffect(() => {
     if (!open) return;
@@ -76,6 +77,8 @@ export function BottomSheet({
             exit={{ y: '100%', opacity: 0.96 }}
             transition={{ duration: 0.36, ease: DRAWER_EASE }}
             drag="y"
+            dragControls={dragControls}
+            dragListener={false}
             dragConstraints={{ top: 0, bottom: 0 }}
             dragElastic={{ top: 0, bottom: 0.32 }}
             onDragEnd={(_event, info) => {
@@ -85,32 +88,40 @@ export function BottomSheet({
             }}
             className="relative z-10 flex max-h-[90dvh] w-full max-w-lg flex-col rounded-t-[20px] sm:rounded-[20px] border border-hairline bg-white shadow-2xl"
           >
-            <div className="flex justify-center pt-3 pb-1 sm:hidden" aria-hidden="true">
-              <span className="h-1 w-10 rounded-full bg-hairline" />
-            </div>
-
-            <div className="flex items-start justify-between gap-4 border-b border-hairline px-5 py-4">
-              <div className="min-w-0">
-                <h2
-                  id="bottom-sheet-title"
-                  className="font-display text-2xl font-normal text-charcoal leading-tight"
-                >
-                  {title}
-                </h2>
-                {subtitle && (
-                  <p className="mt-1 text-sm text-stone-ink">{subtitle}</p>
-                )}
+            {/* Dedicated drag handle zone so body scroll on mobile is never hijacked */}
+            <div
+              onPointerDown={(event) => dragControls.start(event)}
+              style={{ touchAction: 'none' }}
+              className="cursor-grab active:cursor-grabbing"
+            >
+              <div className="flex justify-center pt-3 pb-1 sm:hidden" aria-hidden="true">
+                <span className="h-1 w-10 rounded-full bg-hairline" />
               </div>
 
-              <button
-                ref={closeButtonRef}
-                type="button"
-                onClick={onClose}
-                aria-label="Tutup panel"
-                className="tactile-press flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-hairline bg-paper text-charcoal hover:border-charcoal"
-              >
-                <X className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
-              </button>
+              <div className="flex items-start justify-between gap-4 border-b border-hairline px-5 py-4">
+                <div className="min-w-0">
+                  <h2
+                    id="bottom-sheet-title"
+                    className="font-display text-2xl font-normal text-charcoal leading-tight"
+                  >
+                    {title}
+                  </h2>
+                  {subtitle && (
+                    <p className="mt-1 text-sm text-stone-ink">{subtitle}</p>
+                  )}
+                </div>
+
+                <button
+                  ref={closeButtonRef}
+                  type="button"
+                  onPointerDown={(event) => event.stopPropagation()}
+                  onClick={onClose}
+                  aria-label="Tutup panel"
+                  className="tactile-press flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-hairline bg-paper text-charcoal hover:border-charcoal"
+                >
+                  <X className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+                </button>
+              </div>
             </div>
 
             <div

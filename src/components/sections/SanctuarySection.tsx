@@ -268,13 +268,14 @@ export function SanctuarySection({ onSelectItemForCustomize }: SanctuarySectionP
                 className="absolute inset-0 flex items-center justify-center overflow-hidden"
                 style={{ perspective: '900px' }}
               >
-                <div
-                  className="relative h-[320px] w-[460px] transition-transform duration-500 ease-out group-hover:[transform:rotateX(48deg)_rotateZ(-24deg)_scale(1.04)]"
-                  style={{
-                    transform: 'rotateX(52deg) rotateZ(-28deg)',
-                    transformStyle: 'preserve-3d',
-                  }}
-                >
+                <div className="scale-[0.82] sm:scale-100">
+                  <div
+                    className="relative h-[320px] w-[460px] transition-transform duration-500 ease-out group-hover:[transform:rotateX(48deg)_rotateZ(-24deg)_scale(1.04)]"
+                    style={{
+                      transform: 'rotateX(52deg) rotateZ(-28deg)',
+                      transformStyle: 'preserve-3d',
+                    }}
+                  >
                   <svg
                     viewBox="0 0 460 320"
                     fill="none"
@@ -339,6 +340,7 @@ export function SanctuarySection({ onSelectItemForCustomize }: SanctuarySectionP
                       KOPI LOKA
                     </div>
                   </div>
+                </div>
                 </div>
               </div>
 

@@ -27,12 +27,13 @@ export function HeroSection() {
     return () => window.clearInterval(interval);
   }, []);
 
+  // Preload only the upcoming slide on demand so mobile LCP is never congested
   useEffect(() => {
-    HERO_SLIDES.slice(1).forEach((slide) => {
-      const img = new Image();
-      img.src = slide.src;
-    });
-  }, []);
+    if (HERO_SLIDES.length <= 1) return;
+    const nextSlide = HERO_SLIDES[(activeSlide + 1) % HERO_SLIDES.length];
+    const img = new Image();
+    img.src = nextSlide.src;
+  }, [activeSlide]);
 
   useEffect(() => {
     if (prefersReducedMotion || HERO_SLIDES.length <= 1) return;
@@ -136,7 +137,10 @@ export function HeroSection() {
         </div>
 
         {/* Bottom Stage: Lassie Floating Bottom-Center Pill CTA + Clean Maps Rating */}
-        <div className="relative z-20 mx-auto flex w-full max-w-6xl flex-col items-center gap-4 px-4 pb-6 sm:pb-8">
+        <div
+          className="relative z-20 mx-auto flex w-full max-w-6xl flex-col items-center gap-4 px-4 sm:pb-8"
+          style={{ paddingBottom: 'calc(1.5rem + env(safe-area-inset-bottom, 0px))' }}
+        >
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
@@ -145,13 +149,13 @@ export function HeroSection() {
           >
             <a
               href="#menu"
-              className="tactile-press inline-flex min-h-[44px] items-center justify-center rounded-full bg-white px-6 text-sm font-semibold text-charcoal hover:bg-paper"
+              className="tactile-press inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-full bg-white px-5 sm:px-6 text-sm font-semibold text-charcoal hover:bg-paper"
             >
               Lihat Menu
             </a>
             <a
               href="#reservasi"
-              className="tactile-press inline-flex min-h-[44px] items-center justify-center rounded-full px-5 text-sm font-medium text-white hover:bg-white/15"
+              className="tactile-press inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-full px-4 sm:px-5 text-sm font-medium text-white hover:bg-white/15"
             >
               Booking Spot
             </a>

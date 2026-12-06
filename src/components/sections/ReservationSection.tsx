@@ -276,7 +276,7 @@ export function ReservationSection() {
           <div className="overflow-hidden rounded-[22px] border border-hairline bg-white shadow-[0_18px_44px_-18px_rgba(23,22,20,0.14)] lg:col-span-7">
             <div className="grid grid-cols-1 divide-y divide-hairline sm:grid-cols-12 sm:divide-x sm:divide-y-0">
               {/* Calendar Panel */}
-              <div className="p-5 sm:col-span-7">
+              <div className="p-3.5 sm:p-5 sm:col-span-7">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="text-base font-semibold text-charcoal">
                     {MONTHS_ID[viewMonth]}{' '}
@@ -395,8 +395,8 @@ export function ReservationSection() {
                 </div>
               </div>
 
-              {/* 24-Hour Time Slot Panel */}
-              <div className="flex flex-col p-5 sm:col-span-5 bg-paper/45">
+              {/* 24-Hour Time Slot Panel (2-col grid on mobile so no nested scroll trap) */}
+              <div className="flex flex-col p-4 sm:p-5 sm:col-span-5 bg-paper/45">
                 <div className="flex items-center justify-between gap-2 pb-3">
                   <span className="text-sm font-semibold text-charcoal">
                     {selectedDateHeader}
@@ -407,7 +407,7 @@ export function ReservationSection() {
                 </div>
 
                 <div
-                  className="flex max-h-[308px] flex-col gap-2 overflow-y-auto pr-0.5"
+                  className="grid grid-cols-2 gap-2 sm:flex sm:max-h-[308px] sm:flex-col sm:overflow-y-auto sm:pr-0.5"
                   style={{ overscrollBehavior: 'contain' }}
                 >
                   {TIME_SLOTS_24H.map((slot) => (
@@ -424,9 +424,9 @@ export function ReservationSection() {
                       whileHover={prefersReducedMotion ? undefined : { x: 3 }}
                       whileTap={{ scale: 0.97 }}
                       transition={{ type: 'spring', stiffness: 450, damping: 28 }}
-                      className="group flex min-h-[44px] w-full items-center justify-between rounded-[12px] border border-hairline bg-white px-3.5 py-2.5 text-left transition-colors hover:border-charcoal"
+                      className="group flex min-h-[44px] w-full flex-col items-start justify-center gap-0.5 rounded-[12px] border border-hairline bg-white px-3 py-2 text-left transition-colors hover:border-charcoal sm:flex-row sm:items-center sm:justify-between sm:px-3.5 sm:py-2.5"
                     >
-                      <span className="flex items-center gap-2">
+                      <span className="flex items-center gap-1.5 sm:gap-2">
                         <SlotMoodIcon mood={slot.mood} />
                         <span className="font-mono-tabular text-sm font-semibold text-charcoal">
                           {slot.time}
@@ -443,12 +443,12 @@ export function ReservationSection() {
                     <button
                       type="button"
                       onClick={() => setShowCustomTime(true)}
-                      className="tactile-press mt-1 min-h-[42px] rounded-[12px] border border-dashed border-control bg-transparent px-3 text-xs font-medium text-stone-ink hover:border-charcoal hover:text-charcoal"
+                      className="tactile-press col-span-2 mt-1 min-h-[44px] rounded-[12px] border border-dashed border-control bg-transparent px-3 text-xs font-medium text-stone-ink hover:border-charcoal hover:text-charcoal"
                     >
                       + Pilih jam lain (24 jam)
                     </button>
                   ) : (
-                    <div className="mt-1 flex items-center gap-2 rounded-[12px] border border-control bg-white p-2">
+                    <div className="col-span-2 mt-1 flex items-center gap-2 rounded-[12px] border border-control bg-white p-2">
                       <label htmlFor="custom-slot-time" className="sr-only">
                         Jam kedatangan kustom
                       </label>
@@ -529,7 +529,7 @@ export function ReservationSection() {
             <button
               type="button"
               onClick={() => setModalOpen(false)}
-              className="text-xs font-semibold text-lassie-text underline-offset-4 hover:underline"
+              className="inline-flex min-h-[44px] shrink-0 items-center px-1 text-xs font-semibold text-lassie-text underline-offset-4 hover:underline"
             >
               Ganti jadwal
             </button>
@@ -674,7 +674,7 @@ export function ReservationSection() {
               type="button"
               aria-expanded={showPreview}
               onClick={() => setShowPreview((prev) => !prev)}
-              className="text-xs font-semibold text-lassie-text underline-offset-4 hover:underline"
+              className="inline-flex min-h-[44px] items-center text-xs font-semibold text-lassie-text underline-offset-4 hover:underline"
             >
               {showPreview ? 'Sembunyikan pratinjau pesan' : 'Lihat pratinjau pesan WhatsApp'}
             </button>

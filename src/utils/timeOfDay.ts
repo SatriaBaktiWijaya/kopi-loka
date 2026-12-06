@@ -1,5 +1,4 @@
-import { DAYPARTS } from '../data/kopiLoka';
-import type { DaypartId, DaypartInfo } from '../types/kopiLoka';
+import type { DaypartId } from '../types/kopiLoka';
 
 export function getWibTimeParts(date: Date = new Date()): {
   hour: number;
@@ -33,9 +32,4 @@ export function resolveDaypartId(hour: number): DaypartId {
   if (hour >= 11 && hour <= 16) return 'siang';
   if (hour >= 17 && hour <= 22) return 'malam';
   return 'dinihari';
-}
-
-export function getDaypartForHour(hour: number): DaypartInfo {
-  const id = resolveDaypartId(hour);
-  return DAYPARTS.find((d) => d.id === id) ?? DAYPARTS[3];
 }

@@ -157,13 +157,13 @@ export function CartDrawer({ open, onClose, onEditCartItem }: CartDrawerProps) {
         <div className="space-y-6">
           <div>
             <div className="mb-2.5 flex items-center justify-between">
-              <h3 className="font-mono-tabular text-xs font-medium uppercase tracking-[0.12em] text-muted">
+              <h3 className="text-xs font-semibold text-muted">
                 Detail Item ({items.length})
               </h3>
               <button
                 type="button"
                 onClick={clearCart}
-                className="text-xs font-medium text-muted hover:text-clay-error"
+                className="inline-flex min-h-[44px] items-center px-1 text-xs font-medium text-muted hover:text-clay-error"
               >
                 Kosongkan semua
               </button>
@@ -213,13 +213,13 @@ export function CartDrawer({ open, onClose, onEditCartItem }: CartDrawerProps) {
                     <button
                       type="button"
                       onClick={() => onEditCartItem(entry)}
-                      className="tactile-press inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-hairline bg-white px-3 text-xs font-medium text-stone-ink hover:border-charcoal hover:text-charcoal"
+                      className="tactile-press inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-hairline bg-white px-3.5 text-xs font-medium text-stone-ink hover:border-charcoal hover:text-charcoal"
                     >
                       <Pencil className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" />
                       Ubah
                     </button>
 
-                    <div className="flex items-center gap-1 rounded-full border border-hairline bg-white p-0.5">
+                    <div className="flex min-h-[44px] items-center gap-1 rounded-full border border-hairline bg-white p-0.5">
                       <button
                         type="button"
                         onClick={() =>
@@ -232,7 +232,7 @@ export function CartDrawer({ open, onClose, onEditCartItem }: CartDrawerProps) {
                             ? `Hapus ${entry.item.name}`
                             : `Kurangi jumlah ${entry.item.name}`
                         }
-                        className="tactile-press flex h-9 w-9 items-center justify-center rounded-full text-charcoal hover:bg-sand"
+                        className="tactile-press flex h-10 w-10 items-center justify-center rounded-full text-charcoal hover:bg-sand"
                       >
                         {entry.quantity === 1 ? (
                           <Trash2 className="h-3.5 w-3.5 text-clay-error" strokeWidth={1.75} aria-hidden="true" />
@@ -247,7 +247,7 @@ export function CartDrawer({ open, onClose, onEditCartItem }: CartDrawerProps) {
                         type="button"
                         onClick={() => updateQuantity(entry.cartKey, 1)}
                         aria-label={`Tambah jumlah ${entry.item.name}`}
-                        className="tactile-press flex h-9 w-9 items-center justify-center rounded-full text-charcoal hover:bg-sand"
+                        className="tactile-press flex h-10 w-10 items-center justify-center rounded-full text-charcoal hover:bg-sand"
                       >
                         <Plus className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
                       </button>
@@ -465,7 +465,7 @@ export function CartDrawer({ open, onClose, onEditCartItem }: CartDrawerProps) {
                 type="button"
                 aria-expanded={showPreview}
                 onClick={() => setShowPreview((prev) => !prev)}
-                className="text-xs font-semibold text-lassie-text underline-offset-4 hover:underline"
+                className="inline-flex min-h-[44px] items-center text-xs font-semibold text-lassie-text underline-offset-4 hover:underline"
               >
                 {showPreview
                   ? 'Sembunyikan pratinjau tiket WhatsApp'

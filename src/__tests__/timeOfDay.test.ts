@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getDaypartForHour, resolveDaypartId } from '../utils/timeOfDay';
+import { getWibTimeParts, resolveDaypartId } from '../utils/timeOfDay';
 
 describe('WIB 24-hour daypart resolution', () => {
   it('maps boundary hours accurately across all 4 dayparts', () => {
@@ -14,12 +14,11 @@ describe('WIB 24-hour daypart resolution', () => {
     expect(resolveDaypartId(0)).toBe('dinihari');
   });
 
-  it('returns Indonesian narrative copy without em dashes', () => {
-    for (let h = 0; h < 24; h += 1) {
-      const info = getDaypartForHour(h);
-      expect(info.heroCaption.length).toBeGreaterThan(20);
-      expect(info.heroCaption).not.toContain('\u2014');
-      expect(info.vibeNote).not.toContain('\u2014');
-    }
+  it('formats WIB clock cleanly in 24-hour HH:MM WIB format', () => {
+    const sample = new Date('2026-12-06T08:05:00Z'); // 15:05 WIB
+    const parts = getWibTimeParts(sample);
+    expect(parts.hour).toBe(15);
+    expect(parts.minute).toBe(5);
+    expect(parts.formattedClock).toBe('15:05 WIB');
   });
 });

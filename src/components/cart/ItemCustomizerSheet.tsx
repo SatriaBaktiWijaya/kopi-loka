@@ -111,8 +111,8 @@ export function ItemCustomizerSheet({
               </button>
             </div>
 
-            <Button variant="primary" onClick={handleConfirm} className="flex-1 min-h-[46px]">
-              {editingEntry ? 'Simpan Perubahan' : 'Tambah'} &bull;{' '}
+            <Button variant="primary" onClick={handleConfirm} className="flex-1 min-h-[46px] whitespace-nowrap">
+              {editingEntry ? 'Simpan' : 'Tambah'} &bull;{' '}
               <span className="font-mono-tabular">{formatRupiah(lineTotal)}</span>
             </Button>
           </div>
@@ -168,7 +168,7 @@ export function ItemCustomizerSheet({
                       type="button"
                       aria-pressed={active}
                       onClick={() => setIceLevel(option)}
-                      className={`tactile-press min-h-[44px] rounded-full border px-2 text-xs sm:text-sm font-medium ${
+                      className={`tactile-press min-h-[44px] rounded-full border px-1.5 py-2 text-xs leading-tight sm:px-2 sm:text-sm font-medium ${
                         active
                           ? 'border-charcoal bg-charcoal text-white font-semibold'
                           : 'border-control bg-white text-charcoal hover:bg-sand'

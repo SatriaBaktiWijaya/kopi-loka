@@ -5,6 +5,7 @@ import { MENU_CATEGORIES, MENU_ITEMS } from '../../data/kopiLoka';
 import { useCart } from '../../context/CartContext';
 import type { MenuCategoryId, MenuItem } from '../../types/kopiLoka';
 import { formatRupiah } from '../../utils/formatCurrency';
+import { CategoryFloatCard } from '../menu/CategoryFloatCard';
 import { HoverPhotoPreview } from '../menu/HoverPhotoPreview';
 import { Button } from '../ui/Button';
 
@@ -41,6 +42,7 @@ export function MenuSection({ onSelectItemForCustomize }: MenuSectionProps) {
       return {
         ...category,
         count: itemsInCategory.length,
+        items: itemsInCategory,
         photo: featured.photo,
       };
     });
@@ -170,37 +172,18 @@ export function MenuSection({ onSelectItemForCustomize }: MenuSectionProps) {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.26, ease: EASE_OUT }}
-            className="mt-10 grid grid-cols-2 gap-3.5 sm:grid-cols-4 sm:gap-4"
+            className="mt-12 grid grid-cols-2 gap-3.5 sm:grid-cols-4 sm:gap-5"
           >
             {categoryCards.map((cat, idx) => (
-              <motion.button
+              <CategoryFloatCard
                 key={cat.id}
-                type="button"
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.28,
-                  delay: Math.min(idx * 0.035, 0.24),
-                  ease: EASE_OUT,
-                }}
-                onClick={() => setSelectedCategory(cat.id)}
-                className="tactile-press group flex flex-col overflow-hidden rounded-[16px] border border-hairline bg-sand/75 p-3 text-center transition-colors hover:border-control hover:bg-white"
-              >
-                <div className="aspect-[4/3] w-full overflow-hidden rounded-[12px] bg-paper">
-                  <img
-                    src={cat.photo.src}
-                    alt={cat.label}
-                    width={cat.photo.width}
-                    height={cat.photo.height}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"
-                  />
-                </div>
-                <span className="mt-3.5 pb-1 text-sm sm:text-base font-semibold tracking-tight text-charcoal transition-colors group-hover:text-lassie-text">
-                  {cat.label}
-                </span>
-              </motion.button>
+                label={cat.label}
+                photo={cat.photo}
+                items={cat.items}
+                index={idx}
+                onOpenCategory={() => setSelectedCategory(cat.id)}
+                onSelectItem={onSelectItemForCustomize}
+              />
             ))}
           </motion.div>
         ) : (
@@ -211,12 +194,15 @@ export function MenuSection({ onSelectItemForCustomize }: MenuSectionProps) {
             transition={{ duration: 0.24, ease: EASE_OUT }}
             className="mt-8"
           >
-            {/* Back to Categories + Sticky Quick Category Switcher */}
-            <div className="sticky top-[70px] z-20 -mx-4 flex items-center gap-2 border-b border-hairline bg-paper/95 px-4 pb-2 pt-1 sm:-mx-6 sm:px-6">
+            {/* Back to Categories + Sticky Quick Category Switcher (notch safe) */}
+            <div
+              className="sticky z-20 -mx-4 flex items-center gap-2 border-b border-hairline bg-paper/95 px-4 pb-2 pt-1.5 backdrop-blur-md sm:-mx-6 sm:px-6"
+              style={{ top: 'calc(68px + env(safe-area-inset-top, 0px))' }}
+            >
               <button
                 type="button"
                 onClick={handleBackToCategories}
-                className="tactile-press inline-flex min-h-[42px] shrink-0 items-center gap-1.5 rounded-full border border-hairline bg-white px-3.5 text-xs font-semibold text-charcoal hover:border-charcoal"
+                className="tactile-press inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border border-hairline bg-white px-3.5 text-xs font-semibold text-charcoal hover:border-charcoal"
               >
                 <ArrowLeft className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
                 Kategori

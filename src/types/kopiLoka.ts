@@ -91,14 +91,6 @@ export interface SpotPingDetails {
 
 export type DaypartId = 'pagi' | 'siang' | 'malam' | 'dinihari';
 
-export interface DaypartInfo {
-  id: DaypartId;
-  label: string;
-  hoursLabel: string;
-  heroCaption: string;
-  vibeNote: string;
-}
-
 export interface HeroSlide {
   id: string;
   src: string;
@@ -106,21 +98,4 @@ export interface HeroSlide {
   width: number;
   height: number;
   objectPosition: string;
-}
-
-export interface GallerySlide {
-  id: string;
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
-  caption: string;
-  tag: string;
-}
-
-export interface PracticalFact {
-  id: string;
-  title: string;
-  detail: string;
-  isFieldVisitPending?: boolean;
 }
