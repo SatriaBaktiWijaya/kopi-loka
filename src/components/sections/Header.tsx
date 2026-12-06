@@ -1,26 +1,19 @@
 import { useEffect, useState } from 'react';
-import { MapPin, Menu, ShoppingBag, X } from 'lucide-react';
+import { MapPin, Menu, X } from 'lucide-react';
 import { BUSINESS_INFO } from '../../data/kopiLoka';
-import { useCart } from '../../context/CartContext';
 import { BrandMark } from '../ui/BrandMark';
 
 const NAV_ITEMS = [
   { href: '#menu', label: 'Menu' },
   { href: '#suasana', label: 'Suasana' },
+  { href: '#reservasi', label: 'Booking' },
   { href: '#lokasi', label: 'Lokasi' },
 ] as const;
 
-interface HeaderProps {
-  onOpenCart: () => void;
-}
-
 /**
- * Lassie-inspired floating segmented white pill navigation:
- * - Centered pill: [KOPI LOKA | Menu | Suasana | Lokasi]
- * - Top-right paired pill: [Booking | Pesan]
+ * Minimalist floating centered white pill navigation (no redundant corner CTA).
  */
-export function Header({ onOpenCart }: HeaderProps) {
-  const { totalCount } = useCart();
+export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -44,19 +37,16 @@ export function Header({ onOpenCart }: HeaderProps) {
         Lompat ke daftar menu
       </a>
 
-      {/* Desktop Lassie Floating Pill Layout */}
-      <div className="mx-auto hidden max-w-6xl items-center justify-between md:grid md:grid-cols-3">
-        <div />
-
-        {/* Centered Segmented White Pill */}
+      {/* Desktop Centered Floating White Pill */}
+      <div className="mx-auto hidden max-w-6xl justify-center md:flex">
         <nav
           aria-label="Navigasi utama"
-          className="pointer-events-auto justify-self-center flex items-center gap-0.5 rounded-full border border-hairline bg-white/95 p-1 shadow-[0_8px_24px_-8px_rgba(23,22,20,0.16)]"
+          className="pointer-events-auto flex items-center gap-0.5 rounded-full border border-hairline bg-white/95 p-1 shadow-[0_8px_24px_-8px_rgba(23,22,20,0.16)]"
         >
           <a
             href="#hero"
             aria-label="Kembali ke atas halaman KOPI LOKA"
-            className="inline-flex min-h-[40px] items-center rounded-full px-3.5 hover:bg-sand/70 transition-colors"
+            className="inline-flex min-h-[40px] items-center rounded-full px-3.5 transition-colors hover:bg-sand/70"
           >
             <BrandMark variant="lockup" tone="dark" includeKopi={false} />
           </a>
@@ -73,33 +63,6 @@ export function Header({ onOpenCart }: HeaderProps) {
             </a>
           ))}
         </nav>
-
-        {/* Top-Right Paired Pill [Booking | Pesan] */}
-        <div className="pointer-events-auto justify-self-end flex items-center gap-1 rounded-full border border-hairline bg-white/95 p-1 shadow-[0_8px_24px_-8px_rgba(23,22,20,0.16)]">
-          <a
-            href="#reservasi"
-            className="tactile-press inline-flex min-h-[40px] items-center rounded-full px-4 text-sm font-medium text-charcoal hover:bg-sand"
-          >
-            Booking
-          </a>
-          {totalCount > 0 ? (
-            <button
-              type="button"
-              onClick={onOpenCart}
-              className="tactile-press inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-lassie px-4 text-sm font-semibold text-white hover:bg-lassie-hover"
-            >
-              <ShoppingBag className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
-              <span>Pesan ({totalCount})</span>
-            </button>
-          ) : (
-            <a
-              href="#menu"
-              className="tactile-press inline-flex min-h-[40px] items-center rounded-full bg-lassie px-4 text-sm font-semibold text-white hover:bg-lassie-hover"
-            >
-              Pesan
-            </a>
-          )}
-        </div>
       </div>
 
       {/* Mobile Compact Floating White Pill Header */}
@@ -112,28 +75,20 @@ export function Header({ onOpenCart }: HeaderProps) {
           <BrandMark variant="lockup" tone="dark" />
         </a>
 
-        <div className="flex items-center gap-1.5">
-          <a
-            href="#reservasi"
-            className="tactile-press inline-flex min-h-[44px] items-center rounded-full bg-lassie px-3.5 text-xs font-semibold text-white"
-          >
-            Booking
-          </a>
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            aria-expanded={mobileMenuOpen}
-            aria-controls="mobile-nav-panel"
-            aria-label={mobileMenuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
-            className="tactile-press flex h-11 w-11 items-center justify-center rounded-full border border-hairline bg-paper text-charcoal"
-          >
-            {mobileMenuOpen ? (
-              <X className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
-            ) : (
-              <Menu className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
-            )}
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => setMobileMenuOpen((prev) => !prev)}
+          aria-expanded={mobileMenuOpen}
+          aria-controls="mobile-nav-panel"
+          aria-label={mobileMenuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
+          className="tactile-press flex h-11 w-11 items-center justify-center rounded-full border border-hairline bg-paper text-charcoal"
+        >
+          {mobileMenuOpen ? (
+            <X className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+          ) : (
+            <Menu className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+          )}
+        </button>
       </div>
 
       {/* Mobile Dropdown Card */}
@@ -154,13 +109,6 @@ export function Header({ onOpenCart }: HeaderProps) {
                 {item.label}
               </a>
             ))}
-            <a
-              href="#reservasi"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex min-h-[44px] items-center rounded-[10px] px-3.5 text-base font-medium text-charcoal hover:bg-sand"
-            >
-              Booking &amp; Tanya Spot
-            </a>
             <a
               href={BUSINESS_INFO.googleMapsUrl}
               target="_blank"

@@ -1,0 +1,55 @@
+{
+  "count": 5,
+  "curated": [
+    {
+      "filename": "loka-001-editorial-portrait.jpg",
+      "publicPath": "/images/kopi-loka/curated/loka-001-editorial-portrait.jpg",
+      "width": 1200,
+      "height": 1600,
+      "bytes": 890770,
+      "bucket": "editorial-portrait",
+      "aspectRatio": 0.75,
+      "sourceUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLezK65VE-KD2D60gAptwK-Ws64yvkBoslmoEdvyYSyTZTSdne-P6StzwKblxuTXsLTtlGuik5ZEsTS2hsQ-92Tl1zxArBhPAr-7rXNHArxmPIY6YtlejlTnPE8l8Lqh3d6ga7jq1ZsbrNja=s1600"
+    },
+    {
+      "filename": "loka-002-editorial-portrait.jpg",
+      "publicPath": "/images/kopi-loka/curated/loka-002-editorial-portrait.jpg",
+      "width": 1200,
+      "height": 1600,
+      "bytes": 391454,
+      "bucket": "editorial-portrait",
+      "aspectRatio": 0.75,
+      "sourceUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLfVyAK4sJdc6F0myEKhUamG1g1pWjkchfZNb1iRj5Cjmbazn3v-quYZdzPbW6YIaaeYT9RDqoxckQnTxZRW8zBfz5qsnC37TDOynp4ApFxRhovxea4Fvp8Gxs2x3mwckxrZCpU8ryG12Ehd=s1600"
+    },
+    {
+      "filename": "loka-004-editorial-portrait.jpg",
+      "publicPath": "/images/kopi-loka/curated/loka-004-editorial-portrait.jpg",
+      "width": 1200,
+      "height": 1600,
+      "bytes": 890770,
+      "bucket": "editorial-portrait",
+      "aspectRatio": 0.75,
+      "sourceUrl": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SnfLHeTJwNq1n8zXbKKd3ltLKJbYoaJFvMawka03oE-VRQ5fLleqL31jQGttBF6V8e22TUg99WZIy-Ukye-byHxsm0ovUdVP-KZN1kSNKygLFpZHskjSo4HRjD5Dj9cN6tUrmFjIwWMxA2=s1600"
+    },
+    {
+      "filename": "loka-007-hero-landscape.jpg",
+      "publicPath": "/images/kopi-loka/curated/loka-007-hero-landscape.jpg",
+      "width": 1600,
+      "height": 1004,
+      "bytes": 365343,
+      "bucket": "hero-landscape",
+      "aspectRatio": 1.59,
+      "sourceUrl": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T4lge9BRdGGOhZp28MAHTwtJ6_fskXQ-dlfL9MkKgrPNFVXD3qGvfuIdvUGzs3h07-LGTN-wpX0xURFxpFsh4PlOGr5N3J_g2UaQriIlGsqGPtYp3igN8Tdj1Yw3NBEP98nLhxDZ5K6_sZ=s1600"
+    },
+    {
+      "filename": "loka-003-hero-landscape.jpg",
+      "publicPath": "/images/kopi-loka/curated/loka-003-hero-landscape.jpg",
+      "width": 1280,
+      "height": 720,
+      "bytes": 625933,
+      "bucket": "hero-landscape",
+      "aspectRatio": 1.78,
+      "sourceUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLcrIGzenylviXXuVsvrNY7BDhIGTqANVvyFQ0WOHzWS_64mqlW6Wu-zq5srFkq7CwwypNwdtS7clGAIIL6RBlCy1feGQJifEYBThclWMQXeS76NQYvlE-e2lJKR57u6MASEdN7Y=s1600"
+    }
+  ]
+}
