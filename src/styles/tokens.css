@@ -33,10 +33,9 @@
   --status-open-hero: var(--ketapang-400);
   --status-error: var(--clay-error-700);
 
-  /* Typography */
+  /* Typography (Strict 2-font pairing: Newsreader + Plus Jakarta Sans) */
   --font-display: 'Newsreader', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
 
   /* Motion (animate skill standard curves) */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
