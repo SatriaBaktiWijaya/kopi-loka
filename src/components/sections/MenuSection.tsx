@@ -1,5 +1,5 @@
-import { useMemo, useState, type PointerEvent } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useMemo, useRef, useState, type PointerEvent } from 'react';
+import { motion } from 'framer-motion';
 import { ArrowLeft, Plus, Search, X } from 'lucide-react';
 import { MENU_CATEGORIES, MENU_ITEMS } from '../../data/kopiLoka';
 import { useCart } from '../../context/CartContext';
@@ -14,17 +14,17 @@ interface MenuSectionProps {
 
 type ActiveSelection = MenuCategoryId | 'all' | null;
 
-const VIEW_EASE = [0.23, 1, 0.32, 1] as const;
+const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
 /**
  * Two-stage progressive Menu experience:
  * - Stage 1 (Initial): Clean visual Category Selector Grid (studio thumbnail + title per category)
- * - Stage 2 (Selected): Smooth transition into ultra-minimal Title + Price list
- *   - Desktop hover: floating photo card with sensory tags (Creamy & Bold, Manis Gurih, etc.)
- *   - Mobile tap: ItemCustomizerSheet with 4:3 photo, sensory tags, and ice/sugar selector
+ * - Stage 2 (Selected): Smooth enter transition into ultra-minimal Title + Price list
+ *   (Avoids AnimatePresence mode="wait" + nested layoutId exit-stall bug when clicking Back)
  */
 export function MenuSection({ onSelectItemForCustomize }: MenuSectionProps) {
   const { getItemQuantity } = useCart();
+  const sectionRef = useRef<HTMLElement>(null);
   const [selectedCategory, setSelectedCategory] = useState<ActiveSelection>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [hoveredItem, setHoveredItem] = useState<MenuItem | null>(null);
@@ -33,7 +33,6 @@ export function MenuSection({ onSelectItemForCustomize }: MenuSectionProps) {
   const trimmedQuery = searchQuery.trim().toLowerCase();
   const isShowingList = selectedCategory !== null || trimmedQuery.length > 0;
 
-  // Representative studio/real photo for each of the 8 categories
   const categoryCards = useMemo(() => {
     return MENU_CATEGORIES.map((category) => {
       const itemsInCategory = MENU_ITEMS.filter((item) => item.category === category.id);
@@ -91,24 +90,35 @@ export function MenuSection({ onSelectItemForCustomize }: MenuSectionProps) {
     setHoveredItem(null);
     setSearchQuery('');
     setSelectedCategory(null);
+    // Keep the category grid comfortably in view if the user had scrolled down a long list
+    if (sectionRef.current) {
+      const rect = sectionRef.current.getBoundingClientRect();
+      if (rect.top < 0) {
+        sectionRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
   };
 
   return (
     <section
+      ref={sectionRef}
       id="menu"
       aria-labelledby="menu-heading"
       className="bg-paper py-16 sm:py-24"
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
-        {/* Clean Header: Headline + Action / Search (zero filler eyebrow or info banner) */}
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-          <h2
+          <motion.h2
             id="menu-heading"
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.42, ease: EASE_OUT }}
             className="font-display text-4xl sm:text-5xl font-normal tracking-tight text-charcoal leading-[1.06]"
           >
             Racikan dingin.{' '}
             <span className="italic text-stone-ink">Teman duduk.</span>
-          </h2>
+          </motion.h2>
 
           <div className="flex items-center gap-2.5">
             {!isShowingList ? (
@@ -153,181 +163,188 @@ export function MenuSection({ onSelectItemForCustomize }: MenuSectionProps) {
           </div>
         </div>
 
-        {/* Stage Transition: Visual Category Selector Grid -> Ultra-Minimal List */}
-        <AnimatePresence mode="wait">
-          {!isShowingList ? (
-            <motion.div
-              key="category-grid"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.24, ease: VIEW_EASE }}
-              className="mt-10 grid grid-cols-2 gap-3.5 sm:grid-cols-4 sm:gap-4"
-            >
-              {categoryCards.map((cat) => (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => setSelectedCategory(cat.id)}
-                  className="tactile-press group flex flex-col overflow-hidden rounded-[16px] border border-hairline bg-sand/75 p-3 text-center transition-colors hover:border-control hover:bg-white"
-                >
-                  <div className="aspect-[4/3] w-full overflow-hidden rounded-[12px] bg-paper">
-                    <img
-                      src={cat.photo.src}
-                      alt={cat.label}
-                      width={cat.photo.width}
-                      height={cat.photo.height}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
-                    />
-                  </div>
-                  <span className="mt-3.5 pb-1 text-sm sm:text-base font-semibold tracking-tight text-charcoal group-hover:text-lassie-text transition-colors">
-                    {cat.label}
-                  </span>
-                </button>
-              ))}
-            </motion.div>
-          ) : (
-            <motion.div
-              key="menu-list"
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.24, ease: VIEW_EASE }}
-              className="mt-8"
-            >
-              {/* Back to Categories + Sticky Quick Category Switcher */}
-              <div className="sticky top-[70px] z-20 -mx-4 flex items-center gap-2 border-b border-hairline bg-paper/95 px-4 pb-2 pt-1 sm:-mx-6 sm:px-6">
-                <button
-                  type="button"
-                  onClick={handleBackToCategories}
-                  className="tactile-press inline-flex min-h-[42px] shrink-0 items-center gap-1.5 rounded-full border border-hairline bg-white px-3.5 text-xs font-semibold text-charcoal hover:border-charcoal"
-                >
-                  <ArrowLeft className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
-                  Kategori
-                </button>
+        {/* Clean immediate mount transitions (zero mode="wait" stall on Back) */}
+        {!isShowingList ? (
+          <motion.div
+            key="category-grid"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.26, ease: EASE_OUT }}
+            className="mt-10 grid grid-cols-2 gap-3.5 sm:grid-cols-4 sm:gap-4"
+          >
+            {categoryCards.map((cat, idx) => (
+              <motion.button
+                key={cat.id}
+                type="button"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.28,
+                  delay: Math.min(idx * 0.035, 0.24),
+                  ease: EASE_OUT,
+                }}
+                onClick={() => setSelectedCategory(cat.id)}
+                className="tactile-press group flex flex-col overflow-hidden rounded-[16px] border border-hairline bg-sand/75 p-3 text-center transition-colors hover:border-control hover:bg-white"
+              >
+                <div className="aspect-[4/3] w-full overflow-hidden rounded-[12px] bg-paper">
+                  <img
+                    src={cat.photo.src}
+                    alt={cat.label}
+                    width={cat.photo.width}
+                    height={cat.photo.height}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"
+                  />
+                </div>
+                <span className="mt-3.5 pb-1 text-sm sm:text-base font-semibold tracking-tight text-charcoal transition-colors group-hover:text-lassie-text">
+                  {cat.label}
+                </span>
+              </motion.button>
+            ))}
+          </motion.div>
+        ) : (
+          <motion.div
+            key="menu-list"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.24, ease: EASE_OUT }}
+            className="mt-8"
+          >
+            {/* Back to Categories + Sticky Quick Category Switcher */}
+            <div className="sticky top-[70px] z-20 -mx-4 flex items-center gap-2 border-b border-hairline bg-paper/95 px-4 pb-2 pt-1 sm:-mx-6 sm:px-6">
+              <button
+                type="button"
+                onClick={handleBackToCategories}
+                className="tactile-press inline-flex min-h-[42px] shrink-0 items-center gap-1.5 rounded-full border border-hairline bg-white px-3.5 text-xs font-semibold text-charcoal hover:border-charcoal"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
+                Kategori
+              </button>
 
-                <div
-                  role="tablist"
-                  aria-label="Pindah kategori menu"
-                  className="no-scrollbar flex items-center gap-1 overflow-x-auto"
-                  style={{ scrollSnapType: 'x proximity' }}
-                >
-                  {MENU_CATEGORIES.map((category) => (
-                    <CategoryUnderlineTab
-                      key={category.id}
-                      active={!trimmedQuery && selectedCategory === category.id}
-                      onClick={() => {
-                        setSearchQuery('');
-                        setSelectedCategory(category.id);
-                      }}
-                      label={category.label}
-                    />
-                  ))}
+              <div
+                role="tablist"
+                aria-label="Pindah kategori menu"
+                className="no-scrollbar flex items-center gap-1 overflow-x-auto"
+                style={{ scrollSnapType: 'x proximity' }}
+              >
+                {MENU_CATEGORIES.map((category) => (
                   <CategoryUnderlineTab
-                    active={!trimmedQuery && selectedCategory === 'all'}
+                    key={category.id}
+                    active={!trimmedQuery && selectedCategory === category.id}
+                    onClick={() => {
+                      setSearchQuery('');
+                      setSelectedCategory(category.id);
+                    }}
+                    label={category.label}
+                  />
+                ))}
+                <CategoryUnderlineTab
+                  active={!trimmedQuery && selectedCategory === 'all'}
+                  onClick={() => {
+                    setSearchQuery('');
+                    setSelectedCategory('all');
+                  }}
+                  label="Semua"
+                />
+              </div>
+            </div>
+
+            {groupedByCategory.length === 0 ? (
+              <div className="mt-10 rounded-[16px] border border-hairline bg-white px-6 py-12 text-center">
+                <p className="font-display text-2xl text-charcoal">
+                  Menu tidak ditemukan untuk &ldquo;{searchQuery}&rdquo;
+                </p>
+                <div className="mt-5">
+                  <Button
+                    variant="secondary"
                     onClick={() => {
                       setSearchQuery('');
                       setSelectedCategory('all');
                     }}
-                    label="Semua"
-                  />
+                  >
+                    Reset Pencarian
+                  </Button>
                 </div>
               </div>
+            ) : (
+              <motion.div
+                key={`${selectedCategory ?? 'search'}-${trimmedQuery}`}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.2, ease: EASE_OUT }}
+                className="mt-8 space-y-10"
+              >
+                {groupedByCategory.map(({ category, items }) => (
+                  <div key={category.id}>
+                    <div className="mb-3 flex items-baseline justify-between">
+                      <h3 className="font-display text-2xl sm:text-3xl font-normal text-charcoal">
+                        {category.label}
+                      </h3>
+                      <span className="font-mono-tabular text-xs text-muted">
+                        {items.length}
+                      </span>
+                    </div>
 
-              {groupedByCategory.length === 0 ? (
-                <div className="mt-10 rounded-[16px] border border-hairline bg-white px-6 py-12 text-center">
-                  <p className="font-display text-2xl text-charcoal">
-                    Menu tidak ditemukan untuk &ldquo;{searchQuery}&rdquo;
-                  </p>
-                  <div className="mt-5">
-                    <Button
-                      variant="secondary"
-                      onClick={() => {
-                        setSearchQuery('');
-                        setSelectedCategory('all');
-                      }}
+                    <div
+                      className="divide-y divide-hairline border-y border-hairline"
+                      onPointerMove={handlePointerMove}
                     >
-                      Reset Pencarian
-                    </Button>
-                  </div>
-                </div>
-              ) : (
-                <div className="mt-8 space-y-10">
-                  {groupedByCategory.map(({ category, items }) => (
-                    <div key={category.id}>
-                      <div className="mb-3 flex items-baseline justify-between">
-                        <h3 className="font-display text-2xl sm:text-3xl font-normal text-charcoal">
-                          {category.label}
-                        </h3>
-                        <span className="font-mono-tabular text-xs text-muted">
-                          {items.length}
-                        </span>
-                      </div>
-
-                      {/* Ultra-Minimal List View: Title + Price + (+) ONLY at rest */}
-                      <div
-                        className="divide-y divide-hairline border-y border-hairline"
-                        onPointerMove={handlePointerMove}
-                      >
-                        {items.map((item) => {
-                          const qty = getItemQuantity(item.id);
-                          const isHovered = hoveredItem?.id === item.id;
-                          return (
-                            <div
-                              key={item.id}
-                              onPointerEnter={(e) => handlePointerEnter(item, e)}
-                              onPointerLeave={handlePointerLeave}
-                              className={`group flex items-center justify-between gap-4 py-3.5 transition-colors ${
-                                isHovered ? 'bg-sand/60 -mx-3 px-3 rounded-[10px]' : ''
-                              }`}
+                      {items.map((item) => {
+                        const qty = getItemQuantity(item.id);
+                        const isHovered = hoveredItem?.id === item.id;
+                        return (
+                          <div
+                            key={item.id}
+                            onPointerEnter={(e) => handlePointerEnter(item, e)}
+                            onPointerLeave={handlePointerLeave}
+                            className={`group flex items-center justify-between gap-4 py-3.5 transition-colors ${
+                              isHovered ? 'bg-sand/60 -mx-3 px-3 rounded-[10px]' : ''
+                            }`}
+                          >
+                            <button
+                              type="button"
+                              onClick={() => onSelectItemForCustomize(item)}
+                              className="min-w-0 flex-1 py-1 text-left"
                             >
+                              <span className="block truncate text-base sm:text-lg font-medium text-charcoal transition-colors group-hover:text-lassie-text">
+                                {item.name}
+                              </span>
+                            </button>
+
+                            <div className="flex shrink-0 items-center gap-3 sm:gap-4">
+                              <span className="font-mono-tabular text-sm sm:text-base text-stone-ink">
+                                {formatRupiah(item.price)}
+                              </span>
+
                               <button
                                 type="button"
                                 onClick={() => onSelectItemForCustomize(item)}
-                                className="min-w-0 flex-1 py-1 text-left"
+                                aria-label={`Pilih dan tambah ${item.name}`}
+                                className={`tactile-press flex h-11 min-w-[44px] items-center justify-center gap-1 rounded-full px-3 text-sm font-semibold ${
+                                  qty > 0
+                                    ? 'bg-lassie text-white'
+                                    : 'border border-control bg-white text-charcoal hover:border-charcoal hover:bg-charcoal hover:text-white'
+                                }`}
                               >
-                                <span className="block truncate text-base sm:text-lg font-medium text-charcoal transition-colors group-hover:text-lassie-text">
-                                  {item.name}
-                                </span>
+                                <Plus className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                                {qty > 0 && (
+                                  <span className="font-mono-tabular text-xs">{qty}</span>
+                                )}
                               </button>
-
-                              <div className="flex shrink-0 items-center gap-3 sm:gap-4">
-                                <span className="font-mono-tabular text-sm sm:text-base text-stone-ink">
-                                  {formatRupiah(item.price)}
-                                </span>
-
-                                <button
-                                  type="button"
-                                  onClick={() => onSelectItemForCustomize(item)}
-                                  aria-label={`Pilih dan tambah ${item.name}`}
-                                  className={`tactile-press flex h-11 min-w-[44px] items-center justify-center gap-1 rounded-full px-3 text-sm font-semibold ${
-                                    qty > 0
-                                      ? 'bg-lassie text-white'
-                                      : 'border border-control bg-white text-charcoal hover:border-charcoal hover:bg-charcoal hover:text-white'
-                                  }`}
-                                >
-                                  <Plus className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-                                  {qty > 0 && (
-                                    <span className="font-mono-tabular text-xs">{qty}</span>
-                                  )}
-                                </button>
-                              </div>
                             </div>
-                          );
-                        })}
-                      </div>
+                          </div>
+                        );
+                      })}
                     </div>
-                  ))}
-                </div>
-              )}
-            </motion.div>
-          )}
-        </AnimatePresence>
+                  </div>
+                ))}
+              </motion.div>
+            )}
+          </motion.div>
+        )}
       </div>
 
-      {/* Desktop Hover Photo + Sensory Flavor Card */}
       <HoverPhotoPreview item={hoveredItem} position={pointerPos} />
     </section>
   );

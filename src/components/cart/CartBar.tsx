@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ShoppingBag } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 import { formatRupiah } from '../../utils/formatCurrency';
@@ -13,6 +13,7 @@ interface CartBarProps {
  */
 export function CartBar({ onOpenDrawer }: CartBarProps) {
   const { totalCount, subtotal } = useCart();
+  const prefersReducedMotion = useReducedMotion();
 
   return (
     <AnimatePresence>
@@ -31,9 +32,15 @@ export function CartBar({ onOpenDrawer }: CartBarProps) {
             className="tactile-press flex min-h-[58px] w-full items-center justify-between gap-3 rounded-full bg-charcoal p-2 pl-2.5 text-left text-white shadow-[0_18px_40px_-10px_rgba(23,22,20,0.38)]"
           >
             <div className="flex min-w-0 items-center gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-lassie text-white">
+              <motion.span
+                key={totalCount}
+                initial={prefersReducedMotion ? false : { scale: 0.94 }}
+                animate={{ scale: prefersReducedMotion ? 1 : [1, 1.12, 1] }}
+                transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-lassie text-white"
+              >
                 <ShoppingBag className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-              </span>
+              </motion.span>
               <div className="min-w-0">
                 <span className="block truncate text-sm font-semibold text-white">
                   {totalCount} item dipilih

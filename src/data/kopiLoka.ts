@@ -382,6 +382,27 @@ const STUDIO_PHOTOS: Record<string, MenuPhoto> = {
     height: 1600,
     isStudioPreview: false,
   },
+  pisangArenReal: {
+    src: '/images/kopi-loka/hero/loka-024-editorial-portrait.jpg',
+    alt: 'Sajian Pisang Aren hangat bertabur gula aren karamel di nampan KOPI LOKA',
+    width: 900,
+    height: 1600,
+    isStudioPreview: false,
+  },
+  mixPlatterReal: {
+    src: '/images/kopi-loka/coffee-mixplatter-pisang.jpg',
+    alt: 'Mix Platter hangat bersama es kopi di meja KOPI LOKA',
+    width: 1200,
+    height: 1600,
+    isStudioPreview: false,
+  },
+  donutsReal: {
+    src: '/images/kopi-loka/donuts-camping-table.jpg',
+    alt: 'Donat manis KOPI LOKA dan minuman dingin di meja outdoor',
+    width: 900,
+    height: 1600,
+    isStudioPreview: false,
+  },
 };
 
 /**
@@ -645,7 +666,7 @@ export const MENU_ITEMS: MenuItem[] = [
     description: 'Donat lembut berlapis krim segar dan potongan stroberi manis.',
     sensoryTags: ['Ringan & Manis'],
     isDrink: false,
-    photo: STUDIO_PHOTOS.donutsStudio,
+    photo: STUDIO_PHOTOS.donutsReal,
   },
   {
     id: 'croissant',
@@ -677,7 +698,7 @@ export const MENU_ITEMS: MenuItem[] = [
     description: 'Pisang goreng hangat dengan taburan gula aren karamel yang manis legit.',
     sensoryTags: ['Manis Gurih', 'Gurih Teman Nugas'],
     isDrink: false,
-    photo: STUDIO_PHOTOS.sweetLocalSnack,
+    photo: STUDIO_PHOTOS.pisangArenReal,
   },
   {
     id: 'ketan-susu',
@@ -727,7 +748,7 @@ export const MENU_ITEMS: MenuItem[] = [
     description: 'Satu porsi berbagi berisi kentang goreng, sosis, dan nugget renyah.',
     sensoryTags: ['Gurih Teman Nugas', 'Kenyang Malam'],
     isDrink: false,
-    photo: STUDIO_PHOTOS.savoryPlatter,
+    photo: STUDIO_PHOTOS.mixPlatterReal,
   },
 
   // 7. Pasta

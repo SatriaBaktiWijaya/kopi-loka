@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, Clock, Navigation } from 'lucide-react';
 import { BUSINESS_INFO, MENU_ITEMS } from '../../data/kopiLoka';
 import type { MenuItem } from '../../types/kopiLoka';
@@ -86,6 +87,7 @@ function getAtmosphereForHour(hour: number): AtmosphereSlot {
  * - Band 2: Left "Bawa aku ke sana." + Maps CTA | Right Interactive 3D Isometric Map
  */
 export function SanctuarySection({ onSelectItemForCustomize }: SanctuarySectionProps) {
+  const prefersReducedMotion = useReducedMotion();
   const [timeState, setTimeState] = useState(() => getWibTimeParts());
 
   useEffect(() => {
@@ -112,7 +114,13 @@ export function SanctuarySection({ onSelectItemForCustomize }: SanctuarySectionP
       className="bg-paper py-16 sm:py-24"
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
-        <div className="text-center">
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.34, ease: [0.23, 1, 0.32, 1] }}
+          className="text-center"
+        >
           <h2
             id="suasana-heading"
             className="font-display text-4xl sm:text-6xl font-normal tracking-tight text-charcoal leading-[1.04]"
@@ -120,11 +128,17 @@ export function SanctuarySection({ onSelectItemForCustomize }: SanctuarySectionP
             Buka 24 jam.{' '}
             <span className="italic text-stone-ink">Di bawah ketapang.</span>
           </h2>
-        </div>
+        </motion.div>
 
         <div className="mt-10 space-y-4">
           {/* BAND 1: Deep Espresso Frame -> Left Time-Aware Real Photo | Right Best Menu Right Now */}
-          <div className="grid grid-cols-1 gap-3.5 rounded-[24px] bg-charcoal p-3.5 lg:grid-cols-12">
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 16, scale: 0.985 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
+            className="grid grid-cols-1 gap-3.5 rounded-[24px] bg-charcoal p-3.5 lg:grid-cols-12"
+          >
             <div className="relative aspect-[4/3] overflow-hidden rounded-[18px] bg-charcoal lg:col-span-7 lg:aspect-auto lg:min-h-[420px]">
               <img
                 src={atmosphere.src}
@@ -202,10 +216,16 @@ export function SanctuarySection({ onSelectItemForCustomize }: SanctuarySectionP
                 </Button>
               </div>
             </div>
-          </div>
+          </motion.div>
 
           {/* BAND 2: Lassie Burnt-Orange Frame -> Left "Bawa aku ke sana." | Right 3D Isometric Map */}
-          <div className="grid grid-cols-1 gap-3.5 rounded-[24px] bg-lassie p-3.5 lg:grid-cols-12">
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 16, scale: 0.985 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.4, delay: 0.06, ease: [0.23, 1, 0.32, 1] }}
+            className="grid grid-cols-1 gap-3.5 rounded-[24px] bg-lassie p-3.5 lg:grid-cols-12"
+          >
             <div className="flex flex-col justify-between rounded-[18px] bg-[#24120A] p-6 sm:p-8 text-white lg:col-span-5">
               <div>
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-lassie text-white">
@@ -341,7 +361,7 @@ export function SanctuarySection({ onSelectItemForCustomize }: SanctuarySectionP
                 </span>
               </div>
             </a>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

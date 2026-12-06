@@ -1,13 +1,15 @@
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowUp, Instagram, MapPin, MessageCircle } from 'lucide-react';
 import { BUSINESS_INFO } from '../../data/kopiLoka';
 import { buildWhatsAppUrl } from '../../utils/whatsapp';
 import { BrandMark } from '../ui/BrandMark';
 
 /**
- * Hoplite-inspired debossed coffee-cup + KOPI LOKA watermark footer
+ * Hoplite-inspired debossed KOPI LOKA watermark footer
  * paired with a clean 3-column local utility band and social links.
  */
 export function Footer() {
+  const prefersReducedMotion = useReducedMotion();
   const directChatUrl = buildWhatsAppUrl(
     'Halo KOPI LOKA, saya mau tanya informasi seputar menu dan tempat ya kak.'
   );
@@ -107,11 +109,17 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Hoplite-style Debossed Iced Coffee Cup + KOPI LOKA Sign-Off */}
+        {/* Hoplite-style Debossed KOPI LOKA Sign-Off */}
         <div className="mt-14 border-t border-hairline pt-12">
-          <div className="flex justify-center">
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.38, ease: [0.23, 1, 0.32, 1] }}
+            className="flex justify-center"
+          >
             <BrandMark variant="footer-big" tone="dark" />
-          </div>
+          </motion.div>
 
           <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-hairline pt-6 text-xs text-muted sm:flex-row sm:items-center">
             <p>
