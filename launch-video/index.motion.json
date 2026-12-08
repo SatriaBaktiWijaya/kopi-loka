@@ -1,0 +1,6 @@
+{
+  "duration": 49,
+  "assertions": [
+    { "kind": "keepsMoving", "maxStaticSec": 2.9 }
+  ]
+}

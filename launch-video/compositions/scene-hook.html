@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Scene 1 - Hook</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face {
+          font-family: 'Newsreader';
+          font-style: normal;
+          font-weight: 400 500;
+          font-display: swap;
+          src: url('assets/fonts/font-6.woff2') format('woff2');
+        }
+        @font-face {
+          font-family: 'Newsreader';
+          font-style: italic;
+          font-weight: 400 500;
+          font-display: swap;
+          src: url('assets/fonts/font-3.woff2') format('woff2');
+        }
+        @font-face {
+          font-family: 'Plus Jakarta Sans';
+          font-style: normal;
+          font-weight: 400 700;
+          font-display: swap;
+          src: url('assets/fonts/font-10.woff2') format('woff2');
+        }
+
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+        }
+
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          background: #171614;
+          font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+          color: #faf9f6;
+        }
+
+        .desk-bg {
+          position: absolute;
+          inset: 0;
+          background:
+            radial-gradient(ellipse 68% 58% at 50% 42%, #2b241e 0%, #1d1916 58%, #171614 100%);
+        }
+
+        .desk-horizon {
+          position: absolute;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          height: 220px;
+          background: linear-gradient(180deg, rgba(23, 22, 20, 0) 0%, #110f0e 100%);
+          border-top: 2px solid rgba(228, 223, 215, 0.12);
+        }
+
+        .stage-center {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          padding: 80px 120px;
+        }
+
+        .location-kicker {
+          font-size: 28px;
+          font-weight: 600;
+          letter-spacing: 0.16em;
+          color: #e4dfd7;
+          margin-bottom: 18px;
+          text-transform: uppercase;
+        }
+
+        .clock-display {
+          font-size: 132px;
+          font-weight: 700;
+          line-height: 1;
+          letter-spacing: -0.04em;
+          font-variant-numeric: tabular-nums;
+          color: #faf9f6;
+          margin-bottom: 44px;
+        }
+
+        .pill-slot {
+          position: relative;
+          width: 720px;
+          height: 112px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .status-pill {
+          position: absolute;
+          inset: 0;
+          border-radius: 9999px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 18px;
+          padding: 0 40px;
+          box-shadow: 0 24px 56px -12px rgba(0, 0, 0, 0.55);
+        }
+
+        .pill-closed {
+          background: #241f1c;
+          border: 2px solid #57534e;
+          color: #faf9f6;
+        }
+
+        .dot-closed {
+          width: 18px;
+          height: 18px;
+          border-radius: 9999px;
+          background: #ef4444;
+          flex-shrink: 0;
+        }
+
+        .pill-open {
+          background: #faf9f6;
+          border: 2px solid #e4dfd7;
+          color: #171614;
+        }
+
+        .dot-open {
+          width: 18px;
+          height: 18px;
+          border-radius: 9999px;
+          background: #166534;
+          flex-shrink: 0;
+        }
+
+        .pill-text {
+          font-size: 32px;
+          font-weight: 600;
+          letter-spacing: -0.015em;
+          white-space: nowrap;
+        }
+
+        .hook-question {
+          margin-top: 44px;
+          font-family: 'Newsreader', Georgia, serif;
+          font-size: 56px;
+          font-weight: 400;
+          line-height: 1.15;
+          letter-spacing: -0.02em;
+          color: #f2efe9;
+          text-align: center;
+        }
+
+        .hook-question em {
+          font-style: italic;
+          color: #e4dfd7;
+        }
+
+        .paper-flood {
+          position: absolute;
+          left: 50%;
+          top: 50%;
+          width: 720px;
+          height: 112px;
+          margin-left: -360px;
+          margin-top: 26px;
+          border-radius: 9999px;
+          background: var(--color-ground, #faf9f6);
+          pointer-events: none;
+          z-index: 30;
+        }
+      </style>
+
+      <div id="root" data-composition-id="scene-hook" data-width="1920" data-height="1080">
+        <div class="desk-bg" data-layout-ignore></div>
+        <div class="desk-horizon" data-layout-ignore></div>
+
+        <div class="stage-center" id="hook-stage" data-layout-allow-overflow>
+          <div id="hook-kicker" class="location-kicker">PURWOKERTO UTARA • MALAM</div>
+          <div id="hook-clock" class="clock-display">00:48 WIB</div>
+
+          <div class="pill-slot" id="hook-pill-slot">
+            <div id="pill-closed" class="status-pill pill-closed">
+              <span class="dot-closed" aria-hidden="true"></span>
+              <span class="pill-text">LAST ORDER 21:30 — TUTUP</span>
+            </div>
+
+            <div id="pill-open" class="status-pill pill-open">
+              <span class="dot-open" aria-hidden="true"></span>
+              <span class="pill-text">Buka 24 Jam • Pakembaran, PCW</span>
+            </div>
+          </div>
+
+          <p id="hook-question" class="hook-question">
+            Butuh kopi <em>jam segini?</em>
+          </p>
+        </div>
+
+        <div id="hook-paper-flood" class="paper-flood" data-layout-allow-overflow data-layout-ignore></div>
+      </div>
+
+      <script>
+        (function () {
+          // Immediate initial states outside timeline (frame 0 safe)
+          gsap.set('#hook-stage', { opacity: 0.15, filter: 'blur(16px)' });
+          gsap.set('#pill-open', { opacity: 0, scaleY: 0, scaleX: 0.96 });
+          gsap.set('#hook-paper-flood', { opacity: 0, scale: 1, borderRadius: '9999px' });
+          gsap.set('#hook-question', { opacity: 0, filter: 'blur(8px)' });
+          gsap.set('#hook-clock', { opacity: 1, scale: 1 });
+          gsap.set('#hook-kicker', { opacity: 1 });
+
+          var tl = gsap.timeline({ paused: true });
+
+          // Emerge crisply from landing-page scroll blur (0.00s -> 0.38s)
+          tl.to(
+            '#hook-stage',
+            { opacity: 1, filter: 'blur(0px)', duration: 0.38, ease: 'power4.out' },
+            0
+          );
+
+          // Question appears smoothly cleanly (0.40s -> 2.76s = 2.36s hold)
+          tl.fromTo(
+            '#hook-question',
+            { opacity: 0, filter: 'blur(8px)' },
+            { opacity: 1, filter: 'blur(0px)', duration: 0.24, ease: 'power4.out' },
+            0.4
+          );
+
+          tl.to(
+            '#hook-question',
+            { opacity: 0, filter: 'blur(6px)', duration: 0.2, ease: 'power3.in' },
+            2.76
+          );
+
+          // Flip closed sign into live 24-hour green status pill (2.18s -> 2.54s)
+          tl.fromTo(
+            '#pill-closed',
+            { scaleY: 1, opacity: 1 },
+            { scaleY: 0, opacity: 0, duration: 0.12, ease: 'power2.in' },
+            2.18
+          );
+          tl.fromTo(
+            '#pill-open',
+            { scaleY: 0, scaleX: 0.96, opacity: 0 },
+            { scaleY: 1, scaleX: 1, opacity: 1, duration: 0.24, ease: 'back.out(1.6)' },
+            2.3
+          );
+
+          // Hold live 24h status pill cleanly for reading (2.67s -> 4.10s)
+          // Then "Object becomes the world": pill expands to fill entire canvas at t=4.80s
+          tl.to('#hook-kicker', { opacity: 0, duration: 0.26, ease: 'power2.in' }, 4.08);
+          tl.to('#hook-clock', { opacity: 0, scale: 0.96, duration: 0.28, ease: 'power2.in' }, 4.08);
+          tl.fromTo(
+            '#hook-paper-flood',
+            { opacity: 0 },
+            { opacity: 1, duration: 0.08, ease: 'none' },
+            4.12
+          );
+          tl.to('#pill-open', { opacity: 0, duration: 0.2, ease: 'power2.in' }, 4.18);
+          tl.fromTo(
+            '#hook-paper-flood',
+            { scale: 1, borderRadius: '9999px' },
+            { scale: 4.8, borderRadius: '0px', duration: 0.6, ease: 'power2.inOut', immediateRender: false },
+            4.2
+          );
+
+          tl.seek(0);
+          window.__timelines = window.__timelines || {};
+          window.__timelines['scene-hook'] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

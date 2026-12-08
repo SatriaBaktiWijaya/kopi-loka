@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Scene 0 - Landing Page Scroll &amp; Blur</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face {
+          font-family: 'Newsreader';
+          font-style: normal;
+          font-weight: 400 500;
+          font-display: swap;
+          src: url('assets/fonts/font-6.woff2') format('woff2');
+        }
+        @font-face {
+          font-family: 'Newsreader';
+          font-style: italic;
+          font-weight: 400 500;
+          font-display: swap;
+          src: url('assets/fonts/font-3.woff2') format('woff2');
+        }
+        @font-face {
+          font-family: 'Plus Jakarta Sans';
+          font-style: normal;
+          font-weight: 400 700;
+          font-display: swap;
+          src: url('assets/fonts/font-10.woff2') format('woff2');
+        }
+
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+        }
+
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          background: var(--color-ground, #faf9f6);
+          font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+          color: #171614;
+        }
+
+        #landing-blur-layer {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+        }
+
+        #landing-scroll-track {
+          position: absolute;
+          left: 0;
+          right: 0;
+          top: 0;
+          padding: 20px;
+          background: var(--color-ground, #faf9f6);
+        }
+
+        .hero-frame {
+          position: relative;
+          width: 100%;
+          height: 1040px;
+          border-radius: 28px;
+          overflow: hidden;
+          background: #171614;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          align-items: center;
+          padding: 132px 64px 48px;
+        }
+
+        .hero-bg-img {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: 50% 54%;
+          display: block;
+        }
+
+        .hero-scrim {
+          position: absolute;
+          inset: 0;
+          background: radial-gradient(
+            circle at 50% 45%,
+            rgba(23, 22, 20, 0.56) 0%,
+            rgba(23, 22, 20, 0.46) 55%,
+            rgba(23, 22, 20, 0.82) 100%
+          );
+        }
+
+        .hero-bottom-grad {
+          position: absolute;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          height: 280px;
+          background: linear-gradient(180deg, rgba(23, 22, 20, 0) 0%, rgba(23, 22, 20, 0.88) 100%);
+        }
+
+        .hero-center {
+          position: relative;
+          z-index: 10;
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+        }
+
+        .hero-kopi {
+          font-size: 28px;
+          font-weight: 700;
+          letter-spacing: 0.36em;
+          padding-left: 0.36em;
+          color: #ffffff;
+          margin-bottom: 18px;
+        }
+
+        .hero-rule {
+          width: 96px;
+          height: 4px;
+          border-radius: 9999px;
+          background: #f26419;
+          margin-top: 28px;
+          margin-bottom: 30px;
+        }
+
+        .hero-status {
+          display: inline-flex;
+          align-items: center;
+          gap: 14px;
+          background: rgba(23, 22, 20, 0.72);
+          border: 1.5px solid rgba(255, 255, 255, 0.22);
+          border-radius: 9999px;
+          padding: 12px 28px;
+          font-size: 28px;
+          font-weight: 500;
+          color: #ffffff;
+        }
+
+        .hero-dot {
+          width: 14px;
+          height: 14px;
+          border-radius: 9999px;
+          background: #74b881;
+          flex-shrink: 0;
+        }
+
+        .hero-footer {
+          position: relative;
+          z-index: 10;
+          width: 100%;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 20px;
+        }
+
+        .hero-cta-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 12px;
+          background: rgba(23, 22, 20, 0.78);
+          border: 2px solid rgba(255, 255, 255, 0.28);
+          border-radius: 9999px;
+          padding: 10px;
+          box-shadow: 0 24px 56px -12px rgba(0, 0, 0, 0.55);
+        }
+
+        .cta-light {
+          height: 70px;
+          padding: 0 38px;
+          border-radius: 9999px;
+          background: #ffffff;
+          color: #171614;
+          font-size: 28px;
+          font-weight: 600;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .cta-ghost {
+          height: 70px;
+          padding: 0 36px;
+          border-radius: 9999px;
+          color: #ffffff;
+          font-size: 28px;
+          font-weight: 500;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .hero-maps-row {
+          width: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: flex-start;
+        }
+
+        .hero-maps-badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          background: rgba(23, 22, 20, 0.72);
+          border-radius: 9999px;
+          padding: 8px 20px;
+          font-size: 28px;
+          font-weight: 500;
+          color: #faf9f6;
+          font-variant-numeric: tabular-nums;
+        }
+
+        /* Below-the-fold Sanctuary peek revealed while scrolling */
+        .below-fold {
+          padding: 72px 84px 40px;
+          background: var(--color-ground, #faf9f6);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .below-heading {
+          font-family: 'Newsreader', Georgia, serif;
+          font-size: 72px;
+          font-weight: 400;
+          line-height: 1.06;
+          letter-spacing: -0.025em;
+          color: #171614;
+          text-align: center;
+          margin-bottom: 42px;
+        }
+
+        .below-heading em {
+          font-style: italic;
+          color: #57534e;
+        }
+
+        .below-bento {
+          width: 100%;
+          height: 620px;
+          background: #171614;
+          border-radius: 30px;
+          padding: 20px;
+          display: grid;
+          grid-template-columns: 1.3fr 1fr;
+          gap: 20px;
+        }
+
+        .below-photo {
+          border-radius: 20px;
+          overflow: hidden;
+          background: #171614;
+        }
+
+        .below-photo img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+        }
+
+        .below-sand {
+          border-radius: 20px;
+          background: #f2efe9;
+          padding: 36px;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          gap: 18px;
+        }
+
+        .below-kicker {
+          font-size: 28px;
+          font-weight: 600;
+          color: #c2410c;
+        }
+
+        .below-title {
+          font-family: 'Newsreader', Georgia, serif;
+          font-size: 52px;
+          color: #171614;
+          line-height: 1.08;
+        }
+
+        /* Fixed top floating pill navbar */
+        .floating-header {
+          position: absolute;
+          top: 42px;
+          left: 0;
+          right: 0;
+          z-index: 25;
+          display: flex;
+          justify-content: center;
+          pointer-events: none;
+        }
+
+        .top-pill-nav {
+          display: inline-flex;
+          align-items: center;
+          gap: 24px;
+          background: rgba(255, 255, 255, 0.96);
+          border: 2px solid #e4dfd7;
+          border-radius: 9999px;
+          padding: 12px 32px;
+          box-shadow: 0 12px 32px -8px rgba(23, 22, 20, 0.22);
+        }
+
+        .nav-divider {
+          width: 2px;
+          height: 24px;
+          background: #e4dfd7;
+        }
+
+        .nav-links {
+          display: flex;
+          align-items: center;
+          gap: 28px;
+          font-size: 28px;
+          font-weight: 500;
+          color: #171614;
+        }
+
+        .night-desk-fade {
+          position: absolute;
+          inset: 0;
+          background: radial-gradient(ellipse 68% 58% at 50% 42%, #2b241e 0%, #1d1916 58%, #171614 100%);
+          z-index: 40;
+          pointer-events: none;
+        }
+      </style>
+
+      <div id="root" data-composition-id="scene-landing" data-width="1920" data-height="1080">
+        <div id="landing-blur-layer" data-layout-allow-overflow>
+          <div id="landing-scroll-track" data-layout-allow-overflow>
+            <div class="hero-frame">
+              <img
+                id="landing-hero-img"
+                class="hero-bg-img"
+                src="assets/images/loka-069-editorial-portrait.webp"
+                alt="Paviliun putih KOPI LOKA di bawah pepohonan ketapang"
+              />
+              <div class="hero-scrim" data-layout-ignore></div>
+              <div class="hero-bottom-grad" data-layout-ignore></div>
+
+              <div class="hero-center">
+                <div class="hero-kopi">KOPI</div>
+                <svg viewBox="0 0 268 100" fill="none" width="420" height="156" aria-label="Logo KOPI LOKA">
+                  <path d="M 18 16 L 18 74 Q 18 84 28 84 L 106 84" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="71" cy="41" r="23" stroke="#FFFFFF" stroke-width="11.5" />
+                  <path d="M 132 16 L 132 84" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" />
+                  <path d="M 178 17 L 146 47 L 176 79 Q 181 84 188 84 L 222 84" stroke="#FFFFFF" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M 188 61 L 213 19 Q 216 14 219 19 L 250 84" stroke="#FFFFFF" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <div class="hero-rule" data-layout-ignore></div>
+                <div class="hero-status">
+                  <span class="hero-dot" aria-hidden="true"></span>
+                  <span>Buka 24 Jam • Pakembaran, Bancarkembar (PCW)</span>
+                </div>
+              </div>
+
+              <div class="hero-footer">
+                <div class="hero-cta-pill">
+                  <span class="cta-light">Lihat Menu</span>
+                  <span class="cta-ghost">Booking Spot</span>
+                </div>
+                <div class="hero-maps-row">
+                  <div class="hero-maps-badge">4.5 ★ (64 ulasan Google Maps)</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="below-fold">
+              <h2 class="below-heading">
+                Buka 24 jam. <em>Di bawah ketapang.</em>
+              </h2>
+              <div class="below-bento">
+                <div class="below-photo">
+                  <img
+                    src="assets/images/loka-118-editorial-portrait.webp"
+                    alt="Fasad sore hangat KOPI LOKA"
+                  />
+                </div>
+                <div class="below-sand">
+                  <span class="below-kicker">Racikan dingin. Teman duduk.</span>
+                  <div class="below-title">35 menu hangat.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="landing-nav-wrap" class="floating-header">
+            <div id="landing-nav" class="top-pill-nav">
+              <svg viewBox="0 0 268 100" fill="none" width="76" height="28" aria-hidden="true">
+                <path d="M 18 16 L 18 74 Q 18 84 28 84 L 106 84" stroke="#171614" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="71" cy="41" r="23" stroke="#171614" stroke-width="12.5" />
+                <path d="M 132 16 L 132 84" stroke="#171614" stroke-width="13" stroke-linecap="round" />
+                <path d="M 178 17 L 146 47 L 176 79 Q 181 84 188 84 L 222 84" stroke="#171614" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M 188 61 L 213 19 Q 216 14 219 19 L 250 84" stroke="#171614" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="nav-divider" aria-hidden="true"></span>
+              <div class="nav-links">
+                <span>Menu</span>
+                <span>Suasana</span>
+                <span>Booking</span>
+                <span>Lokasi</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="landing-night-fade" class="night-desk-fade" data-layout-ignore></div>
+      </div>
+
+      <script>
+        (function () {
+          gsap.set('#landing-night-fade', { opacity: 0 });
+          gsap.set('#landing-blur-layer', { filter: 'blur(0px)' });
+          gsap.set('#landing-scroll-track', { y: 0 });
+          gsap.set('#landing-nav', { scale: 1 });
+
+          var tl = gsap.timeline({ paused: true });
+
+          // Subtle hero photo breath-in settle on Frame 0 (0.0s -> 1.8s)
+          tl.fromTo(
+            '#landing-hero-img',
+            { scale: 1.06 },
+            { scale: 1, duration: 1.8, ease: 'power2.out' },
+            0.0
+          );
+
+          // Fade floating pill navbar smoothly just before scroll begins so it never occludes hero text
+          tl.to('#landing-nav-wrap', { opacity: 0, y: -18, duration: 0.18, ease: 'power2.in' }, 1.58);
+
+          // Page scrolls downward (track moves up) from 1.78s -> 2.98s
+          tl.fromTo(
+            '#landing-scroll-track',
+            { y: 0 },
+            { y: -980, duration: 1.2, ease: 'power2.inOut' },
+            1.78
+          );
+
+          // Progressive optical blur while scrolling deep into evening/night (2.58s -> 4.02s)
+          tl.fromTo(
+            '#landing-blur-layer',
+            { filter: 'blur(0px)' },
+            { filter: 'blur(22px)', duration: 1.44, ease: 'power2.in', immediateRender: false },
+            2.58
+          );
+
+          // Smoothly darken into scene-hook's warm #171614 night desk world (3.38s -> 4.18s)
+          tl.fromTo(
+            '#landing-night-fade',
+            { opacity: 0 },
+            { opacity: 1, duration: 0.8, ease: 'power2.inOut', immediateRender: false },
+            3.38
+          );
+
+          tl.seek(0);
+          window.__timelines = window.__timelines || {};
+          window.__timelines['scene-landing'] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

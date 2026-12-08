@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Scene 5 - Night Courtyard Payoff</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face {
+          font-family: 'Newsreader';
+          font-style: normal;
+          font-weight: 400 500;
+          font-display: swap;
+          src: url('assets/fonts/font-6.woff2') format('woff2');
+        }
+        @font-face {
+          font-family: 'Newsreader';
+          font-style: italic;
+          font-weight: 400 500;
+          font-display: swap;
+          src: url('assets/fonts/font-3.woff2') format('woff2');
+        }
+        @font-face {
+          font-family: 'Plus Jakarta Sans';
+          font-style: normal;
+          font-weight: 400 700;
+          font-display: swap;
+          src: url('assets/fonts/font-10.woff2') format('woff2');
+        }
+
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+        }
+
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          background: #171614;
+          font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+          color: #ffffff;
+        }
+
+        .hero-bg-wrap {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+        }
+
+        .hero-bg-wrap img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: 50% 50%;
+          display: block;
+        }
+
+        .payoff-scrim {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(
+            95deg,
+            rgba(23, 22, 20, 0.9) 0%,
+            rgba(23, 22, 20, 0.62) 48%,
+            rgba(23, 22, 20, 0.22) 100%
+          );
+        }
+
+        .left-claim {
+          position: absolute;
+          left: 96px;
+          bottom: 112px;
+          width: 820px;
+          z-index: 20;
+        }
+
+        .rating-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 14px;
+          background: rgba(23, 22, 20, 0.88);
+          border: 2px solid rgba(255, 255, 255, 0.22);
+          border-radius: 9999px;
+          padding: 14px 28px;
+          font-size: 28px;
+          font-weight: 600;
+          color: #faf9f6;
+          margin-bottom: 32px;
+        }
+
+        .rating-dot {
+          width: 14px;
+          height: 14px;
+          border-radius: 9999px;
+          background: #74b881;
+          flex-shrink: 0;
+        }
+
+        .claim-title {
+          font-family: 'Newsreader', Georgia, serif;
+          font-size: 86px;
+          font-weight: 400;
+          line-height: 1.04;
+          letter-spacing: -0.025em;
+          color: #ffffff;
+        }
+
+        .claim-title em {
+          display: block;
+          font-style: italic;
+          color: #f2efe9;
+          margin-top: 8px;
+        }
+
+        .card-outdoor {
+          position: absolute;
+          right: 96px;
+          top: 96px;
+          width: 470px;
+          height: 580px;
+          border-radius: 26px;
+          overflow: hidden;
+          border: 2px solid rgba(255, 255, 255, 0.25);
+          box-shadow: 0 28px 64px -16px rgba(0, 0, 0, 0.55);
+          z-index: 15;
+          background: #171614;
+        }
+
+        .card-outdoor img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+        }
+
+        .card-food {
+          position: absolute;
+          right: 360px;
+          bottom: 92px;
+          width: 500px;
+          height: 360px;
+          border-radius: 24px;
+          overflow: hidden;
+          border: 2px solid rgba(255, 255, 255, 0.3);
+          box-shadow: 0 28px 64px -16px rgba(0, 0, 0, 0.6);
+          z-index: 25;
+          background: #171614;
+        }
+
+        .card-food img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+        }
+
+        .card-caption {
+          position: absolute;
+          left: 20px;
+          bottom: 20px;
+          background: rgba(23, 22, 20, 0.9);
+          border-radius: 9999px;
+          padding: 10px 22px;
+          font-size: 28px;
+          font-weight: 600;
+          color: #ffffff;
+        }
+
+        .card-caption-top {
+          bottom: auto;
+          top: 20px;
+        }
+
+        .paper-flood-up {
+          position: absolute;
+          inset: 0;
+          background: var(--color-ground, #faf9f6);
+          z-index: 50;
+          pointer-events: none;
+        }
+      </style>
+
+      <div id="root" data-composition-id="scene-payoff" data-width="1920" data-height="1080">
+        <div class="hero-bg-wrap" data-layout-allow-overflow>
+          <img
+            id="payoff-hero-img"
+            src="assets/images/hero-night-courtyard.webp"
+            alt="Suasana malam KOPI LOKA di bawah pohon ketapang"
+          />
+        </div>
+        <div class="payoff-scrim" data-layout-ignore></div>
+
+        <div class="left-claim">
+          <div id="payoff-badge" class="rating-pill">
+            <span class="rating-dot" aria-hidden="true"></span>
+            <span>Pakembaran, PCW • 4.5 ★ (64 ulasan)</span>
+          </div>
+          <h2 id="payoff-title" class="claim-title">
+            Buka 24 jam.
+            <em>Di bawah ketapang.</em>
+          </h2>
+        </div>
+
+        <div id="card-outdoor" class="card-outdoor">
+          <img
+            src="assets/images/ketapang-canopy-seating.webp"
+            alt="Kursi lipat hitam di bawah tajuk pohon ketapang"
+          />
+          <div class="card-caption card-caption-top">Outdoor Ketapang</div>
+        </div>
+
+        <div id="card-food" class="card-food">
+          <img
+            src="assets/images/indoor-tori-miso-matcha.webp"
+            alt="Tori Miso dan minuman dingin KOPI LOKA"
+          />
+          <div class="card-caption">Tori Miso • Kopi Susu</div>
+        </div>
+
+        <div id="payoff-paper-flood" class="paper-flood-up" data-layout-ignore></div>
+      </div>
+
+      <script>
+        (function () {
+          gsap.set('#payoff-paper-flood', { y: 1080 });
+          gsap.set('#card-outdoor', { opacity: 0, y: 48 });
+          gsap.set('#card-food', { opacity: 0, y: 48 });
+          gsap.set('#payoff-badge', { opacity: 0, y: 18 });
+          gsap.set('#payoff-title', { opacity: 0, filter: 'blur(8px)' });
+
+          var tl = gsap.timeline({ paused: true });
+
+          // Courtyard settles cleanly from Scene 4 pin zoom-in
+          tl.fromTo(
+            '#payoff-hero-img',
+            { scale: 1.12 },
+            { scale: 1, duration: 1.45, ease: 'expo.out' },
+            0.0
+          );
+
+          // Badge and main claim land and hold dead still
+          tl.fromTo(
+            '#payoff-badge',
+            { opacity: 0, y: 18 },
+            { opacity: 1, y: 0, duration: 0.4, ease: 'expo.out' },
+            0.22
+          );
+          tl.fromTo(
+            '#payoff-title',
+            { opacity: 0, filter: 'blur(8px)' },
+            { opacity: 1, filter: 'blur(0px)', duration: 0.34, ease: 'power4.out' },
+            0.38
+          );
+
+          // Staggered real area + dish photographs (clear separation, zero caption overlap)
+          tl.fromTo(
+            '#card-outdoor',
+            { opacity: 0, y: 48 },
+            { opacity: 1, y: 0, duration: 0.56, ease: 'expo.out' },
+            1.25
+          );
+          tl.fromTo(
+            '#card-food',
+            { opacity: 0, y: 48 },
+            { opacity: 1, y: 0, duration: 0.56, ease: 'expo.out' },
+            2.15
+          );
+
+          // Warm paper Colour Flood upward into End Card (4.48s -> 5.00s)
+          tl.fromTo(
+            '#payoff-paper-flood',
+            { y: 1080 },
+            { y: 0, duration: 0.52, ease: 'power2.inOut' },
+            4.48
+          );
+
+          tl.seek(0);
+          window.__timelines = window.__timelines || {};
+          window.__timelines['scene-payoff'] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

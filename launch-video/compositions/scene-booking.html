@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Scene 4 - Booking &amp; Map</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face {
+          font-family: 'Newsreader';
+          font-style: normal;
+          font-weight: 400 500;
+          font-display: swap;
+          src: url('assets/fonts/font-6.woff2') format('woff2');
+        }
+        @font-face {
+          font-family: 'Newsreader';
+          font-style: italic;
+          font-weight: 400 500;
+          font-display: swap;
+          src: url('assets/fonts/font-3.woff2') format('woff2');
+        }
+        @font-face {
+          font-family: 'Plus Jakarta Sans';
+          font-style: normal;
+          font-weight: 400 700;
+          font-display: swap;
+          src: url('assets/fonts/font-10.woff2') format('woff2');
+        }
+
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+        }
+
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          background: #f2efe9;
+          font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+          color: #171614;
+        }
+
+        .booking-camera {
+          position: absolute;
+          inset: 0;
+          transform-origin: 1390px 675px;
+          padding: 66px 84px;
+          display: grid;
+          grid-template-columns: 790px 1fr;
+          gap: 32px;
+        }
+
+        .booking-panel {
+          background: #ffffff;
+          border: 2px solid #e4dfd7;
+          border-radius: 30px;
+          padding: 42px;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          box-shadow: 0 24px 56px -14px rgba(23, 22, 20, 0.14);
+        }
+
+        .mascot-row {
+          display: flex;
+          align-items: center;
+          gap: 24px;
+        }
+
+        .mascot-wrap {
+          width: 112px;
+          height: 118px;
+          flex-shrink: 0;
+        }
+
+        .speech-bubble {
+          background: #f2efe9;
+          border: 2px solid #e4dfd7;
+          border-radius: 22px;
+          padding: 20px 26px;
+          font-size: 28px;
+          font-weight: 500;
+          line-height: 1.32;
+          color: #171614;
+        }
+
+        .booking-heading {
+          font-family: 'Newsreader', Georgia, serif;
+          font-size: 46px;
+          font-weight: 400;
+          line-height: 1.08;
+          color: #171614;
+          margin-top: 18px;
+          margin-bottom: 18px;
+        }
+
+        .booking-heading em {
+          font-style: italic;
+          color: #57534e;
+        }
+
+        .slot-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 16px;
+        }
+
+        .slot-btn {
+          position: relative;
+          border-radius: 18px;
+          border: 2px solid #8a837a;
+          background: #faf9f6;
+          padding: 20px 24px;
+        }
+
+        .slot-time {
+          font-size: 32px;
+          font-weight: 700;
+          font-variant-numeric: tabular-nums;
+          color: #171614;
+        }
+
+        .slot-tag {
+          font-size: 28px;
+          font-weight: 500;
+          color: #57534e;
+          margin-top: 2px;
+        }
+
+        .area-row {
+          display: grid;
+          grid-template-columns: 1.25fr 1fr;
+          gap: 14px;
+          margin-top: 22px;
+        }
+
+        .area-pill {
+          height: 74px;
+          border-radius: 9999px;
+          border: 2px solid #8a837a;
+          background: #faf9f6;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 28px;
+          font-weight: 600;
+          color: #171614;
+        }
+
+        /* Right Band 2: Burnt Orange Frame + Map */
+        .map-band {
+          background: var(--color-accent, #c9490b);
+          border-radius: 30px;
+          padding: 20px;
+          display: flex;
+          flex-direction: column;
+          gap: 18px;
+          box-shadow: 0 28px 64px -16px rgba(23, 22, 20, 0.22);
+        }
+
+        .roast-header {
+          background: #24120a;
+          border-radius: 20px;
+          padding: 26px 32px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 20px;
+          color: #ffffff;
+        }
+
+        .roast-title {
+          font-family: 'Newsreader', Georgia, serif;
+          font-size: 46px;
+          font-weight: 400;
+          line-height: 1.08;
+        }
+
+        .roast-title em {
+          font-style: italic;
+          color: #f2efe9;
+        }
+
+        .roast-sub {
+          font-size: 28px;
+          font-weight: 500;
+          color: #f2efe9;
+          white-space: nowrap;
+        }
+
+        .map-canvas {
+          position: relative;
+          flex: 1;
+          background: #faf9f6;
+          border-radius: 20px;
+          overflow: hidden;
+          padding: 28px;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+        }
+
+        .map-iso-box {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .map-top-pills {
+          position: relative;
+          z-index: 10;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        }
+
+        .map-chip {
+          background: #ffffff;
+          border: 2px solid #e4dfd7;
+          border-radius: 9999px;
+          padding: 10px 22px;
+          font-size: 28px;
+          font-weight: 600;
+          color: #171614;
+          font-variant-numeric: tabular-nums;
+        }
+
+        .map-pin-badge {
+          position: absolute;
+          left: 52%;
+          top: 52%;
+          transform: translate(-50%, -50%);
+          z-index: 20;
+          background: #171614;
+          color: #ffffff;
+          border-radius: 9999px;
+          padding: 14px 28px;
+          display: inline-flex;
+          align-items: center;
+          gap: 12px;
+          font-size: 28px;
+          font-weight: 700;
+          box-shadow: 0 20px 36px rgba(23, 22, 20, 0.36);
+        }
+
+        .pin-dot {
+          width: 14px;
+          height: 14px;
+          border-radius: 9999px;
+          background: #f26419;
+        }
+
+        .map-bottom-bar {
+          position: relative;
+          z-index: 10;
+          background: #ffffff;
+          border: 2px solid #e4dfd7;
+          border-radius: 9999px;
+          padding: 14px 28px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          font-size: 28px;
+          font-weight: 600;
+          color: #171614;
+        }
+
+        .map-nav-label {
+          color: #c2410c;
+        }
+
+        .cursor-actor {
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 112px;
+          height: 112px;
+          pointer-events: none;
+          z-index: 40;
+          filter: drop-shadow(0 10px 14px rgba(23, 22, 20, 0.34));
+        }
+
+        .night-veil {
+          position: absolute;
+          inset: 0;
+          background: #171614;
+          pointer-events: none;
+          z-index: 50;
+        }
+      </style>
+
+      <div id="root" data-composition-id="scene-booking" data-width="1920" data-height="1080">
+        <div id="booking-camera" class="booking-camera" data-layout-allow-overflow>
+          <!-- Left: Interactive Booking Spot + LokaCupMascot -->
+          <div class="booking-panel">
+            <div>
+              <div class="mascot-row">
+                <div id="loka-mascot" class="mascot-wrap">
+                  <svg viewBox="0 0 88 92" fill="none" width="112" height="118" aria-hidden="true">
+                    <path d="M72 10C68 11 66 15 67 19C68 23 72 25 76 24C73 24 70.5 21.5 70 18.5C69.5 15.5 70.5 12 72 10Z" fill="#C9490B" />
+                    <ellipse cx="42" cy="84" rx="18" ry="3.5" fill="#171614" fill-opacity="0.14" />
+                    <path d="M35 73L33 81M48 73L50 81" stroke="#171614" stroke-width="2.8" stroke-linecap="round" />
+                    <path d="M23 52C17 53 15 57 17 60" stroke="#171614" stroke-width="2.8" stroke-linecap="round" />
+                    <path d="M61 52C67 53 69 57 67 60" stroke="#171614" stroke-width="2.8" stroke-linecap="round" />
+                    <path d="M22 30H62L57.5 70C57.1 73 54.5 75 51.5 75H32.5C29.5 75 26.9 73 26.5 70L22 30Z" fill="#FFFFFF" stroke="#171614" stroke-width="2.8" stroke-linejoin="round" />
+                    <path d="M24.8 42H59.2L56.2 69C55.9 71.2 54 72.8 51.8 72.8H32.2C30 72.8 28.1 71.2 27.8 69L24.8 42Z" fill="#3B281E" fill-opacity="0.34" />
+                    <rect x="19" y="23" width="46" height="7" rx="3.5" fill="#FAF9F6" stroke="#171614" stroke-width="2.8" />
+                    <path d="M27 23V18.5C27 17.7 27.7 17 28.5 17H33.5C34.3 17 35 17.7 35 18.5V23" fill="#FAF9F6" stroke="#171614" stroke-width="2.5" />
+                    <circle cx="35" cy="49" r="2.2" fill="#171614" />
+                    <circle cx="49" cy="49" r="2.2" fill="#171614" />
+                    <path d="M37 56C39 58.2 45 58.2 47 56" stroke="#171614" stroke-width="2.4" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <div class="speech-bubble">Mode nugas larut?<br />Tenang, buka 24 jam.</div>
+              </div>
+
+              <h2 class="booking-heading">Booking spot <em>jam berapa pun.</em></h2>
+
+              <div class="slot-grid">
+                <div class="slot-btn">
+                  <div class="slot-time">19:30</div>
+                  <div class="slot-tag">Nongkrong</div>
+                </div>
+                <div class="slot-btn">
+                  <div class="slot-time">23:00</div>
+                  <div class="slot-tag">Nugas malam</div>
+                </div>
+                <div id="slot-midnight" class="slot-btn">
+                  <div id="slot-midnight-time" class="slot-time">01:00</div>
+                  <div id="slot-midnight-tag" class="slot-tag">Dini hari</div>
+                </div>
+                <div class="slot-btn">
+                  <div class="slot-time">07:30</div>
+                  <div class="slot-tag">Habis gym</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="area-row">
+              <div id="area-outdoor" class="area-pill">Outdoor Ketapang</div>
+              <div class="area-pill">Indoor Hangat</div>
+            </div>
+          </div>
+
+          <!-- Right: Band 2 Burnt-Orange Map -->
+          <div class="map-band">
+            <div class="roast-header">
+              <h3 class="roast-title">Bawa aku <em>ke sana.</em></h3>
+              <span class="roast-sub">Pakembaran, PCW</span>
+            </div>
+
+            <div class="map-canvas">
+              <div class="map-iso-box" data-layout-ignore>
+                <svg viewBox="0 0 680 460" fill="none" width="680" height="460" aria-hidden="true">
+                  <rect x="20" y="20" width="640" height="420" rx="28" fill="#EFECE5" />
+                  <rect x="52" y="48" width="176" height="114" rx="14" fill="#E5E0D6" />
+                  <rect x="260" y="48" width="188" height="114" rx="14" fill="#E5E0D6" />
+                  <rect x="480" y="48" width="144" height="160" rx="14" fill="#E5E0D6" />
+                  <rect x="52" y="200" width="176" height="204" rx="14" fill="#E5E0D6" />
+                  <rect x="480" y="246" width="144" height="158" rx="14" fill="#E5E0D6" />
+
+                  <path d="M 244 20 L 244 440" stroke="#FAF9F6" stroke-width="22" />
+                  <path d="M 20 182 L 660 182" stroke="#FAF9F6" stroke-width="20" />
+                  <path d="M 464 20 L 464 440" stroke="#FAF9F6" stroke-width="18" />
+
+                  <rect x="260" y="200" width="188" height="204" rx="22" fill="#DFD9CE" stroke="#C9490B" stroke-width="3" />
+
+                  <circle cx="300" cy="242" r="26" fill="#74B881" fill-opacity="0.52" />
+                  <circle cx="408" cy="240" r="24" fill="#74B881" fill-opacity="0.48" />
+                  <circle cx="404" cy="360" r="28" fill="#74B881" fill-opacity="0.52" />
+                  <circle cx="302" cy="362" r="22" fill="#74B881" fill-opacity="0.45" />
+
+                  <rect x="316" y="268" width="76" height="62" rx="10" fill="#FFFFFF" stroke="#171614" stroke-width="3" />
+                  <rect x="328" y="256" width="52" height="12" rx="4" fill="#C9490B" />
+
+                  <path
+                    id="map-route-path"
+                    d="M 244 28 L 244 182 L 354 182 L 354 256"
+                    pathLength="100"
+                    stroke="#C9490B"
+                    stroke-width="6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-dasharray="100 120"
+                    stroke-dashoffset="110"
+                  />
+                </svg>
+              </div>
+
+              <div class="map-top-pills">
+                <span class="map-chip">Dekat Unsoed</span>
+                <span class="map-chip">-7.4039, 109.2434</span>
+              </div>
+
+              <div id="map-pin-badge" class="map-pin-badge" data-layout-ignore>
+                <span class="pin-dot" aria-hidden="true"></span>
+                <span>KOPI LOKA</span>
+              </div>
+
+              <div class="map-bottom-bar">
+                <span>Pakembaran (H6WV+PHJ)</span>
+                <span class="map-nav-label">Navigasi →</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="booking-cursor" class="cursor-actor" data-layout-ignore aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="100%" height="100%" fill="#ffffff" stroke="#171614" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M5 3 L5 19 L9 15 L12 22 L15 20.5 L11.5 14 L18 14 Z" />
+          </svg>
+        </div>
+
+        <div id="booking-night-veil" class="night-veil" data-layout-ignore></div>
+      </div>
+
+      <script>
+        (function () {
+          gsap.set('#map-pin-badge', { opacity: 0, scale: 0.72 });
+          gsap.set('#booking-night-veil', { opacity: 0 });
+          gsap.set('#booking-cursor', { xPercent: -20.83, yPercent: -12.5, x: 1120, y: 1160, scale: 1 });
+          gsap.set('#loka-mascot', { y: 0, rotate: 0 });
+
+          var tl = gsap.timeline({ paused: true });
+
+          // Arrive cleanly from right matching Scene 3 whip-pan velocity
+          tl.fromTo(
+            '#booking-camera',
+            { x: 1860, scale: 1 },
+            { x: 0, scale: 1, duration: 0.38, ease: 'expo.out' },
+            0.0
+          );
+
+          // Mascot gentle attentive bounce
+          tl.to('#loka-mascot', { y: -8, rotate: -4, duration: 0.28, ease: 'back.out(1.6)' }, 0.45);
+          tl.to('#loka-mascot', { y: 0, rotate: 0, duration: 0.3, ease: 'power2.out' }, 0.78);
+
+          // 1) Cursor clicks "01:00 Dini hari" at t=1.40s (global 19.40s)
+          tl.fromTo(
+            '#booking-cursor',
+            { x: 1120, y: 1160 },
+            { x: 310, y: 748, duration: 0.52, ease: 'power3.out' },
+            0.82
+          );
+          tl.to('#booking-cursor', { scale: 0.88, duration: 0.08, ease: 'power2.in', transformOrigin: '20.83% 12.5%' }, 1.4);
+          tl.to('#slot-midnight', { scale: 0.96, duration: 0.08, ease: 'power2.in' }, 1.4);
+          tl.to('#booking-cursor', { scale: 1, duration: 0.18, ease: 'back.out(1.4)', transformOrigin: '20.83% 12.5%' }, 1.48);
+          tl.to('#slot-midnight', { scale: 1, backgroundColor: '#c9490b', borderColor: '#c9490b', duration: 0.18, ease: 'power2.out' }, 1.48);
+          tl.to('#slot-midnight-time', { color: '#ffffff', duration: 0.16 }, 1.48);
+          tl.to('#slot-midnight-tag', { color: '#ffffff', duration: 0.16 }, 1.48);
+          tl.to('#loka-mascot', { y: -10, rotate: 5, duration: 0.24, ease: 'back.out(1.6)' }, 1.5);
+          tl.to('#loka-mascot', { y: 0, rotate: 0, duration: 0.28, ease: 'power2.out' }, 1.78);
+
+          // 2) Cursor clicks "Outdoor Ketapang" at t=2.30s (global 20.30s)
+          tl.to('#booking-cursor', { x: 340, y: 928, duration: 0.46, ease: 'power2.inOut' }, 1.78);
+          tl.to('#booking-cursor', { scale: 0.88, duration: 0.08, ease: 'power2.in', transformOrigin: '20.83% 12.5%' }, 2.3);
+          tl.to('#area-outdoor', { scale: 0.96, duration: 0.08, ease: 'power2.in' }, 2.3);
+          tl.to('#booking-cursor', { scale: 1, duration: 0.18, ease: 'back.out(1.4)', transformOrigin: '20.83% 12.5%' }, 2.38);
+          tl.to('#area-outdoor', { scale: 1, backgroundColor: '#171614', borderColor: '#171614', color: '#ffffff', duration: 0.18, ease: 'power2.out' }, 2.38);
+
+          // Cursor exits gracefully downward
+          tl.to('#booking-cursor', { y: 1180, opacity: 0, duration: 0.34, ease: 'power2.in' }, 2.65);
+
+          // 3) Isometric route path draws to KOPI LOKA pin (2.15s -> 3.95s)
+          tl.fromTo(
+            '#map-route-path',
+            { strokeDashoffset: 110 },
+            { strokeDashoffset: 0, duration: 1.75, ease: 'power2.inOut' },
+            2.15
+          );
+          tl.fromTo(
+            '#map-pin-badge',
+            { opacity: 0, scale: 0.72 },
+            { opacity: 1, scale: 1, duration: 0.36, ease: 'back.out(1.6)' },
+            3.92
+          );
+
+          // 4) Zoom straight through KOPI LOKA pin into Scene 5 night courtyard (5.65s -> 6.50s)
+          tl.to('#booking-camera', { scale: 3.4, duration: 0.85, ease: 'power3.in' }, 5.65);
+          tl.fromTo(
+            '#booking-night-veil',
+            { opacity: 0 },
+            { opacity: 1, duration: 0.38, ease: 'power2.in' },
+            6.12
+          );
+
+          tl.seek(0);
+          window.__timelines = window.__timelines || {};
+          window.__timelines['scene-booking'] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

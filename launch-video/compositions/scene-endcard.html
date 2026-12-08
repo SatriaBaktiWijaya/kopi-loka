@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Scene 6 - End Card</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face {
+          font-family: 'Newsreader';
+          font-style: normal;
+          font-weight: 400 500;
+          font-display: swap;
+          src: url('assets/fonts/font-6.woff2') format('woff2');
+        }
+        @font-face {
+          font-family: 'Newsreader';
+          font-style: italic;
+          font-weight: 400 500;
+          font-display: swap;
+          src: url('assets/fonts/font-3.woff2') format('woff2');
+        }
+        @font-face {
+          font-family: 'Plus Jakarta Sans';
+          font-style: normal;
+          font-weight: 400 700;
+          font-display: swap;
+          src: url('assets/fonts/font-10.woff2') format('woff2');
+        }
+
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+        }
+
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          background: var(--color-ground, #faf9f6);
+          font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+          color: var(--color-ink, #171614);
+        }
+
+        .endcard-stage {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          padding: 80px 120px;
+        }
+
+        .kopi-kicker {
+          font-size: 32px;
+          font-weight: 700;
+          letter-spacing: 0.36em;
+          padding-left: 0.36em;
+          color: #57534e;
+          margin-bottom: 22px;
+        }
+
+        .accent-rule {
+          width: 112px;
+          height: 4px;
+          border-radius: 9999px;
+          background: #f26419;
+          margin-top: 32px;
+          margin-bottom: 44px;
+          transform-origin: center;
+        }
+
+        .cta-pill-group {
+          display: inline-flex;
+          align-items: center;
+          gap: 14px;
+          background: #ffffff;
+          border: 2px solid #e4dfd7;
+          border-radius: 9999px;
+          padding: 12px;
+          box-shadow: 0 24px 56px -14px rgba(23, 22, 20, 0.16);
+        }
+
+        .cta-menu {
+          height: 76px;
+          padding: 0 46px;
+          border-radius: 9999px;
+          background: #171614;
+          color: #ffffff;
+          font-size: 30px;
+          font-weight: 600;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .cta-book {
+          height: 76px;
+          padding: 0 46px;
+          border-radius: 9999px;
+          background: var(--color-accent, #c9490b);
+          color: #ffffff;
+          font-size: 30px;
+          font-weight: 600;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .footer-meta {
+          margin-top: 38px;
+          font-size: 28px;
+          font-weight: 500;
+          color: #57534e;
+          text-align: center;
+        }
+      </style>
+
+      <div id="root" data-composition-id="scene-endcard" data-width="1920" data-height="1080">
+        <div id="endcard-lockup" class="endcard-stage" data-hold>
+          <div id="endcard-kopi" class="kopi-kicker">KOPI</div>
+
+          <svg viewBox="0 0 268 100" fill="none" width="520" height="194" aria-label="Logo KOPI LOKA">
+            <path
+              id="mark-l"
+              d="M 18 16 L 18 74 Q 18 84 28 84 L 106 84"
+              pathLength="100"
+              stroke="#171614"
+              stroke-width="12"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-dasharray="100 120"
+              stroke-dashoffset="110"
+            />
+            <circle
+              id="mark-o"
+              cx="71"
+              cy="41"
+              r="23"
+              pathLength="100"
+              stroke="#171614"
+              stroke-width="11.5"
+              stroke-linecap="round"
+              stroke-dasharray="100 120"
+              stroke-dashoffset="110"
+            />
+            <path
+              id="mark-k1"
+              d="M 132 16 L 132 84"
+              pathLength="100"
+              stroke="#171614"
+              stroke-width="12"
+              stroke-linecap="round"
+              stroke-dasharray="100 120"
+              stroke-dashoffset="110"
+            />
+            <path
+              id="mark-k2"
+              d="M 178 17 L 146 47 L 176 79 Q 181 84 188 84 L 222 84"
+              pathLength="100"
+              stroke="#171614"
+              stroke-width="11.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-dasharray="100 120"
+              stroke-dashoffset="110"
+            />
+            <path
+              id="mark-a"
+              d="M 188 61 L 213 19 Q 216 14 219 19 L 250 84"
+              pathLength="100"
+              stroke="#171614"
+              stroke-width="11.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-dasharray="100 120"
+              stroke-dashoffset="110"
+            />
+          </svg>
+
+          <div id="endcard-rule" class="accent-rule" data-layout-ignore></div>
+
+          <div id="endcard-cta" class="cta-pill-group">
+            <span class="cta-menu">Lihat Menu</span>
+            <span class="cta-book">Booking Spot</span>
+          </div>
+
+          <div id="endcard-meta" class="footer-meta">
+            Buka 24 Jam • Pakembaran, Purwokerto Utara • WA +62 851-8188-1733
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          gsap.set('#endcard-kopi', { opacity: 0, y: 12 });
+          gsap.set('#endcard-rule', { scaleX: 0, opacity: 0 });
+          gsap.set('#endcard-cta', { opacity: 0, y: 20, scale: 0.96 });
+          gsap.set('#endcard-meta', { opacity: 0, filter: 'blur(6px)' });
+
+          var tl = gsap.timeline({ paused: true });
+
+          // Staggered traced BrandMark SVG stroke draw-in (0.02s -> 1.30s)
+          tl.fromTo('#endcard-kopi', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.38, ease: 'expo.out' }, 0.02);
+          tl.fromTo('#mark-l', { strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: 0.54, ease: 'power4.out' }, 0.1);
+          tl.fromTo('#mark-o', { strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: 0.5, ease: 'power4.out' }, 0.24);
+          tl.fromTo('#mark-k1', { strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: 0.34, ease: 'power4.out' }, 0.38);
+          tl.fromTo('#mark-k2', { strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: 0.6, ease: 'power4.out' }, 0.48);
+          tl.fromTo('#mark-a', { strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: 0.52, ease: 'power4.out' }, 0.64);
+
+          // Burnt orange rule & CTA lock in (1.05s -> 1.65s), then hold rock steady through 4.5s
+          tl.fromTo('#endcard-rule', { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.45, ease: 'expo.out' }, 1.05);
+          tl.fromTo(
+            '#endcard-cta',
+            { opacity: 0, y: 20, scale: 0.96 },
+            { opacity: 1, y: 0, scale: 1, duration: 0.46, ease: 'expo.out' },
+            1.22
+          );
+          tl.fromTo(
+            '#endcard-meta',
+            { opacity: 0, filter: 'blur(6px)' },
+            { opacity: 1, filter: 'blur(0px)', duration: 0.38, ease: 'power4.out' },
+            1.42
+          );
+
+          tl.seek(0);
+          window.__timelines = window.__timelines || {};
+          window.__timelines['scene-endcard'] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>
